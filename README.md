@@ -31,7 +31,8 @@ Changes are developed with an AI agent, one at a time, and a person decides at e
 
 ```mermaid
 flowchart LR
-    inbox[Inbox] --> ready[Ready]
+    inbox[Inbox] -->|person decides to do it| backlog[Backlog]
+    backlog -->|person picks what is next| ready[Ready]
     ready -->|agent writes the spec| review[Spec review]
     review -->|person approves| progress[In progress]
     progress -->|agent builds and checks| test[To test]

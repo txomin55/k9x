@@ -22,7 +22,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 
 | Column | Whose turn | What happens |
 |---|---|---|
-| Inbox | user | Ideas and improvements, not ready to start |
+| Inbox | user | Ideas and improvements, not decided yet. What the agent finds along the way goes here |
+| Backlog | user | Decided, in order of priority, but not started yet |
 | Ready | agent | Write the spec as a comment on the issue, saying whether the feature is on the critical path, then move it to Spec review |
 | Spec review | user | Moving it to In progress approves the spec |
 | In progress | agent | Build it, comment the summary, then move it to To test |
@@ -30,7 +31,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 | Published | - | The issue is closed |
 
 - The user starts the agent: "take the next one" means the top card in Ready.
-- Cards in Inbox are drafts, and only the user sees them. The first step of taking one is to convert it into
+  Never take one from Inbox or Backlog, and never move a card into Backlog or Ready.
+- Cards in Inbox and Backlog are usually drafts, and only the user sees them. The first step of taking one is to convert it into
   an issue of `txomin55/k9x`, never of another repository. The issue is public: check first that the draft has
   nothing private.
 - Every issue has at least one `repo:` label, one for each repository it affects. No work starts without it:
