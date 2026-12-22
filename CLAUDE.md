@@ -37,6 +37,12 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   nothing private.
 - Every issue has at least one `repo:` label, one for each repository it affects. No work starts without it:
   if it is missing, ask the user. The other labels are free, and can be combined.
+- The agent writes with the user's GitHub account, so everything it does must be easy to spot:
+  - Every comment starts with a big title that says what it is and what is expected: `# 🤖 AGENT · SPEC`,
+    `# 🤖 AGENT · BRANCH`, `# 🤖 AGENT · READY TO TEST` or `# 🤖 AGENT · BLOCKED`. Under it, one line with whose
+    turn it is and what to do.
+  - In the chat, it says the same with a title before starting a task, and each time it writes a comment or
+    moves a card.
 - Two fields of the board tell when and where. The agent fills them in, and checks them each time it opens
   the board, because GitHub does not do it on its own:
   - `Start date`: the day the card moved to Backlog.
