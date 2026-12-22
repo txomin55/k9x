@@ -1,0 +1,78 @@
+name: "Release"
+description: "Publish finished work: what goes out, in which order and how it is checked"
+title: "Release <YYYY-MM-DD>"
+labels: ["release"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Do not include credentials, internal addresses or real people's data."
+  - type: textarea
+    id: issues
+    attributes:
+      label: "What goes out"
+      description: "One issue per line. All of them tested and approved."
+      placeholder: "- #12"
+    validations:
+      required: true
+  - type: checkboxes
+    id: repos
+    attributes:
+      label: "What is published"
+      options:
+        - label: "k9x-oas-definition"
+        - label: "k9x-backend"
+        - label: "k9x-frontend"
+        - label: "k9x-etl (code or a data load)"
+        - label: "k9x-oas-generator-archetype"
+  - type: textarea
+    id: attention
+    attributes:
+      label: "What needs attention"
+      description: "Database migrations, new configuration, anything removed from the API, a data load."
+      value: "None"
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: "Before"
+      value: |
+        - [ ] Every issue above is approved
+        - [ ] The checks of each repository pass, and so do the smoke tests with all the changes together
+        - [ ] New configuration is already set in production
+        - [ ] The commit in production of each repository is written here, in case it has to go back
+        - [ ] No other deployment is running
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Publish"
+      description: "In this order. Delete what does not apply. If something is removed from the API, the backend goes before the contract."
+      value: |
+        - [ ] Contract: merge, and wait until its stubs are published
+        - [ ] Backend: merge and run its deployment. Migrations run when it starts
+        - [ ] Backend: it is healthy before going on
+        - [ ] Frontend: merge and run its deployment
+        - [ ] ETL: merge, and load the data if there is any
+    validations:
+      required: true
+  - type: textarea
+    id: after
+    attributes:
+      label: "After"
+      value: |
+        - [ ] Production opens, and what was published is there
+        - [ ] The critical path that can be checked without changing real data works
+        - [ ] CHANGELOG.md has its entry
+        - [ ] Every issue has its tag in each repository it touched, and the tags are pushed
+        - [ ] The issues are closed, in Published
+    validations:
+      required: true
+  - type: textarea
+    id: back
+    attributes:
+      label: "How to go back"
+      description: "A migration is not undone by publishing the previous version: say what happens to the data."
+    validations:
+      required: true

@@ -1,0 +1,28 @@
+name: "ETL panel"
+description: "Make the work in the ETL's web panel easier"
+labels: ["feature", "repo:etl"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Do not include real people's data or screenshots of the panel: describe the case or use invented data."
+  - type: textarea
+    id: today
+    attributes:
+      label: "What is hard today?"
+      description: "What you are trying to do, and where it gets slow, confusing or repetitive."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "How should it be?"
+      description: "Tell it as you would use it, step by step."
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "One per line. Each must be something you can check."
+    validations:
+      required: true

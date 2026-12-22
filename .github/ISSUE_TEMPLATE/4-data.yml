@@ -1,0 +1,27 @@
+name: "Data"
+description: "Loads and corrections of historical data"
+labels: ["data", "repo:etl"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Do not include real people's data: describe the case or use invented data."
+  - type: textarea
+    id: source
+    attributes:
+      label: "Source"
+      description: "Which federation, competition or document?"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What has to be loaded or corrected?"
+      description: "Describe the affected data without copying real records."
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: "How do we check it?"
+    validations:
+      required: true

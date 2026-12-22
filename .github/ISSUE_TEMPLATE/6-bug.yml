@@ -1,0 +1,41 @@
+name: "Bug"
+description: "Something fails. You don't need to know where"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Do not include real people's data: describe the case or use invented data."
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "What happened?"
+      description: "Include the error message if there is one."
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Where does it happen?"
+      options:
+        - "Production"
+        - "Staging"
+        - "Local"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Screenshot or sketch"
+      description: "Drag an image here. Use invented data."

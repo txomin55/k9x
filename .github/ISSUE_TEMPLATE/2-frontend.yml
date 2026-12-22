@@ -1,0 +1,48 @@
+name: "Frontend only"
+description: "Screens, texts or styles, using the API as it is"
+labels: ["feature", "repo:frontend"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Do not include real people's data: describe the case or use invented data."
+  - type: textarea
+    id: screen
+    attributes:
+      label: "Screen"
+      description: "Which screen or route?"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What changes?"
+      description: "What it does now and what it should do."
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: "Who is it for?"
+      options:
+        - "Visitor"
+        - "Competitor"
+        - "Organizer"
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "Acceptance criteria"
+      description: "One per line. Each must be something you can check."
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Screenshot or sketch"
+      description: "Drag an image here. Use invented data."
+  - type: textarea
+    id: out
+    attributes:
+      label: "Out of scope"
+      description: "What this task should not do."
