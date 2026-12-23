@@ -110,7 +110,8 @@ What costs is reading code, and each agent starts by reading everything again.
 
 ## Releasing
 
-A release is an issue made with the Release template. It can carry several issues.
+A release is an issue made with the Release template. It can carry several issues. **Tags and the changelog are only made
+here.** An issue that is merged on its own gets neither: its card goes to Published and it is closed.
 
 1. The user asks for it. The agent opens the draft of the release with the issues in To test that the user
    approved, what needs attention and how to go back.
