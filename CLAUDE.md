@@ -95,9 +95,12 @@ What costs is reading code, and each agent starts by reading everything again.
 - By default, none: the conversation of the issue does the work. Launch them only when there is a lot to do in parts that do
   not need each other.
 - Two at most. If it seems to need more, tell the user why before launching them.
-- Before launching them, read once what they all need and write it in one short file outside the repositories: the rules
-  that apply, how the shared classes work, with `file:line`, and what is already known. Each agent reads that file, not the
-  sources again.
+- Make them **forks** of the conversation of the issue: they start with all that it has already read. So read first what
+  they all need, the guides and the shared classes, and only then launch them, together.
+- A fork also carries everything else in the conversation, on every step. When the conversation is long or was about other
+  things, use a new agent instead, and give it what it needs in one short file outside the repositories, with
+  `file:line`, so that it does not read the sources again.
+- To review work, use a new agent: a fork already believes what the conversation believes.
 - Give each one a closed list of what to do and what to read, and an example already approved, if there is one.
 - Ask for a short report: what it did, what it found and what it doubts.
 - An issue left for the next day goes on in a new conversation, from what is written on the issue. Going back to a long one

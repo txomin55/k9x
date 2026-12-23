@@ -5,7 +5,7 @@ this file keeps the reasons, newest first. An entry is not rewritten: if a decis
 
 ## 2026-12-23
 
-**Two agents at most, and what they share is read once.** In the first issue, the agents took 1.33 of its 1.85 million
+**Two agents at most, as forks, and what they share is read once.** In the first issue, the agents took 1.33 of its 1.85 million
 tokens: each one read the guides, the filters and the same classes again. Going back the next day to the same long conversation
 took another 322,000. The next issues will tell whether this lowers it.
 
