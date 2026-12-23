@@ -5,6 +5,9 @@ this file keeps the reasons, newest first. An entry is not rewritten: if a decis
 
 ## 2026-12-23
 
+**Each issue is built with a new context.** What is needed has to be on the issue, where it can be read later, and not in
+a conversation. It also keeps what was said about one issue from leaking into the next.
+
 **The way of working is recorded by a rule, not by a task.** A card to document the process would never be
 finished. Each change to the process adds its entry here, in the same commit.
 
