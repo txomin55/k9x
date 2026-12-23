@@ -28,7 +28,6 @@ const outlet = (r) => (r.private
   : h('a', { class: 'button', href: r.url }, say.openRepository));
 
 for (const node of document.querySelectorAll('[data-text]')) node.textContent = say[node.dataset.text];
-$('play').textContent = say.play;
 $('stage').setAttribute('aria-label', say.sceneLabel);
 
 // ---------------------------------------------------------------- Text version
@@ -43,7 +42,7 @@ function drawText(withoutScene) {
       h('h2', {}, say.repositories),
       data.repositories.map((r) => [
         h('h3', {}, r.id),
-        h('p', {}, h('strong', {}, `${r.dog}. `), r.why),
+        h('p', {}, h('strong', {}, `${r.place}. `), r.why),
         h('p', {}, r.summary),
         h('h4', {}, say.does), list(r.does, 'facts'),
         h('h4', {}, say.doesNot), list(r.doesNot, 'facts not'),
@@ -59,7 +58,8 @@ function drawText(withoutScene) {
           h('td', {}, c.text)))))),
     h('section', {},
       h('h2', {}, say.howItWorks),
-      h('ol', {}, data.animation.map((step) => h('li', {}, h('strong', {}, `${step.title}. `), step.text)))),
+      h('ol', {}, data.animation.map((step) => h('li', {}, h('strong', {}, `${step.title}. `), step.text))),
+      h('p', {}, h('strong', {}, `${say.meanwhile} `), data.aside.text)),
   );
 }
 
@@ -83,25 +83,20 @@ const head = (title, name) => h('div', { class: 'head' },
   h('button', { type: 'button', class: 'button close', 'aria-label': say.close, onclick: home }, '✕'));
 
 const connectionRows = (items) => h('ul', { class: 'rows' }, items.map((c) => h('li', {},
-  h('button', { type: 'button', onclick: () => openConnection(c.id) }, h('b', {}, c.what), between(c)))));
-
-function mark(kind, id) {
-  for (const [key, label] of labels) label.node.classList.toggle('on', key === `${kind}:${id}`);
-  $('play').hidden = kind === 'tour';
-}
+  h('button', { type: 'button', 'data-connection': c.id, onclick: () => openConnection(c.id) }, h('b', {}, c.what), between(c)))));
 
 function home(event) {
   leaveTour();
   scene.select(null);
-  mark();
   show([
     h('h2', { tabindex: -1 }, say.hint),
     h('p', { class: 'lead' }, data.about.paragraphs[0]),
+    h('p', { class: 'start' }, h('button', { type: 'button', id: 'play', class: 'button primary', onclick: () => playStep(0) }, say.play)),
     h('h3', {}, say.connections),
     connectionRows(data.connections),
   ], { focus: false });
   if (event) {
-    const back = opener ?? $('about-button');
+    const back = opener?.() ?? $('play');
     back.classList.remove('away');
     back.focus({ preventScroll: true });
   }
@@ -110,20 +105,18 @@ function home(event) {
 
 function openAbout() {
   leaveTour();
-  opener = $('about-button');
+  opener = () => $('about-button');
   scene.select(null);
-  mark();
   show([head(data.about.title), data.about.paragraphs.map((text, i) => h('p', { class: i ? undefined : 'lead' }, text))]);
 }
 
 function openRepository(id) {
   const r = repositories.get(id);
   leaveTour();
-  opener = labels.get(`repository:${id}`).node;
+  opener = () => labels.get(id);
   scene.select('repository', id);
-  mark('repository', id);
   show([
-    head(r.dog, r.id),
+    head(r.place, r.id),
     h('p', { class: 'lead' }, r.summary),
     h('h3', {}, say.does), list(r.does, 'facts'),
     h('h3', {}, say.doesNot), list(r.doesNot, 'facts not'),
@@ -138,24 +131,23 @@ function openRepository(id) {
 function openConnection(id) {
   const c = connections.get(id);
   leaveTour();
-  opener = labels.get(`connection:${id}`).node;
+  opener = () => panel.querySelector(`[data-connection="${id}"]`);
   scene.select('connection', id);
-  mark('connection', id);
   show([
     head(c.what, between(c)),
     h('p', { class: 'lead' }, c.text),
     h('div', { class: 'controls' }, [c.from, c.to].map((end) => h('button',
-      { type: 'button', class: 'button', onclick: () => openRepository(end) }, repositories.get(end).dog))),
+      { type: 'button', class: 'button', onclick: () => openRepository(end) }, repositories.get(end).place))),
   ]);
 }
 
 // ---------------------------------------------------------------- Animation
 
-const tour = { step: -1, paused: false, over: false };
+const tour = { step: -1, paused: false, over: false, told: null, telling: false };
 
 function leaveTour() {
   if (tour.step < 0) return;
-  tour.step = -1;
+  Object.assign(tour, { step: -1, told: null, telling: false });
   scene.stop();
 }
 
@@ -163,8 +155,7 @@ function playStep(index, focus = true) {
   const step = data.animation[index];
   const last = index === data.animation.length - 1;
   Object.assign(tour, { step: index, paused: false, over: false });
-  opener = $('play');
-  mark('tour');
+  opener = null;
   scene.play(index);
   const pause = h('button', { type: 'button', class: 'button primary', onclick: togglePause }, say.pause);
   tour.button = pause;
@@ -175,6 +166,7 @@ function playStep(index, focus = true) {
         h('h2', { tabindex: -1 }, step.title)),
       h('button', { type: 'button', class: 'button close', 'aria-label': say.close, onclick: home }, '✕')),
     h('p', { class: 'lead' }, step.text),
+    list(step.connections.map((id) => connections.get(id).what), 'travels'),
     h('div', { class: 'controls' },
       // With reduced motion each scene is a still, so there is nothing to pause
       !reducedMotion.matches && pause,
@@ -199,24 +191,27 @@ function stepEnded() {
 // ---------------------------------------------------------------- What floats over the scene
 
 function addLabels() {
-  const add = (kind, id, node) => {
-    $('labels').append(node);
-    labels.set(`${kind}:${id}`, { kind, id, node });
-  };
   for (const r of data.repositories) {
-    add('repository', r.id, h('button', { type: 'button', class: 'label', onclick: () => openRepository(r.id) },
-      r.short, h('small', {}, scene.isDrawn(r.id) ? r.dog : `${r.dog}, ${say.notDrawn}`)));
+    const node = h('button', { type: 'button', class: 'label', onclick: () => openRepository(r.id) }, r.short, h('small', {}, r.place));
+    $('labels').append(node);
+    labels.set(r.id, node);
   }
-  for (const c of data.connections) {
-    add('connection', c.id, h('button', { type: 'button', class: 'link-label', onclick: () => openConnection(c.id),
-      'aria-label': `${between(c)}: ${c.what}` },
-      h('span', { class: 'what' }, c.what), h('span', { class: 'arrow', 'aria-hidden': 'true' }, c.twoWay ? '↔' : '→')));
+  $('aside').append(h('b', {}, say.meanwhile), ` ${data.aside.text}`);
+}
+
+/** The animation says what the plane does once: the first time that it passes. */
+function tellAside(frame) {
+  if (tour.step >= 0 && tour.told === null && frame.delivering) {
+    Object.assign(tour, { told: tour.step, telling: true });
   }
+  // Until it goes away or, when nothing moves, until the next scene
+  if (!frame.passing || (reducedMotion.matches && tour.step !== tour.told)) tour.telling = false;
+  $('aside').hidden = !tour.telling;
 }
 
 const bubbles = new Map();
 
-/** Called by the scene on every frame: puts the labels and the bubbles where their characters are. */
+/** Called by the scene on every frame: puts the labels and the bubbles where their places are. */
 function follow(frame) {
   const { width, height } = frame;
   const place = (node, point, lift, margin = 6) => {
@@ -226,19 +221,28 @@ function follow(frame) {
     const y = Math.min(Math.max(point.y - tall * lift, margin), height - tall - margin);
     node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   };
-  for (const { kind, id, node } of labels.values()) {
-    const point = frame.point(kind, id);
-    const visible = point.visible && frame.shows(kind, id);
-    // The one with the focus stays, or the keyboard would lose its place while the camera moves
-    const shown = visible || node === document.activeElement;
-    node.classList.toggle('away', !shown);
-    if (!shown) continue;
-    place(node, point, kind === 'repository' ? 0 : 0.5);
-    if (kind === 'connection') node.lastChild.style.rotate = `${frame.angle(id).toFixed(2)}rad`;
+  const taken = [];
+  for (const [id, node] of labels) {
+    const point = frame.point('label', id);
+    const flies = id === data.aside.place;
+    const wanted = frame.shows(id);
+    let shown = wanted && point.visible;
+    if (shown || flies) place(node, point, point.above ? 1 : 0);
+    if (shown) {
+      const [x, y] = node.style.transform.match(/-?[\d.]+(?=px)/g).map(Number);
+      const area = { left: x, top: y, right: x + node.offsetWidth, bottom: y + node.offsetHeight };
+      // The name of the plane gives way to the ones that do not move
+      if (flies) shown = !taken.some((o) => area.left < o.right + 4 && area.right > o.left - 4 && area.top < o.bottom + 4 && area.bottom > o.top - 4);
+      else taken.push(area);
+    }
+    // The plane can always be reached with the keyboard, also when it is far away
+    node.classList.toggle('faint', wanted && flies && !shown);
+    node.classList.toggle('away', !shown && !(wanted && flies) && node !== document.activeElement);
   }
+  tellAside(frame);
   const wanted = new Map();
   if (frame.speaker) wanted.set(`say:${frame.speaker}`, { who: frame.speaker, text: repositories.get(frame.speaker).saying, kind: 'bubble' });
-  for (const s of frame.sounds) wanted.set(`${s.who}:${s.text}`, { who: s.who, text: s.text, kind: 'shout' });
+  for (const s of frame.sounds) wanted.set(`${s.who}:${s.text}`, { who: s.who, text: s.text, kind: s.speech ? 'bubble' : 'shout' });
   for (const [key, node] of bubbles) if (!wanted.has(key)) { node.remove(); bubbles.delete(key); }
   for (const [key, b] of wanted) {
     if (!bubbles.has(key)) {
@@ -256,7 +260,7 @@ async function startScene() {
   const { createScene } = await import('./scene.js');
   scene = createScene({
     canvas: $('scene'), data, reducedMotion, onFrame: follow, onStepEnd: stepEnded,
-    onPick: (kind, id) => (kind === 'repository' ? openRepository(id) : openConnection(id)),
+    onPick: openRepository,
   });
   addLabels();
   home();
@@ -291,7 +295,6 @@ $('scene-link').addEventListener('click', (event) => {
 });
 addEventListener('popstate', route);
 $('about-button').addEventListener('click', openAbout);
-$('play').addEventListener('click', () => playStep(0));
 addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && scene && location.hash !== '#text' && panel.querySelector('.close')) home(event);
 });

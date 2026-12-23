@@ -1,9 +1,9 @@
 {
   "page": {
     "title": "K9X",
-    "tagline": "Five repositories, five dogs, one pack",
-    "hint": "Tap a dog to see what it does.",
-    "sceneLabel": "3D scene with the five repositories of K9X",
+    "tagline": "One DNA, one town and a plane",
+    "hint": "Tap a place to see what happens there.",
+    "sceneLabel": "3D scene: a town made of blocks, with four buildings and a plane, one for each repository of K9X",
     "play": "See how it works",
     "about": "What K9X is",
     "readAsText": "Read as text",
@@ -12,7 +12,7 @@
     "does": "What it does",
     "doesNot": "What it does not do",
     "technology": "Built with",
-    "why": "Why this dog",
+    "why": "Why this place",
     "openRepository": "Open the repository",
     "private": "Private",
     "repositories": "The repositories",
@@ -25,23 +25,23 @@
     "next": "Next",
     "again": "Play again",
     "close": "Close",
-    "notDrawn": "to be drawn"
+    "meanwhile": "Meanwhile…"
   },
   "about": {
     "title": "What K9X is",
     "paragraphs": [
       "K9X runs dog obedience competitions.",
       "Organizers publish competitions and their stages, judges and competitors take part, and anyone can follow the classification from a phone.",
-      "It is made of five repositories. Each one has its own job, and this page shows which one, and what they hand to each other."
+      "It is made of five repositories, and this page tells them as a town: the contract is the DNA, and a puppy that is born with it goes to school, grows up and performs in the stadium."
     ]
   },
   "repositories": [
     {
       "id": "k9x-oas-definition",
       "short": "Contract",
-      "dog": "The guide dog",
-      "why": "Everyone goes where it says.",
-      "saying": "This way! No shortcuts.",
+      "place": "The laboratory",
+      "why": "Two scientists look after the DNA here: it decides how everything that comes from it will be.",
+      "saying": "There is a bit of me in all of them.",
       "summary": "The API contract, shared by the backend and the frontend.",
       "does": [
         "Says what can be asked to the API, and what it answers",
@@ -51,15 +51,17 @@
         "It has no business rules",
         "It has no code"
       ],
-      "technology": ["OpenAPI 3.1"],
+      "technology": [
+        "OpenAPI 3.1"
+      ],
       "url": "https://github.com/txomin55/k9x-oas-definition"
     },
     {
       "id": "k9x-oas-generator-archetype",
       "short": "Archetype",
-      "dog": "The mother with her litter",
-      "why": "From one contract come many puppies, all alike: the stubs.",
-      "saying": "They all look like the contract. Every one.",
+      "place": "The breeding house",
+      "why": "The scientists bring the DNA, and a puppy is born with it: the stubs.",
+      "saying": "They all take after the contract.",
       "summary": "The template that turns the contract into Java stubs.",
       "does": [
         "Turns the contract into the Java stubs that the backend implements"
@@ -68,15 +70,17 @@
         "It does not decide what the API looks like: that is the contract",
         "It has no features of its own"
       ],
-      "technology": ["Maven"],
+      "technology": [
+        "Maven"
+      ],
       "url": "https://github.com/txomin55/k9x-oas-generator-archetype"
     },
     {
       "id": "k9x-backend",
       "short": "Backend",
-      "dog": "The sheepdog",
-      "why": "It keeps the flock together and lets nobody break the rules. The sheep are the data.",
-      "saying": "Nobody leaves the flock on my watch.",
+      "place": "The training school",
+      "why": "The puppy goes in small and comes out strong and trained, because here everyone follows the rules.",
+      "saying": "Rules first. Then the treats.",
       "summary": "The API of K9X, and the keeper of its data.",
       "does": [
         "Applies the business rules",
@@ -88,15 +92,20 @@
         "It does not decide the shape of the API: that comes from the contract",
         "It has no screens"
       ],
-      "technology": ["Java 25", "Spring Boot", "jOOQ", "PostgreSQL"],
+      "technology": [
+        "Java 25",
+        "Spring Boot",
+        "jOOQ",
+        "PostgreSQL"
+      ],
       "url": "https://github.com/txomin55/k9x-backend"
     },
     {
       "id": "k9x-frontend",
       "short": "Frontend",
-      "dog": "The show dog",
-      "why": "It is the one that the public sees.",
-      "saying": "My good side? Both of them.",
+      "place": "The stadium",
+      "why": "It is what the public sees: the dog, now grown, performs here, and the big screen shows its DNA.",
+      "saying": "Ladies and gentlemen, all paws on deck!",
       "summary": "The web app that people install and use.",
       "does": [
         "Shows the screens and their texts",
@@ -107,15 +116,19 @@
         "It does not write by hand what the API sends: the types come from the contract",
         "It never touches the database: it asks the backend"
       ],
-      "technology": ["SolidJS", "TanStack", "Vite"],
+      "technology": [
+        "SolidJS",
+        "TanStack",
+        "Vite"
+      ],
       "url": "https://github.com/txomin55/k9x-frontend"
     },
     {
       "id": "k9x-etl",
       "short": "ETL",
-      "dog": "The bloodhound",
-      "why": "It follows old trails and digs up bones: the past results.",
-      "saying": "Snif… this one is years old. Delicious!",
+      "place": "The old cargo plane",
+      "why": "It is not on the way of the puppy: it comes whenever it wants, and drops trophies, dogs, judges and results of the past over the school.",
+      "saying": "Special delivery, from the past!",
       "summary": "Brings the history: the past results that the federations publish.",
       "does": [
         "Takes the results that the federations publish",
@@ -127,7 +140,9 @@
         "It is not part of the app: it does not answer requests",
         "It is not public, because it holds real people's data"
       ],
-      "technology": ["Python"],
+      "technology": [
+        "Python"
+      ],
       "private": true
     }
   ],
@@ -150,7 +165,7 @@
       "id": "contract-frontend",
       "from": "k9x-oas-definition",
       "to": "k9x-frontend",
-      "what": "The types of the API",
+      "what": "API types",
       "text": "The types of the frontend are generated from the same contract."
     },
     {
@@ -158,8 +173,8 @@
       "from": "k9x-frontend",
       "to": "k9x-backend",
       "twoWay": true,
-      "what": "Requests and answers",
-      "text": "The app asks, and the backend applies the rules and answers with data."
+      "what": "Questions and answers",
+      "text": "They are requests and responses: the frontend asks, and the backend applies the rules and answers with the data."
     },
     {
       "id": "etl-backend",
@@ -171,44 +186,86 @@
   ],
   "animation": [
     {
-      "title": "The guide dog shows the way",
-      "text": "The contract says what can be asked, and what is answered.",
-      "characters": ["k9x-oas-definition"],
+      "title": "It all starts with the DNA",
+      "text": "In the laboratory, two scientists prepare it: the contract says what can be asked, and what is answered.",
+      "places": [
+        "k9x-oas-definition"
+      ],
       "connections": [],
       "sounds": []
     },
     {
-      "title": "The puppies run to the sheepdog",
-      "text": "The contract becomes Java stubs, which the backend implements.",
-      "characters": ["k9x-oas-generator-archetype", "k9x-backend"],
-      "connections": ["contract-archetype", "archetype-backend"],
-      "sounds": []
-    },
-    {
-      "title": "The show dog goes the same way",
-      "text": "The frontend takes its types from the same contract.",
-      "characters": ["k9x-oas-definition", "k9x-frontend"],
-      "connections": ["contract-frontend"],
-      "sounds": []
-    },
-    {
-      "title": "A bark, and a sheep for an answer",
-      "text": "The frontend asks, and the backend applies the rules and answers with data.",
-      "characters": ["k9x-frontend", "k9x-backend"],
-      "connections": ["frontend-backend"],
-      "sounds": []
-    },
-    {
-      "title": "The bloodhound brings an old bone",
-      "text": "The history is loaded straight into the database of the backend.",
-      "characters": ["k9x-etl", "k9x-backend"],
-      "connections": ["etl-backend"],
+      "title": "A puppy is born with it",
+      "text": "They carry it to the breeding house: the archetype turns the contract into Java stubs.",
+      "places": [
+        "k9x-oas-generator-archetype"
+      ],
+      "connections": [
+        "contract-archetype"
+      ],
       "sounds": [
-        { "from": 0.03, "to": 0.2, "who": "k9x-etl", "text": "Dig! Dig!" },
-        { "from": 0.24, "to": 0.34, "who": "k9x-etl", "text": "Aha!" },
-        { "from": 0.77, "to": 0.86, "who": "flock", "text": "Poof!" },
-        { "from": 0.88, "to": 1, "who": "flock", "text": "Baaa!" }
+        {
+          "from": 0.3,
+          "to": 0.8,
+          "who": "scientist",
+          "text": "Careful!",
+          "speech": true
+        }
+      ]
+    },
+    {
+      "title": "The puppy goes to school",
+      "text": "The trainer waits at the door: the backend implements the stubs and applies the rules.",
+      "places": [
+        "k9x-backend"
+      ],
+      "connections": [
+        "archetype-backend"
+      ],
+      "sounds": [
+        {
+          "from": 0.3,
+          "to": 0.8,
+          "who": "trainer",
+          "text": "Sit!",
+          "speech": true
+        }
+      ]
+    },
+    {
+      "title": "It comes out big and strong, and goes to the stadium",
+      "text": "The frontend shows it to the public, and the big screen shows the same DNA: its types come from the same contract.",
+      "places": [
+        "k9x-frontend"
+      ],
+      "connections": [
+        "contract-frontend"
+      ],
+      "sounds": []
+    },
+    {
+      "title": "A messenger takes the questions",
+      "text": "It rides from the stadium to the school with a question, and back with the answer: the frontend asks the backend for the data.",
+      "places": [
+        "k9x-frontend",
+        "k9x-backend"
+      ],
+      "connections": [
+        "frontend-backend"
+      ],
+      "sounds": [
+        {
+          "from": 0.3,
+          "to": 0.8,
+          "who": "messenger",
+          "text": "My score?",
+          "speech": true
+        }
       ]
     }
-  ]
+  ],
+  "aside": {
+    "place": "k9x-etl",
+    "text": "The plane brings the history, straight into the database of the backend."
+  }
 }
