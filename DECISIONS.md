@@ -5,6 +5,14 @@ this file keeps the reasons, newest first. An entry is not rewritten: if a decis
 
 ## 2026-12-23
 
+**The tokens of each issue are counted, by phase.** To see where they go and improve the process. What is read again from cache
+is shown apart, because it is much cheaper and would hide the rest. Learned: counting is only exact when each issue has its
+own conversation.
+
+**A trial runs in a copy, and stops if the copy fails.** A test script went on after its copy could not be made, and deleted work
+of the day that had no commit yet. It was recovered from the session. Learned: such a script stops at the first error and checks where it
+is, and approved work gets a commit at once.
+
 **The branches are created from the issue, one for each repository it touches.** They all show under "Development", so the
 issue leads to the code of every repository. A single branch was discarded, because it would not stand for an issue that touches
 several. The agent may create those empty branches, but it still does not push commits.

@@ -43,7 +43,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
     turn it is and what to do.
   - In the chat, it says the same with a title before starting a task, and each time it writes a comment or
     moves a card.
-- Two fields of the board tell when and where. The agent fills them in, and checks them each time it opens
+- Three fields of the board tell when, where and how much. The agent fills them in, and checks them each time it opens
   the board, because GitHub does not do it on its own:
   - `Start date`: the day the card moved to Backlog.
   - `Branch`: the name of the branch, when the card moves to In progress. It is also written in a comment on
@@ -51,6 +51,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 - When the card moves to In progress, one branch **for each repository the issue touches** is created on GitHub from the
   issue, all with the same name, so that they all show under "Development". Then the same branch is used locally:
   `gh issue develop <issue> -R txomin55/k9x --branch-repo txomin55/<repo> --name feat/<issue>-<slug> --base main`
+  - `Tokens`: what the issue took, when it moves to To test. See "Building a change".
 - An issue does only what it says. What the agent finds along the way goes to the Inbox as its own card, and
   not into the spec. The first line of the card is `**Found in:** <link to the issue>`, and it is kept when the
   card becomes an issue, so that GitHub links both.
@@ -73,9 +74,15 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
    the user's work in progress: stop.
 2. Create the branch `feat/<issue>-<slug>` in each of them, with the same name.
 3. Go in this order, passing each check before moving on: contract, backend, frontend, ETL.
-4. Commit once per repository, on its branch.
+4. Commit once per repository, on its branch. Save approved work with a commit as you go, and join them at the end.
+   Anything that tries things out runs in a copy: it stops at the first error, and checks that it is in the copy before
+   it changes or deletes.
 5. Comment on the issue: what changed in each repository, what was checked and how, and what the
    user still has to validate.
+6. Count the tokens with `python3 scripts/tokens.py`, and paste its table in the comment of each phase: the one of the
+   spec, with what the spec took, and the one that says it is ready to test, with what building it took. Then write in the
+   `Tokens` field of the board the sum of both, and in the comment one line with what took the most and what would have
+   saved it. When the conversation was also about something else, say so: the figure is then approximate.
 
 ## Releasing
 
