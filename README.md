@@ -47,7 +47,8 @@ flowchart LR
 4. A person tests the result and publishes it, following a release issue. The agent never deploys.
 5. What was published is written in the [changelog](CHANGELOG.md), and tagged in each repository.
 
-The rules the agent follows are in [CLAUDE.md](CLAUDE.md).
+The rules the agent follows are in [CLAUDE.md](CLAUDE.md), and the reasons behind them in
+[DECISIONS.md](DECISIONS.md).
 
 ## Working locally
 

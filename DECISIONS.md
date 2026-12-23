@@ -1,0 +1,49 @@
+# Decisions
+
+Why K9X is built the way it is. How it works today is in [CLAUDE.md](CLAUDE.md) and [README.md](README.md);
+this file keeps the reasons, newest first. An entry is not rewritten: if a decision changes, a new one says so.
+
+## 2026-12-23
+
+**The way of working is recorded by a rule, not by a task.** A card to document the process would never be
+finished. Each change to the process adds its entry here, in the same commit.
+
+**An issue does only what it says.** What is found along the way becomes its own card, linked to where it was
+found. The first spec had a list of unrelated problems in it, and they hid what was being approved.
+
+**The documentation of a use case changes with its code.** It is a must for the agent, and a check will ask for it.
+
+## 2026-12-22
+
+**The board is the only place where work starts.** Issues live in this repository, even when they touch another
+one, so that there is a single numbering. Discarded: issues in each repository, because a feature that touches
+several would have no clear home.
+
+**Inbox, Backlog and Ready are different things.** An idea, something decided, and what comes next. Only the user
+moves a card into Backlog or Ready.
+
+**The user decides twice: the spec and the result.** The agent builds between both, one task at a time. It never
+publishes.
+
+**What the agent writes starts with a big title.** It uses the user's account, and its first spec went unnoticed.
+
+**Releases are grouped by date, with no version numbers.** Backend and frontend are deployed separately, so a common
+version would mean nothing. A tag says which commit a feature is, and the changelog what reached production.
+
+**The contract changes by expand and contract.** The new piece is added, the frontend moves to it, and only then is
+the old one removed. Discarded: a contract that only grows, because what is no longer used would stay forever.
+
+**Reads use projections, not aggregates.** Loading whole aggregates for a list once went over the database quota. A
+test keeps new reads from doing it.
+
+**User experience comes before anything technical in the frontend.** A lint warning about buttons was first silenced
+one by one. The real problem was that the screens did not use the library's button. Learned: fix the cause, and
+do not widen a task to do it.
+
+**Playwright for pages, Vitest for the library and for rare cases, smoke tests for the critical path.** Enough to trust a
+change, without testing the same thing twice.
+
+**If an existing test has to change, something smells.** The agent stops and explains it.
+
+**Each repository has its own guide, and the work is always done from this one.** The ETL stays private, because it
+holds real people's data.
