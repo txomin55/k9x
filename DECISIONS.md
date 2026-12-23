@@ -1,83 +1,194 @@
 # Decisions
 
-Why K9X is built the way it is. How it works today is in [CLAUDE.md](CLAUDE.md) and [README.md](README.md);
-this file keeps the reasons, newest first. An entry is not rewritten: if a decision changes, a new one says so.
+Why K9X is built the way it is. How it works today is in [CLAUDE.md](CLAUDE.md) and [README.md](README.md); this file
+keeps the reasons, newest first.
+
+Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
+learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-23
 
-**Two agents at most, as forks, and what they share is read once.** In the first issue, the agents took 1.33 of its 1.85 million
-tokens: each one read the guides, the filters and the same classes again. Going back the next day to the same long conversation
-took another 322,000. The next issues will tell whether this lowers it.
+### 16:11 · Every decision has its time and its reason
 
-**The agent keeps the conversation on its issue.** The first one was mixed with changes to the way of working: it cost more, and its
-tokens had to be told apart by hand. Something else that comes up goes to the Inbox, unless the user insists.
+**Why:** To learn from them. A date alone does not tell the order in a day with many of them, and a decision
+with no reason cannot be judged later.
 
-**The tokens of each issue are counted, by phase.** To see where they go and improve the process. What is read again from cache
-is shown apart, because it is much cheaper and would hide the rest. Learned: counting is only exact when each issue has its
-own conversation.
+### 16:10 · The agents of an issue are forks of its conversation, two at most
 
-**A trial runs in a copy, and stops if the copy fails.** A test script went on after its copy could not be made, and deleted work
-of the day that had no commit yet. It was recovered from the session. Learned: such a script stops at the first error and checks where it
-is, and approved work gets a commit at once.
+**Why:** What costs is reading code. In the first issue the agents took 1.33 of its 1.85 million tokens: each
+one read the guides, the filters and the same classes again. A fork already has what was read.
 
-**The branches are created from the issue, one for each repository it touches.** They all show under "Development", so the
-issue leads to the code of every repository. A single branch was discarded, because it would not stand for an issue that touches
-several. The agent may create those empty branches, but it still does not push commits.
+**Learned:** a fork also carries the whole conversation on every step, so it only pays off when that
+conversation is short and about the issue. To review work, a new agent is better: a fork believes what the
+conversation believes.
 
-**Each issue is built with a new context.** What is needed has to be on the issue, where it can be read later, and not in
-a conversation. It also keeps what was said about one issue from leaking into the next.
+### 16:06 · The agent keeps the conversation on its issue
 
-**The way of working is recorded by a rule, not by a task.** A card to document the process would never be
-finished. Each change to the process adds its entry here, in the same commit.
+**Why:** The first one was mixed with changes to the way of working: it cost more, and its tokens had to be
+told apart by hand. Something else that comes up goes to the Inbox, unless the user insists.
 
-**An issue does only what it says.** What is found along the way becomes its own card, linked to where it was
-found. The first spec had a list of unrelated problems in it, and they hid what was being approved.
+### 15:59 · A trial runs in a copy, and stops if the copy fails
 
-**What could be misused is kept private until it is fixed.** The issues are public. It is told to the user and kept as a draft,
-which only they can see.
+**Why:** A test script went on after its copy could not be made, and deleted work of the day that had no
+commit yet. It was recovered from the session.
 
-**The documentation of a use case changes with its code.** It is a must for the agent, and a check asks for it. The guide of
-the backend does not say which screen uses each endpoint: that is not its responsibility, and it would go out of date.
+**Learned:** approved work gets a commit at once.
+
+### 15:57 · The tokens of each issue are counted, by phase
+
+**Why:** To see where they go and improve the process. What is read again from cache is shown apart, because
+it is much cheaper and would hide the rest.
+
+**Learned:** going back the next day to a long conversation took 322,000 tokens, only to load it.
+
+### 15:54 · The guide of the backend does not say which screen uses each endpoint
+
+**Why:** It is not the responsibility of the backend, and it would go out of date each time the frontend
+changes.
+
+### 15:52 · The branches are created from the issue, one for each repository it touches
+
+**Why:** They all show under "Development", so the issue leads to the code of every repository. The agent may
+create those empty branches, but it still does not push commits.
+
+**Discarded:** a single branch, because it would not stand for an issue that touches several repositories.
+
+### 15:44 · Each issue is built with a new context
+
+**Why:** What is needed has to be on the issue, where it can be read later, and not in a conversation. It also
+keeps what was said about one issue from leaking into the next.
+
+### 15:30 · The way of working is recorded by a rule, not by a task
+
+**Why:** A card to document the process would never be finished. Each change to the process adds its entry
+here, in the same commit.
+
+### 15:14 · What could be misused is kept private until it is fixed
+
+**Why:** The issues are public, and would tell anyone how to do it. It is told to the user and kept as a
+draft, which only they can see.
+
+### 15:11 · An issue does only what it says
+
+**Why:** The first spec had a list of unrelated problems in it, and they hid what was being approved. What is
+found along the way becomes its own card, linked to where it was found.
+
+### 15:08 · The documentation of a use case changes with its code
+
+**Why:** A guide that can be wrong is not used. It is a must for the agent, and a check asks for it.
 
 ## 2026-12-22
 
-**The board is the only place where work starts.** Issues live in this repository, even when they touch another
-one, so that there is a single numbering. Discarded: issues in each repository, because a feature that touches
-several would have no clear home.
+### 23:09 · What the agent writes starts with a big title
 
-**Inbox, Backlog and Ready are different things.** An idea, something decided, and what comes next. Only the user
-moves a card into Backlog or Ready.
+**Why:** It uses the user's account, and its first spec went unnoticed.
 
-**A card is a draft until its work starts.** Turning it into an issue is the first step of building it, so an idea that is never
-done is never public.
+### 23:08 · The board says when a card was decided and on which branch it is built
 
-**Every issue has at least one `repo:` label.** It says what it affects. The other labels are free. Learned: the default labels of
-GitHub were removed too soon, and had to be put back.
+**Why:** To see how long things wait, and to find the code from the board.
 
-**Sizes are S, M and L, by the time it takes and not by how hard it is.** Discarded: XS and XL, which added nothing.
+### 23:03 · Sizes are S, M and L, by the time it takes
 
-**The user decides twice: the spec and the result.** The agent builds between both, one task at a time. It never
-publishes.
+**Why:** What helps to choose the next issue is how long it takes, not how hard it is.
 
-**What the agent writes starts with a big title.** It uses the user's account, and its first spec went unnoticed.
+**Discarded:** XS and XL, which added nothing.
 
-**Releases are grouped by date, with no version numbers.** Backend and frontend are deployed separately, so a common
-version would mean nothing. A tag says which commit a feature is, and the changelog what reached production.
+### 22:54 · Inbox, Backlog and Ready are different things
 
-**The contract changes by expand and contract.** The new piece is added, the frontend moves to it, and only then is
-the old one removed. Discarded: a contract that only grows, because what is no longer used would stay forever.
+**Why:** An idea, something decided, and what comes next. Without Backlog, what was already decided was lost
+among the ideas. Only the user moves a card into Backlog or Ready.
 
-**Reads use projections, not aggregates.** Loading whole aggregates for a list once went over the database quota. A
-test keeps new reads from doing it.
+### 22:52 · Every issue has at least one `repo:` label
 
-**User experience comes before anything technical in the frontend.** A lint warning about buttons was first silenced
-one by one. The real problem was that the screens did not use the library's button. Learned: fix the cause, and
-do not widen a task to do it.
+**Why:** To see at a glance what it affects. The other labels are free and can be combined.
 
-**Playwright for pages, Vitest for the library and for rare cases, smoke tests for the critical path.** Enough to trust a
-change, without testing the same thing twice.
+**Learned:** the default labels of GitHub were removed too soon, and had to be put back.
 
-**If an existing test has to change, something smells.** The agent stops and explains it.
+### 22:51 · All the issues live in this repository
 
-**Each repository has its own guide, and the work is always done from this one.** The ETL stays private, because it
-holds real people's data.
+**Why:** So that there is a single numbering for branches, tags and the changelog, also when they touch
+another one.
+
+**Discarded:** issues in each repository, because a feature that touches several would have no clear home.
+
+### 22:49 · A card is a draft until its work starts
+
+**Why:** Turning it into an issue is the first step of building it, so an idea that is never done is never
+public.
+
+### 22:36 · If an existing test has to change, something smells
+
+**Why:** It usually means that something that worked is being broken. The agent stops and explains it.
+
+### 22:34 · In the ETL, the usual work is its panel, and correcting data is the exception
+
+**Why:** The panel is what makes the user's work easier. Bringing trials, deciding duplicates and loading into
+production are decisions of a person.
+
+### 22:30 · A release has a template, a changelog by date, and a tag for each feature
+
+**Why:** The changelog says what reached production, and the tag which commit it is.
+
+**Discarded:** version numbers. Backend and frontend are deployed separately, so a common version would mean
+nothing.
+
+### 22:26 · Each spec says whether the feature is on the critical path
+
+**Why:** What must never break is tested end to end before it is approved. The rest does not need it.
+
+### 22:25 · Playwright for pages, Vitest for the library and for rare cases, smoke tests with no mocks
+
+**Why:** Enough to trust a change, without testing the same thing twice.
+
+### 22:21 · User experience comes first in the frontend, and every write is optimistic
+
+**Why:** A feature that works but is not easy to use is not done.
+
+### 22:17 · Fix the cause, not the warning
+
+**Why:** Lint warnings about buttons were being silenced one by one. The real problem was that the screens did
+not use the library's button.
+
+**Learned:** a task is not widened to fix what is found. It goes to the Inbox.
+
+### 22:06 · The contract changes by expand and contract
+
+**Why:** So that it is always backward compatible: the new piece is added, the frontend moves to it, and only
+then is the old one removed.
+
+**Discarded:** a contract that only grows, because what is no longer used would stay forever.
+
+### 21:58 · The user is told before a change reads too much from the database
+
+**Why:** Supabase limits how much data leaves it. The line is about 1,000 rows in one request.
+
+### 21:58 · The board has an Inbox
+
+**Why:** Ideas and technical improvements need a place where they do not get in the way of the work.
+
+### 21:16 · The backend is hexagonal and DDD, and its reads use projections, not aggregates
+
+**Why:** Loading whole aggregates for a list once went over the database quota. A test keeps new reads from
+doing it.
+
+### 21:10 · Each repository has its own guide, with what a change must meet and how to check it
+
+**Why:** So that the agent works in each one as the user would, and knows when it is done.
+
+### 21:08 · Everything written is in English
+
+**Why:** The project is a portfolio, and anyone should be able to read it. Only the chat follows the user's
+language.
+
+### 21:06 · The ETL stays private
+
+**Why:** It holds real people's data. The rest is public.
+
+### 21:01 · The user starts the agent, one task at a time, and decides twice: the spec and the result
+
+**Why:** So that the user always knows what is being done and nothing is published without them.
+
+### 20:54 · Work is requested on a board and always done from this folder
+
+**Why:** A feature usually touches several repositories, and has to be seen whole. Each kind of work has its
+template, because not all of them need the same.
