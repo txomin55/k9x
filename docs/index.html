@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K9X: how the repositories fit together</title>
+  <meta name="description" content="What each repository of K9X is responsible for, and how they are related.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23e8382d' stroke='%2317120f' stroke-width='2'%3E%3Cellipse cx='16' cy='21' rx='8' ry='7'/%3E%3Cellipse cx='6' cy='13' rx='3' ry='4'/%3E%3Cellipse cx='12.500' cy='7' rx='3' ry='4'/%3E%3Cellipse cx='19.500' cy='7' rx='3' ry='4'/%3E%3Cellipse cx='26' cy='13' rx='3' ry='4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1 class="logo" data-text="title">K9X</h1>
+    <p class="tagline" data-text="tagline"></p>
+    <nav>
+      <button type="button" id="about-button" class="button" data-text="about"></button>
+      <a id="text-link" class="button" href="#text" data-text="readAsText"></a>
+      <a id="scene-link" class="button" href="#" data-text="backTo3d" hidden></a>
+    </nav>
+  </header>
+
+  <main id="world">
+    <section id="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div id="labels"></div>
+      <div id="bubbles" aria-hidden="true"></div>
+      <button type="button" id="play" class="button primary"></button>
+    </section>
+    <section id="panel"></section>
+  </main>
+
+  <article id="text" hidden></article>
+
+  <noscript>This page needs JavaScript. The same information is in <a href="https://github.com/txomin55/k9x#readme">the README of K9X</a>.</noscript>
+</body>
+</html>

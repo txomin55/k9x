@@ -1,0 +1,214 @@
+{
+  "page": {
+    "title": "K9X",
+    "tagline": "Five repositories, five dogs, one pack",
+    "hint": "Tap a dog to see what it does.",
+    "sceneLabel": "3D scene with the five repositories of K9X",
+    "play": "See how it works",
+    "about": "What K9X is",
+    "readAsText": "Read as text",
+    "backTo3d": "See it in 3D",
+    "noWebgl": "This device cannot show the 3D scene, so here is everything as text.",
+    "does": "What it does",
+    "doesNot": "What it does not do",
+    "technology": "Built with",
+    "why": "Why this dog",
+    "openRepository": "Open the repository",
+    "private": "Private",
+    "repositories": "The repositories",
+    "connections": "What travels between them",
+    "relatedConnections": "Connected with",
+    "howItWorks": "How it works",
+    "pause": "Pause",
+    "resume": "Go on",
+    "previous": "Previous",
+    "next": "Next",
+    "again": "Play again",
+    "close": "Close",
+    "notDrawn": "to be drawn"
+  },
+  "about": {
+    "title": "What K9X is",
+    "paragraphs": [
+      "K9X runs dog obedience competitions.",
+      "Organizers publish competitions and their stages, judges and competitors take part, and anyone can follow the classification from a phone.",
+      "It is made of five repositories. Each one has its own job, and this page shows which one, and what they hand to each other."
+    ]
+  },
+  "repositories": [
+    {
+      "id": "k9x-oas-definition",
+      "short": "Contract",
+      "dog": "The guide dog",
+      "why": "Everyone goes where it says.",
+      "saying": "This way! No shortcuts.",
+      "summary": "The API contract, shared by the backend and the frontend.",
+      "does": [
+        "Says what can be asked to the API, and what it answers",
+        "Is the source of truth: when the API changes, it changes here first"
+      ],
+      "doesNot": [
+        "It has no business rules",
+        "It has no code"
+      ],
+      "technology": ["OpenAPI 3.1"],
+      "url": "https://github.com/txomin55/k9x-oas-definition"
+    },
+    {
+      "id": "k9x-oas-generator-archetype",
+      "short": "Archetype",
+      "dog": "The mother with her litter",
+      "why": "From one contract come many puppies, all alike: the stubs.",
+      "saying": "They all look like the contract. Every one.",
+      "summary": "The template that turns the contract into Java stubs.",
+      "does": [
+        "Turns the contract into the Java stubs that the backend implements"
+      ],
+      "doesNot": [
+        "It does not decide what the API looks like: that is the contract",
+        "It has no features of its own"
+      ],
+      "technology": ["Maven"],
+      "url": "https://github.com/txomin55/k9x-oas-generator-archetype"
+    },
+    {
+      "id": "k9x-backend",
+      "short": "Backend",
+      "dog": "The sheepdog",
+      "why": "It keeps the flock together and lets nobody break the rules. The sheep are the data.",
+      "saying": "Nobody leaves the flock on my watch.",
+      "summary": "The API of K9X, and the keeper of its data.",
+      "does": [
+        "Applies the business rules",
+        "Saves the data",
+        "Runs the scheduled jobs",
+        "Sends the push notifications"
+      ],
+      "doesNot": [
+        "It does not decide the shape of the API: that comes from the contract",
+        "It has no screens"
+      ],
+      "technology": ["Java 25", "Spring Boot", "jOOQ", "PostgreSQL"],
+      "url": "https://github.com/txomin55/k9x-backend"
+    },
+    {
+      "id": "k9x-frontend",
+      "short": "Frontend",
+      "dog": "The show dog",
+      "why": "It is the one that the public sees.",
+      "saying": "My good side? Both of them.",
+      "summary": "The web app that people install and use.",
+      "does": [
+        "Shows the screens and their texts",
+        "Is designed to work offline",
+        "Receives the push notifications in the browser"
+      ],
+      "doesNot": [
+        "It does not write by hand what the API sends: the types come from the contract",
+        "It never touches the database: it asks the backend"
+      ],
+      "technology": ["SolidJS", "TanStack", "Vite"],
+      "url": "https://github.com/txomin55/k9x-frontend"
+    },
+    {
+      "id": "k9x-etl",
+      "short": "ETL",
+      "dog": "The bloodhound",
+      "why": "It follows old trails and digs up bones: the past results.",
+      "saying": "Snif… this one is years old. Delicious!",
+      "summary": "Brings the history: the past results that the federations publish.",
+      "does": [
+        "Takes the results that the federations publish",
+        "Puts them all in one format",
+        "Works out which dogs and judges are the same",
+        "Loads them into the database, once a person has checked them"
+      ],
+      "doesNot": [
+        "It is not part of the app: it does not answer requests",
+        "It is not public, because it holds real people's data"
+      ],
+      "technology": ["Python"],
+      "private": true
+    }
+  ],
+  "connections": [
+    {
+      "id": "contract-archetype",
+      "from": "k9x-oas-definition",
+      "to": "k9x-oas-generator-archetype",
+      "what": "openapi.yaml",
+      "text": "The whole contract is one file, and the archetype turns it into code."
+    },
+    {
+      "id": "archetype-backend",
+      "from": "k9x-oas-generator-archetype",
+      "to": "k9x-backend",
+      "what": "Java stubs",
+      "text": "The backend implements the stubs, so its API has the shape that the contract says."
+    },
+    {
+      "id": "contract-frontend",
+      "from": "k9x-oas-definition",
+      "to": "k9x-frontend",
+      "what": "The types of the API",
+      "text": "The types of the frontend are generated from the same contract."
+    },
+    {
+      "id": "frontend-backend",
+      "from": "k9x-frontend",
+      "to": "k9x-backend",
+      "twoWay": true,
+      "what": "Requests and answers",
+      "text": "The app asks, and the backend applies the rules and answers with data."
+    },
+    {
+      "id": "etl-backend",
+      "from": "k9x-etl",
+      "to": "k9x-backend",
+      "what": "Historical results",
+      "text": "They go straight into the database of the backend, without passing through its API."
+    }
+  ],
+  "animation": [
+    {
+      "title": "The guide dog shows the way",
+      "text": "The contract says what can be asked, and what is answered.",
+      "characters": ["k9x-oas-definition"],
+      "connections": [],
+      "sounds": []
+    },
+    {
+      "title": "The puppies run to the sheepdog",
+      "text": "The contract becomes Java stubs, which the backend implements.",
+      "characters": ["k9x-oas-generator-archetype", "k9x-backend"],
+      "connections": ["contract-archetype", "archetype-backend"],
+      "sounds": []
+    },
+    {
+      "title": "The show dog goes the same way",
+      "text": "The frontend takes its types from the same contract.",
+      "characters": ["k9x-oas-definition", "k9x-frontend"],
+      "connections": ["contract-frontend"],
+      "sounds": []
+    },
+    {
+      "title": "A bark, and a sheep for an answer",
+      "text": "The frontend asks, and the backend applies the rules and answers with data.",
+      "characters": ["k9x-frontend", "k9x-backend"],
+      "connections": ["frontend-backend"],
+      "sounds": []
+    },
+    {
+      "title": "The bloodhound brings an old bone",
+      "text": "The history is loaded straight into the database of the backend.",
+      "characters": ["k9x-etl", "k9x-backend"],
+      "connections": ["etl-backend"],
+      "sounds": [
+        { "from": 0.03, "to": 0.2, "who": "k9x-etl", "text": "Dig! Dig!" },
+        { "from": 0.24, "to": 0.34, "who": "k9x-etl", "text": "Aha!" },
+        { "from": 0.77, "to": 0.86, "who": "flock", "text": "Poof!" },
+        { "from": 0.88, "to": 1, "who": "flock", "text": "Baaa!" }
+      ]
+    }
+  ]
+}
