@@ -114,7 +114,8 @@ A release is an issue made with the Release template. It can carry several issue
 
 1. The user asks for it. The agent opens the draft of the release with the issues in To test that the user
    approved, what needs attention and how to go back.
-2. The user merges and deploys, following its steps.
+2. The user merges and deploys, following its steps. GitHub deletes each branch when its pull request is merged; the agent
+   then deletes the local one, after checking that `origin/main` has it.
 3. The user says it is published. Then the agent, locally:
    - adds the entry to `CHANGELOG.md`: the date, and under Features, Fixes and Maintenance one line per
      issue, with its link and repositories. It says what the user of the app notices. There are no version

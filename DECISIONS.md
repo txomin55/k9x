@@ -8,6 +8,10 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-23
 
+### 16:15 · A branch is deleted when its pull request is merged
+
+**Why:** What is left are the branches of work that is still open. The tag of the issue says where the merged one is.
+
 ### 16:11 · Every decision has its time and its reason
 
 **Why:** To learn from them. A date alone does not tell the order in a day with many of them, and a decision
