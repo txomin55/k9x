@@ -5,6 +5,9 @@ this file keeps the reasons, newest first. An entry is not rewritten: if a decis
 
 ## 2026-12-23
 
+**The branch is created from the issue.** It shows under "Development", so the issue leads to the code of every
+repository. The agent may create that empty branch, but it still does not push commits.
+
 **Each issue is built with a new context.** What is needed has to be on the issue, where it can be read later, and not in
 a conversation. It also keeps what was said about one issue from leaking into the next.
 
