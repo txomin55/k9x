@@ -4,6 +4,8 @@
     python3 scripts/tokens.py                                    the last session of this folder
     python3 scripts/tokens.py --since 2027-01-10T09:00           only from then on (local time), to count one phase
     python3 scripts/tokens.py --since ... --until ... <session>  another session, by its id
+    python3 scripts/tokens.py --skip 2027-01-10T09:20/2027-01-10T09:35   leaves out what was about something else;
+                                                                 it can be repeated, and does not touch the agents
 
 It counts the conversation and the agents that it started. It prints figures only, never what was said.
 """
@@ -20,7 +22,7 @@ def when(text):
     return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone()
 
 
-def usage(file, since, until):
+def usage(file, since, until, skip=()):
     """One entry per answer: a session file repeats it on several lines, and the last one is complete."""
     answers = {}
     for line in file.open():
@@ -32,6 +34,8 @@ def usage(file, since, until):
         if not isinstance(message, dict) or not message.get("usage") or not entry.get("timestamp"):
             continue
         at = when(entry["timestamp"])
+        if any(start <= at < end for start, end in skip):
+            continue
         if (since is None or at >= since) and (until is None or at < until):
             answers[message.get("id")] = message["usage"]
     keys = ("input_tokens", "cache_creation_input_tokens", "output_tokens", "cache_read_input_tokens")
@@ -44,6 +48,7 @@ def main():
     parser.add_argument("session", nargs="?")
     parser.add_argument("--since", type=when)
     parser.add_argument("--until", type=when)
+    parser.add_argument("--skip", type=lambda t: tuple(when(x) for x in t.split("/")), action="append", default=[])
     args = parser.parse_args()
 
     files = [SESSIONS / f"{args.session}.jsonl"] if args.session else \
@@ -54,7 +59,7 @@ def main():
     agents = [usage(f, args.since, args.until)
               for f in sorted((main_file.with_suffix("") / "subagents").glob("agent-*.jsonl"))]
     agents = [a for a in agents if a[0]]
-    rows = [("Conversation", usage(main_file, args.since, args.until))]
+    rows = [("Conversation", usage(main_file, args.since, args.until, args.skip))]
     rows.append((f"Agents ({len(agents)})", tuple(sum(c) for c in zip(*agents)) if agents else (0, 0, 0, 0)))
     rows.append(("**Total**", tuple(a + b for a, b in zip(rows[0][1], rows[1][1]))))
 

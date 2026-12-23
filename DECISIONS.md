@@ -5,6 +5,9 @@ this file keeps the reasons, newest first. An entry is not rewritten: if a decis
 
 ## 2026-12-23
 
+**The agent keeps the conversation on its issue.** The first one was mixed with changes to the way of working: it cost more, and its
+tokens had to be told apart by hand. Something else that comes up goes to the Inbox, unless the user insists.
+
 **The tokens of each issue are counted, by phase.** To see where they go and improve the process. What is read again from cache
 is shown apart, because it is much cheaper and would hide the rest. Learned: counting is only exact when each issue has its
 own conversation.
