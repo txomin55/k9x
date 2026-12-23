@@ -48,9 +48,6 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   - `Start date`: the day the card moved to Backlog.
   - `Branch`: the name of the branch, when the card moves to In progress. It is also written in a comment on
     the issue, with the repositories that have it.
-- When the card moves to In progress, the branch is also created on GitHub from the issue, so that it shows under
-  "Development". Once for each repository in scope, and then the same branch is used locally:
-  `gh issue develop <issue> -R txomin55/k9x --branch-repo txomin55/<repo> --name feat/<issue>-<slug> --base main`
 - An issue does only what it says. What the agent finds along the way goes to the Inbox as its own card, and
   not into the spec. The first line of the card is `**Found in:** <link to the issue>`, and it is kept when the
   card becomes an issue, so that GitHub links both.
@@ -71,7 +68,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 
 1. Every affected repository must be clean (`git -C <repo> status --short`). If one is not, it is
    the user's work in progress: stop.
-2. Create the branch `feat/<issue>-<slug>` in each of them, with the same name, from the issue on GitHub.
+2. Create the branch `feat/<issue>-<slug>` in each of them, with the same name.
 3. Go in this order, passing each check before moving on: contract, backend, frontend, ETL.
 4. Commit once per repository, on its branch.
 5. Comment on the issue: what changed in each repository, what was checked and how, and what the
@@ -112,8 +109,7 @@ changelog only says what is noticed in the app.
 - If an existing test has to change for the work to pass, something smells. Stop and tell the user which
   test, what it protects and why it would change. Go on only when they agree. Adding tests is fine, and so
   is changing them when that is what the issue asks for.
-- Never push, merge, open pull requests or deploy, in any repository. The user does. The only exception is creating
-  the empty branch of an issue, as said above: its commits stay local until the user asks to push them.
+- Never push, merge, open pull requests or deploy, in any repository. The user does.
 - Never run anything that reads or writes production. `k9x-etl/CLAUDE.md` lists its commands that do.
 - Never read or print credentials: `.env*` (except `.env.example`), `gradle.properties` in the
   backend, or `.k9x-token` in the frontend.
