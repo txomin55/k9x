@@ -33,7 +33,11 @@ finished. Each change to the process adds its entry here, in the same commit.
 **An issue does only what it says.** What is found along the way becomes its own card, linked to where it was
 found. The first spec had a list of unrelated problems in it, and they hid what was being approved.
 
-**The documentation of a use case changes with its code.** It is a must for the agent, and a check will ask for it.
+**What could be misused is kept private until it is fixed.** The issues are public. It is told to the user and kept as a draft,
+which only they can see.
+
+**The documentation of a use case changes with its code.** It is a must for the agent, and a check asks for it. The guide of
+the backend does not say which screen uses each endpoint: that is not its responsibility, and it would go out of date.
 
 ## 2026-12-22
 
@@ -43,6 +47,14 @@ several would have no clear home.
 
 **Inbox, Backlog and Ready are different things.** An idea, something decided, and what comes next. Only the user
 moves a card into Backlog or Ready.
+
+**A card is a draft until its work starts.** Turning it into an issue is the first step of building it, so an idea that is never
+done is never public.
+
+**Every issue has at least one `repo:` label.** It says what it affects. The other labels are free. Learned: the default labels of
+GitHub were removed too soon, and had to be put back.
+
+**Sizes are S, M and L, by the time it takes and not by how hard it is.** Discarded: XS and XL, which added nothing.
 
 **The user decides twice: the spec and the result.** The agent builds between both, one task at a time. It never
 publishes.

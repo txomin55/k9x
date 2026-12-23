@@ -43,6 +43,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
     turn it is and what to do.
   - In the chat, it says the same with a title before starting a task, and each time it writes a comment or
     moves a card.
+- The `Size` of a card is S, M or L, by the time it takes and not by how hard it is. The agent proposes it and the user has the
+  last word.
 - Three fields of the board tell when, where and how much. The agent fills them in, and checks them each time it opens
   the board, because GitHub does not do it on its own:
   - `Start date`: the day the card moved to Backlog.
