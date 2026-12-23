@@ -88,6 +88,21 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
    `Tokens` field of the board the sum of both, and in the comment one line with what took the most and what would have
    saved it. Leave out with `--skip` what was about something else, and say so.
 
+### Launching agents
+
+What costs is reading code, and each agent starts by reading everything again.
+
+- By default, none: the conversation of the issue does the work. Launch them only when there is a lot to do in parts that do
+  not need each other.
+- Two at most. If it seems to need more, tell the user why before launching them.
+- Before launching them, read once what they all need and write it in one short file outside the repositories: the rules
+  that apply, how the shared classes work, with `file:line`, and what is already known. Each agent reads that file, not the
+  sources again.
+- Give each one a closed list of what to do and what to read, and an example already approved, if there is one.
+- Ask for a short report: what it did, what it found and what it doubts.
+- An issue left for the next day goes on in a new conversation, from what is written on the issue. Going back to a long one
+  loads it whole again.
+
 ## Releasing
 
 A release is an issue made with the Release template. It can carry several issues.
