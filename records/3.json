@@ -1,0 +1,66 @@
+{
+  "issue": 3,
+  "title": "Issues are grouped in milestones, starting with the documentation",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-24T13:36:30Z",
+      "from": "Ready",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-24T14:09:04Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-24T14:22:11Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-24T14:27:11Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-24T14:31:28Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "spec": {
+    "edits": [],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-24T14:30:59Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-24T14:31:11Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "tokens": {
+    "spec": 22414,
+    "build": 3527
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Saying in the issue which issues belong to the milestone, as it already had some about something else"
+  }
+}
