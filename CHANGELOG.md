@@ -7,6 +7,14 @@ none, and names the repositories it touched. Times are Spanish time.
 
 In `main`, and not released yet.
 
+Nothing yet.
+
+## 2026-12-24 16:44 · release-2026-12-24
+
+**Release:** [#28](https://github.com/txomin55/k9x/issues/28)
+
+**Repositories:** [k9x-backend](https://github.com/txomin55/k9x-backend/releases/tag/release-2026-12-24), [k9x-frontend](https://github.com/txomin55/k9x-frontend/releases/tag/release-2026-12-24), [k9x](https://github.com/txomin55/k9x)
+
 ### Features
 
 - The page of a dog that nobody owns offers to claim it. [433d5dd](https://github.com/txomin55/k9x-frontend/commit/433d5dd3fe5bfa4471525c287188d640acf48290) · k9x-backend, k9x-frontend
