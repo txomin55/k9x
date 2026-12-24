@@ -11,6 +11,7 @@
     "resume": "Go on",
     "close": "Close",
     "openOutside": "Open in a new tab",
+    "loading": "Loading…",
     "responsible": "Responsible for",
     "federations": "Federations",
     "notFor": "Not for",
@@ -81,7 +82,7 @@
       "responsible": "Business rules, saving data, scheduled jobs and push notifications",
       "notFor": "Deciding the shape of the API",
       "goesTo": [
-        ["Production on Fly.io, in Frankfurt: ", { "text": "API status", "url": "https://k9x-backend.fly.dev/actuator/health", "inside": "API status" }],
+        ["Production on ", { "text": "Fly.io", "url": "https://fly.io/apps/k9x-backend" }, ", in Frankfurt: ", { "text": "liveness", "url": "https://k9x-backend.fly.dev/actuator/health/liveness", "inside": "Backend, liveness" }],
         "Staging on Render",
         "By hand"
       ],

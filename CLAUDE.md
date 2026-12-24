@@ -134,6 +134,8 @@ changelog only says what is noticed in the app.
 - **Must:** a change to the way of working adds its entry to `DECISIONS.md` in the same commit: the date and the time
   it was decided, what was decided, why, and what was discarded or learned if anything was. That covers this guide, the templates, the board, and the
   guides of the other repositories. A correction of wording needs none. The file is public: nothing private goes in it.
+- **Must:** a change in what a repository is responsible for, or in how two of them are related, updates `docs/data.json` in the
+  same task. `python3 scripts/check_page.py` checks it. The page is published by hand, with a release.
 - Everything written is in English: issues, specs, comments, branches, commits, code and docs. Only
   the chat with the user follows the user's language.
 - `k9x-oas-definition/openapi.yaml` is the source of truth for the API, and it is always backward

@@ -61,13 +61,15 @@ function from(c, id) {
 
 const viewer = $('viewer');
 function view({ url, inside: title }) {
+  const loading = h('p', { class: 'loading', role: 'status' }, h('span', { class: 'spinner', 'aria-hidden': 'true' }), say.loading);
   viewer.replaceChildren(
     h('div', { class: 'head' },
       h('h2', { id: 'viewer-title' }, title),
       out(say.openOutside, url),
       h('button', { type: 'button', class: 'close', 'aria-label': say.close, onclick: () => viewer.close() }, h('span', { 'aria-hidden': 'true' }, '✕'))),
     // It cannot take this page to another address
-    h('iframe', { src: url, title, referrerpolicy: 'no-referrer', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox' }));
+    h('div', { class: 'site' }, loading,
+      h('iframe', { src: url, title, referrerpolicy: 'no-referrer', onload: () => loading.remove(), sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox' })));
   scene?.sleep(true);
   viewer.showModal();
 }

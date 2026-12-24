@@ -148,13 +148,17 @@ canvas { position: fixed; inset: 0; display: block; }
 .outlet:empty { display: none; }
 
 /* Another site, in a dialog */
-#viewer { width: min(1200px, 100vw - 48px); max-width: none; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-height: none; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--paper); color: var(--ink); box-shadow: 0 14px 44px #4a5a6a50; }
+#viewer { width: min(960px, 100vw - 48px); max-width: none; height: min(680px, 100vh - 96px); max-height: none; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: var(--paper); color: var(--ink); box-shadow: 0 14px 44px #4a5a6a50; }
 #viewer[open] { display: flex; flex-direction: column; }
 #viewer::backdrop { background: #2f394980; }
 #viewer .head { position: static; align-items: center; padding: 8px 10px 8px 24px; }
 #viewer h2 { margin-right: auto; }
 #viewer .close { margin: 0; }
-#viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+#viewer .site { position: relative; flex: 1; min-height: 0; }
+#viewer iframe { display: block; width: 100%; height: 100%; border: 0; }
+.loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--paper); color: var(--soft); }
+.spinner { width: 34px; height: 34px; border: 4px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: turn .9s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
 
 /* Upright: the chain goes from top to bottom, and the card opens from below */
 @media (max-aspect-ratio: 9/10) {
@@ -178,13 +182,13 @@ canvas { position: fixed; inset: 0; display: block; }
   .first { padding: 6px 20px 20px; }
   .lead { font-size: 22px; }
   .rest { padding: 20px 20px 28px; }
-  #viewer { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
+  #viewer { width: calc(100vw - 20px); height: 82vh; height: 82dvh; }
   #viewer .head { padding-left: 16px; }
   #viewer .head h2 { font-size: 16px; }
   #viewer .head a { font-size: 14px; }
 }
 @media (max-height: 520px) { #caption { min-height: 64px; padding-bottom: 8px; } #moment { font-size: 16px; } #bar { height: 56px; } #card { top: 56px; max-height: calc(100vh - 64px); } }
-@media (prefers-reduced-motion: reduce) { #pause { display: none; } }
+@media (prefers-reduced-motion: reduce) { #pause { display: none; } .spinner { animation: none; } }
 
 /* Text version */
 #text { max-width: 720px; margin: 0 auto; padding: 16px var(--edge) 80px; }

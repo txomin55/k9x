@@ -8,6 +8,8 @@ pieces fit together, and it is where every change is requested, whichever piece 
 
 ## The pieces
 
+**[See them working together](https://txomin55.github.io/k9x/)**, in an interactive page.
+
 | Repository | What it does | Built with |
 |---|---|---|
 | [k9x-oas-definition](https://github.com/txomin55/k9x-oas-definition) | The API contract, shared by backend and frontend | OpenAPI 3.1 |
@@ -20,7 +22,8 @@ pieces fit together, and it is where every change is requested, whichever piece 
 flowchart LR
     contract[k9x-oas-definition] -->|openapi.yaml| archetype[k9x-oas-generator-archetype]
     archetype -->|Java stubs| backend[k9x-backend]
-    frontend[k9x-frontend] -->|HTTP| backend
+    contract -->|API types| frontend[k9x-frontend]
+    frontend -->|HTTP| backend
     backend -->|reads and writes| db[(PostgreSQL)]
     etl[k9x-etl] -->|loads history| db
 ```

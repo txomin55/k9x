@@ -6,7 +6,33 @@ keeps the reasons, newest first.
 Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
 learned. An entry is not rewritten: if a decision changes, a new one says so.
 
+## 2026-12-24
+
+### 14:20 · The documentation page is a chain of simple objects
+
+**Why:** What has to be understood is how a change travels through the repositories, and a chain shows just that.
+
+**Discarded:** six drafts with dogs that had a job, on a meadow, on islands, in a town and in a row. The look was liked, but
+the metaphor explained nothing and had to be explained itself.
+
+**Learned:** something visual is not defined with text. Examples that the user likes come before the spec, and a rough image of
+each idea before building it: the first draft took 31 minutes to be seen, and the one that was approved, 6.
+
 ## 2026-12-23
+
+### 21:33 · A change in what a repository does, or in how two are related, updates the documentation page
+
+**Why:** A page that nobody has to update is soon false. Its texts are in one data file, `docs/data.json`, so that doing it
+does not mean touching the scene. A script finds what is missing, but not whether a text is right.
+
+### 21:30 · The documentation page is published by hand, with a release
+
+**Why:** It goes out like the backend and the frontend, when the user decides. Merging publishes nothing.
+
+### 21:28 · The documentation page explains the relations between the repositories, not use cases
+
+**Why:** It is a summary of the project, and a use case is too much detail for it. The timelines of features and data releases
+are left for later.
 
 ### 16:16 · Tags and the changelog are only made in a release
 

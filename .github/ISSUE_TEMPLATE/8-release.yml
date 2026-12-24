@@ -24,6 +24,7 @@ body:
         - label: "k9x-frontend"
         - label: "k9x-etl (code or a data load)"
         - label: "k9x-oas-generator-archetype"
+        - label: "k9x (the documentation page)"
   - type: textarea
     id: attention
     attributes:
@@ -55,6 +56,8 @@ body:
         - [ ] Backend: it is healthy before going on
         - [ ] Frontend: merge and run its deployment
         - [ ] ETL: merge, and load the data if there is any
+        - [ ] Documentation page: merge in k9x, and run "Deploy page" from its Actions tab, on `main`
+        - [ ] Documentation page: it opens at https://txomin55.github.io/k9x/, on a phone and on desktop
     validations:
       required: true
   - type: textarea
