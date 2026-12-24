@@ -8,6 +8,11 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 15:30 · Issues are grouped in milestones, and `Initial review` is the one for documentation
+
+**Why:** It shows how much is left of something that takes many issues. A milestone that takes everything says nothing, so the
+issues about tests and about the way of working left it.
+
 ### 15:29 · The agent adds the missing `repo:` labels when it takes a card from Ready
 
 **Why:** A card that was a draft becomes an issue with no labels, and asking the user for something that the issue already says
