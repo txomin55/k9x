@@ -45,9 +45,10 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
     moves a card.
 - The `Size` of a card is S, M or L, by the time it takes and not by how hard it is. The agent proposes it and the user has the
   last word.
-- Three fields of the board tell when, where and how much. The agent fills them in, and checks them each time it opens
-  the board, because GitHub does not do it on its own:
-  - `Start date`: the day the card moved to Backlog.
+- Three fields of the board tell when, where and how much. The agent fills them in, because GitHub does not do it on
+  its own:
+  - `Start date`: the day the card moved to Backlog. The agent writes it when it takes the card from Ready, and reads the
+    day from the history of the issue. A card that was a draft then has no history: ask the user.
   - `Branch`: the name of the branch, when the card moves to In progress. It is also written in a comment on
     the issue, with the repositories that have it.
 - When the card moves to In progress, one branch **for each repository the issue touches** is created on GitHub from the

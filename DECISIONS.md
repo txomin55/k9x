@@ -8,6 +8,13 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 15:10 · The start date is written when the agent takes the card from Ready
+
+**Why:** GitHub does not fill in dates on its own, and checking the whole board each time was forgotten: five cards had none.
+Taking a card is a step that is never skipped.
+
+**Discarded:** a scheduled task, which needs a token that can write on the board, and a script, which is more than this needs.
+
 ### 14:20 · The documentation page is a chain of simple objects
 
 **Why:** What has to be understood is how a change travels through the repositories, and a chain shows just that.
