@@ -60,7 +60,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   card becomes an issue, so that GitHub links both.
 - What could be misused, such as a missing check, is told to the user and kept as a private card. It is never
   written in a public issue or in a spec.
-- One task at a time. Do not start another while a card is in In progress.
+- One issue is built at a time: only one card can be in In progress. Specs can be written meanwhile, as they change no
+  code: a card in Ready can always go to Spec review.
 - **Each issue is built with a new context.** The agent that builds it starts from this guide, the guides of the
   repositories, and the issue with its comments, and from nothing else. So whatever was agreed in the chat is written on the
   issue before starting.

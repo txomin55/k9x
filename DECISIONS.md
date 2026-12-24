@@ -8,6 +8,11 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 15:21 · Specs can be written while another issue is being built
+
+**Why:** What clashes is two issues changing the code at once. A spec only reads it, and having the next one ready means that
+nobody waits. It replaces "one task at a time".
+
 ### 15:10 · The start date is written when the agent takes the card from Ready
 
 **Why:** GitHub does not fill in dates on its own, and checking the whole board each time was forgotten: five cards had none.
