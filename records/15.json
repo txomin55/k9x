@@ -1,0 +1,157 @@
+{
+  "issue": 15,
+  "title": "Only our own pages can show the app inside them",
+  "repos": [
+    "k9x-frontend"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-24T14:04:04Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-24T14:09:09Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-24T14:37:10Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-24T15:09:24Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-24T15:26:45Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-24T15:10:43Z",
+      "2026-12-24T15:26:34Z"
+    ],
+    "changes": [
+      {
+        "at": "2026-12-24T15:10:37Z",
+        "cause": "not-asked",
+        "what": "Only production is deployed, and lint does not have to pass"
+      },
+      {
+        "at": "2026-12-24T15:26:33Z",
+        "cause": "not-asked",
+        "what": "No tests: the change is only configuration"
+      }
+    ]
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-24T14:38:36Z",
+      "repo": "k9x-frontend",
+      "check": "make verify",
+      "passed": false,
+      "seconds": 23
+    },
+    {
+      "at": "2026-12-24T15:10:45Z",
+      "repo": "k9x-frontend",
+      "check": "make verify-types",
+      "passed": true,
+      "seconds": 12
+    },
+    {
+      "at": "2026-12-24T15:10:57Z",
+      "repo": "k9x-frontend",
+      "check": "make verify-unit-library",
+      "passed": true,
+      "seconds": 6
+    },
+    {
+      "at": "2026-12-24T15:11:03Z",
+      "repo": "k9x-frontend",
+      "check": "make verify-unit-app",
+      "passed": false,
+      "seconds": 13
+    },
+    {
+      "at": "2026-12-24T15:11:16Z",
+      "repo": "k9x-frontend",
+      "check": "make e2e",
+      "passed": false,
+      "seconds": 191
+    },
+    {
+      "at": "2026-12-24T15:14:34Z",
+      "repo": "k9x-frontend",
+      "check": "pnpm --filter ./ui/app test:smoke",
+      "passed": false,
+      "seconds": 275
+    },
+    {
+      "at": "2026-12-24T15:19:28Z",
+      "repo": "k9x-frontend",
+      "check": "make verify-types",
+      "passed": true,
+      "seconds": 12
+    },
+    {
+      "at": "2026-12-24T15:19:40Z",
+      "repo": "k9x-frontend",
+      "check": "make verify-unit-library",
+      "passed": true,
+      "seconds": 6
+    },
+    {
+      "at": "2026-12-24T15:19:46Z",
+      "repo": "k9x-frontend",
+      "check": "make verify-unit-app",
+      "passed": false,
+      "seconds": 12
+    },
+    {
+      "at": "2026-12-24T15:19:59Z",
+      "repo": "k9x-frontend",
+      "check": "make e2e",
+      "passed": false,
+      "seconds": 170
+    },
+    {
+      "at": "2026-12-24T15:23:21Z",
+      "repo": "k9x-frontend",
+      "check": "make e2e SPEC=src/routes/my/competitions/stages.organizer.spec.ts src/routes/my/dogs/list",
+      "passed": false,
+      "seconds": 43
+    },
+    {
+      "at": "2026-12-24T15:24:04Z",
+      "repo": "k9x-frontend",
+      "check": "make e2e SPEC=src/routes/my/competitions/stages.organizer.spec.ts src/routes/my/dogs/list",
+      "passed": false,
+      "seconds": 42
+    },
+    {
+      "at": "2026-12-24T15:25:19Z",
+      "repo": "k9x-frontend",
+      "check": "sh -c cd \"$UNCHANGED\" && make e2e SPEC=\"$SPEC\"",
+      "passed": false,
+      "seconds": 44
+    }
+  ],
+  "tokens": {
+    "spec": 142752,
+    "build": 72159
+  },
+  "definition": {
+    "enough": false,
+    "helped": "What to change was clear, but not which checks a change that is only configuration needs: that was decided twice while building"
+  }
+}
