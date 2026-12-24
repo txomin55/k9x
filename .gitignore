@@ -7,3 +7,4 @@ k9x-oas-generator-archetype/
 .run/
 .idea/
 .records/
+__pycache__/
