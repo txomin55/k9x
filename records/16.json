@@ -1,0 +1,68 @@
+{
+  "issue": 16,
+  "title": "Python's generated files are not tracked in k9x",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-24T14:08:56Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-24T14:27:41Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-24T14:35:09Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-24T14:36:33Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "spec": {
+    "edits": [],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-24T14:35:14Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-24T14:35:14Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-24T14:36:31Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "tokens": {
+    "spec": 8857,
+    "build": 10101
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Nothing: the issue already said what to change"
+  }
+}
