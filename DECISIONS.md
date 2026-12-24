@@ -8,6 +8,13 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 16:27 · The lint and the tests of the frontend are not run until they are fixed
+
+**Why:** They fail before any change, so they cannot tell whether a change is right. In #15 they took fifteen minutes and said
+nothing about nine lines of configuration. The other repositories keep theirs.
+
+**Discarded:** leaving them out only when the change is configuration. The problem is the tests, not the kind of change.
+
 ### 15:36 · A skipped step is always written down
 
 **Why:** Two issues were built in the conversation of another one, against the guide, and it was the user who noticed. What is

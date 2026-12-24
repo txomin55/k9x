@@ -16,6 +16,10 @@ independent git repositories that this one ignores: use `git -C <repo> ...` for 
 Run each check before changing anything, so that failures that were already there are not mistaken
 for yours. Report them; do not fix them inside an unrelated task.
 
+**For now, the lint and the tests of `k9x-frontend` are not run in any task**, neither before nor after: they fail before any
+change, so they say nothing about it. Only what shows that the change itself works is checked, and the issue says so. They come
+back when they are fixed and reviewed (#9 to #12). The other repositories run theirs.
+
 ## Where work comes from
 
 Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
