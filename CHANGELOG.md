@@ -1,3 +1,36 @@
 # Changelog
 
-What reached production, by date. Each line links to its issue and names the repositories it touched.
+What reached production, newest first, and what is waiting to go out. Each line links to its issue, or to its commit if it has
+none, and names the repositories it touched. Times are Spanish time.
+
+## Ongoing
+
+In `main`, and not released yet.
+
+### Features
+
+- The page of a dog that nobody owns offers to claim it. [433d5dd](https://github.com/txomin55/k9x-frontend/commit/433d5dd3fe5bfa4471525c287188d640acf48290) · k9x-backend, k9x-frontend
+- "My competitions" hides the finished ones, unless "Show finished" is chosen. [f035692](https://github.com/txomin55/k9x-frontend/commit/f035692b05ee5707a87993e8febbdc55b28f02b5) · k9x-frontend
+
+### Fixes
+
+- Notifications show the logo of K9X only once. [80f0ff5](https://github.com/txomin55/k9x-frontend/commit/80f0ff5558cd0103ea75de446681f8c4cc24e876) · k9x-frontend
+- The maintenance screen no longer scrolls sideways on a phone. [82b3302](https://github.com/txomin55/k9x-frontend/commit/82b3302bf80cacbc87700dbdca9a4482b56c4ae4) · k9x-frontend
+
+### Documentation
+
+- An interactive page shows how the repositories of K9X work together. [#2](https://github.com/txomin55/k9x/issues/2) · k9x
+- A guide to every endpoint of the API and its use case. [#1](https://github.com/txomin55/k9x/issues/1) · k9x-backend
+
+### Configuration
+
+- Only the pages of K9X can show the app inside them. [#15](https://github.com/txomin55/k9x/issues/15) · k9x-frontend
+- The library of components publishes its Storybook in a new project. [#14](https://github.com/txomin55/k9x/issues/14) · k9x-frontend
+- Issues are grouped in milestones. [#3](https://github.com/txomin55/k9x/issues/3) · k9x
+- Each issue leaves a record of how it went. [#13](https://github.com/txomin55/k9x/issues/13) · k9x
+- Python's generated files are not tracked. [#16](https://github.com/txomin55/k9x/issues/16) · k9x
+
+### Maintenance
+
+- The organizer's list of competitions needs fewer reads. [2f0307f](https://github.com/txomin55/k9x-backend/commit/2f0307fed97248f07e2e5e552129ec30977067a7) · k9x-backend
+- The import log is kept for an hour, instead of being read each time. [21de0eb](https://github.com/txomin55/k9x-backend/commit/21de0eb7a7dfb8d090f136c953ed0785e5e34c2e) · k9x-backend

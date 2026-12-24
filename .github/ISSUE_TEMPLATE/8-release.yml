@@ -67,7 +67,7 @@ body:
       value: |
         - [ ] Production opens, and what was published is there
         - [ ] The critical path that can be checked without changing real data works
-        - [ ] CHANGELOG.md has its entry
+        - [ ] In CHANGELOG.md, `Ongoing` is now the entry of this release, with its time, repositories and links
         - [ ] Every issue has its tag in each repository it touched, and the tags are pushed
         - [ ] The issues are closed, in Published
     validations:

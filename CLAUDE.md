@@ -146,17 +146,27 @@ What costs is reading code, and each agent starts by reading everything again.
 
 ## Releasing
 
-A release is an issue made with the Release template. It can carry several issues. **Tags and the changelog are only made
-here.** An issue that is merged on its own gets neither: its card goes to Published and it is closed.
+A release is an issue made with the Release template. It can carry several issues. **Tags are only made here.**
+
+**Must: `CHANGELOG.md` is always up to date.** What is merged and not released yet is gathered in `Ongoing`, at the top: the
+agent adds the line of an issue as soon as it is in `main`, without being asked. A release takes what is in `Ongoing` and
+leaves it empty. The documentation page will show it, so the format is always the same:
+
+- Title: `## <date> <time> · release-<date>`, with the time when the last deployment ended, in Spanish time.
+- `**Release:**` its issue. `**Repositories:**` the ones that were published, each with the link to its release on GitHub, or
+  to the repository if it has none.
+- `### Features`, `### Fixes`, `### Documentation`, `### Configuration` and `### Maintenance`, only the ones that have something.
+  The way of working goes in Configuration. One line for each issue: what changes, as the user of the app notices it if they do,
+  the link to the issue, or to the commit if there is none, and its repositories. No version numbers.
 
 1. The user asks for it. The agent opens the draft of the release with the issues in To test that the user
    approved, what needs attention and how to go back.
 2. The user merges and deploys, following its steps. GitHub deletes each branch when its pull request is merged; the agent
    then deletes the local one, after checking that `origin/main` has it.
 3. The user says it is published. Then the agent, locally:
-   - adds the entry to `CHANGELOG.md`: the date, and under Features, Fixes and Maintenance one line per
-     issue, with its link and repositories. It says what the user of the app notices. There are no version
-     numbers.
+   - turns `Ongoing` of `CHANGELOG.md` into the entry of the release.
+   - checks that the tag `release-<date>` is in every repository that was deployed. The deployment creates it, with its
+     options `create_release` and `release_tag`.
    - creates an annotated tag per issue, with the same name in every repository it touched, on the commit in
      `main` that was published: `feature/<issue>-<slug>`, `fix/<issue>-<slug>` or `chore/<issue>-<slug>`.
      Its message is the title of the issue and its link.
