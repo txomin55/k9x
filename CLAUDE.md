@@ -38,6 +38,10 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 - Every issue has at least one `repo:` label, one for each repository it affects. If it is missing, the agent adds it when it
   takes the card from Ready, from what the issue says, and tells the user. It only asks when that is not clear. The other labels
   are free, and can be combined.
+- Issues are grouped in milestones, by what they are for. The user decides which ones there are and which issue goes in each.
+  The agent proposes one in the spec, or none, and never creates one.
+  - `Initial review`: the documentation of the K9X repositories.
+  - A draft cannot have a milestone, so it gets it in the step that converts it into an issue.
 - The agent writes with the user's GitHub account, so everything it does must be easy to spot:
   - Every comment starts with a big title that says what it is and what is expected: `# 🤖 AGENT · SPEC`,
     `# 🤖 AGENT · BRANCH`, `# 🤖 AGENT · READY TO TEST` or `# 🤖 AGENT · BLOCKED`. Under it, one line with whose
