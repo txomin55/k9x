@@ -8,6 +8,13 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 15:36 · A skipped step is always written down
+
+**Why:** Two issues were built in the conversation of another one, against the guide, and it was the user who noticed. What is
+skipped has to be seen to know which rules do not work, or are too easy to forget. It goes in `records/skipped-steps.md`.
+
+**Learned:** the agent did not open a clean context for them, although it could: neither a new agent nor a new conversation.
+
 ### 15:30 · Issues are grouped in milestones, and `Initial review` is the one for documentation
 
 **Why:** It shows how much is left of something that takes many issues. A milestone that takes everything says nothing, so the
