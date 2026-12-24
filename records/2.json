@@ -1,0 +1,221 @@
+{
+  "issue": 2,
+  "title": "Interactive documentation of the K9X repositories in 3D",
+  "repos": [
+    "k9x"
+  ],
+  "size": "L",
+  "visual": true,
+  "recovered": true,
+  "columns": [
+    {
+      "at": "2026-12-23T20:13:32Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-23T20:15:14Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-23T20:31:23Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-24T14:00:58Z",
+      "from": "In progress",
+      "to": "To test"
+    },
+    {
+      "at": "2026-12-24T14:04:45Z",
+      "from": "To test",
+      "to": "Published"
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-23T20:20:17Z",
+      "2026-12-23T20:25:10Z",
+      "2026-12-23T20:25:25Z",
+      "2026-12-23T20:25:34Z",
+      "2026-12-23T20:28:09Z",
+      "2026-12-23T20:28:51Z",
+      "2026-12-23T20:29:05Z",
+      "2026-12-23T20:30:38Z",
+      "2026-12-23T21:10:41Z",
+      "2026-12-23T21:11:41Z",
+      "2026-12-23T21:12:44Z",
+      "2026-12-23T21:25:14Z",
+      "2026-12-23T21:30:35Z",
+      "2026-12-23T21:44:58Z",
+      "2026-12-23T21:58:48Z",
+      "2026-12-23T21:59:02Z",
+      "2026-12-24T12:19:21Z",
+      "2026-12-24T12:29:43Z",
+      "2026-12-24T12:29:48Z",
+      "2026-12-24T12:33:29Z",
+      "2026-12-24T12:46:39Z",
+      "2026-12-24T13:21:06Z",
+      "2026-12-24T13:21:21Z",
+      "2026-12-24T13:27:22Z",
+      "2026-12-24T13:27:58Z",
+      "2026-12-24T13:31:57Z",
+      "2026-12-24T13:33:03Z",
+      "2026-12-24T13:45:08Z",
+      "2026-12-24T13:50:32Z",
+      "2026-12-24T13:55:38Z",
+      "2026-12-24T14:00:53Z"
+    ],
+    "changes": [
+      {
+        "at": "2026-12-23T20:20:17Z",
+        "cause": "not-asked",
+        "what": "The characters, and PostgreSQL out of them"
+      },
+      {
+        "at": "2026-12-23T20:25:10Z",
+        "cause": "not-understood",
+        "what": "Less detail: no use cases"
+      },
+      {
+        "at": "2026-12-23T20:28:09Z",
+        "cause": "not-understood",
+        "what": "The page is a summary of the whole project, and how its repositories are related"
+      },
+      {
+        "at": "2026-12-23T20:28:51Z",
+        "cause": "new-idea",
+        "what": "Timelines of the releases, left for later"
+      },
+      {
+        "at": "2026-12-23T20:30:38Z",
+        "cause": "not-asked",
+        "what": "The page is published by hand, with a release"
+      },
+      {
+        "at": "2026-12-23T21:10:41Z",
+        "cause": "new-idea",
+        "what": "A puppy that grows, and the contract as DNA"
+      },
+      {
+        "at": "2026-12-23T21:30:35Z",
+        "cause": "not-asked",
+        "what": "The ETL works in parallel, and there is more than one island"
+      },
+      {
+        "at": "2026-12-23T21:44:58Z",
+        "cause": "new-idea",
+        "what": "A town made of blocks"
+      },
+      {
+        "at": "2026-12-24T12:19:21Z",
+        "cause": "not-asked",
+        "what": "A soft look, and only watch and click"
+      },
+      {
+        "at": "2026-12-24T12:33:29Z",
+        "cause": "new-idea",
+        "what": "No setting"
+      },
+      {
+        "at": "2026-12-24T12:46:39Z",
+        "cause": "new-idea",
+        "what": "No dogs: a chain of simple objects"
+      },
+      {
+        "at": "2026-12-24T13:27:22Z",
+        "cause": "new-idea",
+        "what": "The ETL shows its sources, each with its own transformer"
+      },
+      {
+        "at": "2026-12-24T13:33:03Z",
+        "cause": "new-idea",
+        "what": "The sources send pieces of different shapes"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "what": "Real dogs on a meadow",
+      "started": "2026-12-23T20:33:00Z",
+      "seen": "2026-12-23T21:04:00Z",
+      "ended": "2026-12-23T21:10:00Z",
+      "result": "dropped",
+      "why": "The style is liked, but it is too crowded and one of the characters does not work",
+      "tokens": 815075,
+      "tokens_include": [
+        1,
+        2
+      ]
+    },
+    {
+      "what": "A puppy that grows, and the contract as DNA",
+      "started": "2026-12-23T21:10:00Z",
+      "seen": null,
+      "ended": "2026-12-23T21:28:00Z",
+      "result": "dropped",
+      "why": "The ETL is parallel, and a single island did not fit",
+      "tokens": null
+    },
+    {
+      "what": "Islands with buildings, and flying arrows",
+      "started": "2026-12-23T21:30:00Z",
+      "seen": null,
+      "ended": "2026-12-23T21:44:00Z",
+      "result": "dropped",
+      "why": "The islands and the arrows are not liked",
+      "tokens": 293179
+    },
+    {
+      "what": "A town made of blocks",
+      "started": "2026-12-23T21:44:00Z",
+      "seen": null,
+      "ended": "2026-12-24T12:31:00Z",
+      "result": "dropped",
+      "why": "Approved at first, and put in doubt the next day",
+      "tokens": 308426
+    },
+    {
+      "what": "A soft look, in a harbour",
+      "started": "2026-12-24T12:19:00Z",
+      "seen": null,
+      "ended": "2026-12-24T12:31:00Z",
+      "result": "dropped",
+      "why": "The look stays, the setting does not",
+      "tokens": 315666,
+      "tokens_include": [
+        5,
+        6
+      ]
+    },
+    {
+      "what": "A dog that evolves, with no setting",
+      "started": "2026-12-24T12:33:00Z",
+      "seen": null,
+      "ended": "2026-12-24T12:44:00Z",
+      "result": "dropped",
+      "why": "The metaphor of the dogs was the problem",
+      "tokens": null
+    },
+    {
+      "what": "A chain of objects",
+      "started": "2026-12-24T12:46:00Z",
+      "seen": "2026-12-24T12:52:00Z",
+      "ended": "2026-12-24T13:20:00Z",
+      "result": "kept",
+      "why": "It shows how the project works, with nothing to explain",
+      "tokens": 148250
+    }
+  ],
+  "checks": null,
+  "tokens": {
+    "spec": 131687,
+    "build": 2803656
+  },
+  "definition": {
+    "enough": false,
+    "helped": "Examples that the user likes before the spec, a rough image of each idea before approving it, and asking first what has to be understood"
+  }
+}

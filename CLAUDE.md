@@ -54,7 +54,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 - When the card moves to In progress, one branch **for each repository the issue touches** is created on GitHub from the
   issue, all with the same name, so that they all show under "Development". Then the same branch is used locally:
   `gh issue develop <issue> -R txomin55/k9x --branch-repo txomin55/<repo> --name feat/<issue>-<slug> --base main`
-  - `Tokens`: what the issue took, when it moves to To test. See "Building a change".
+  - `Tokens`: what the issue took, when it moves to To test. See "The record of an issue".
 - An issue does only what it says. What the agent finds along the way goes to the Inbox as its own card, and
   not into the spec. The first line of the card is `**Found in:** <link to the issue>`, and it is kept when the
   card becomes an issue, so that GitHub links both.
@@ -87,10 +87,32 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
    it changes or deletes.
 5. Comment on the issue: what changed in each repository, what was checked and how, and what the
    user still has to validate.
-6. Count the tokens with `python3 scripts/tokens.py`, and paste its table in the comment of each phase: the one of the
-   spec, with what the spec took, and the one that says it is ready to test, with what building it took. Then write in the
-   `Tokens` field of the board the sum of both, and in the comment one line with what took the most and what would have
-   saved it. Leave out with `--skip` what was about something else, and say so.
+6. Close the record of the issue, as "The record of an issue" says. In the comment of each phase, paste its table of
+   tokens, and one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
+   the total. Leave out with `--skip` what was about something else, and say so.
+
+### The record of an issue
+
+Each issue leaves `records/<issue>.json`, to compare them later. `records/README.md` says what each field means. The times
+and the figures are never written by hand: run the command at the moment it happens.
+
+| When | Command |
+|---|---|
+| The card is taken from Ready | `python3 scripts/record.py start <issue> spec` |
+| The comment of the spec is written | `record.py tokens <issue>`, for its table |
+| What the spec says changes, after its first version | `record.py spec <issue> <cause> "<what>"`. The cause is `not-asked`, `not-understood` or `new-idea` |
+| The building starts | `record.py start <issue> build` |
+| A draft or an attempt starts, is shown to the user, and ends | `record.py attempt <issue> start "<what>"`, then `seen`, then `kept "<why>"` or `dropped "<why>"` |
+| A check is run, also the one before changing anything | `record.py check <issue> <repo> -- make verify` |
+| The card has moved to To test | `record.py finish <issue> --definition good --helped "<what>"`, or `not-good`. It stops if something is missing |
+
+- In the spec, say whether the issue is visual: it has to be seen to be judged. If it is, add the `visual` label.
+- The notes are in `.records/`, which git ignores, until `finish` writes the record. `finish` also adds the last columns to the
+  older records.
+- The record is committed in k9x: on the branch of the issue if it touches k9x, and if not on the local `main`, like the
+  changelog. This does not make k9x one of the repositories of the issue. The user pushes it.
+- It is public: figures, causes and reasons in one sentence, never what was said in the chat. What could be misused is not
+  written there either.
 
 ### Launching agents
 
