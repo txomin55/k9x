@@ -1,0 +1,71 @@
+{
+  "issue": 13,
+  "title": "Each issue leaves a record of how it went, to analyse the way of working",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-24T14:03:05Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-24T14:03:50Z",
+      "from": "Backlog",
+      "to": "Inbox"
+    },
+    {
+      "at": "2026-12-24T14:04:05Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-24T14:07:59Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-24T14:13:27Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-24T14:20:16Z",
+      "from": "Spec review",
+      "to": "In progress"
+    }
+  ],
+  "spec": {
+    "edits": [],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-24T14:22:40Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-24T14:23:12Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "tokens": {
+    "spec": 71770,
+    "build": 55798
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Nothing: the issue already said what had to be noted, and #2 was an example of it"
+  }
+}

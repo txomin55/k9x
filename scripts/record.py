@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""The record of how an issue went. What each field means is in records/README.md.
+
+    python3 scripts/record.py start 13 spec                          the card is taken; later, "start 13 build"
+    python3 scripts/record.py spec 13 new-idea "What changed"        the spec has changed, and what caused it
+    python3 scripts/record.py attempt 13 start "What is tried"       a draft or an attempt starts
+    python3 scripts/record.py attempt 13 seen                        the user has it in front
+    python3 scripts/record.py attempt 13 kept "Why"                  it ends; or: dropped "Why"
+    python3 scripts/record.py check 13 k9x-backend -- make verify    runs a check there, and notes how it went
+    python3 scripts/record.py tokens 13                              the table of each phase, so far
+    python3 scripts/record.py finish 13 --definition good --helped "What would have helped"
+                                                                     writes records/13.json, and prints the tables
+    python3 scripts/record.py sync                                   completes the columns of the older records
+
+--skip START/END (local time), in "tokens" and "finish", leaves out what was about something else. It can be repeated.
+Until "finish", the notes are in .records/, which git ignores. The records are public: figures and causes, never what was
+said in the chat.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+sys.dont_write_bytecode = True
+import tokens  # noqa: E402
+
+ROOT = tokens.ROOT
+NOTES = ROOT / ".records"
+RECORDS = ROOT / "records"
+OWNER = "txomin55"
+PHASES = ("spec", "build")
+CAUSES = ("not-asked", "not-understood", "new-idea")
+REPOS = {"repo:k9x": "k9x", "repo:contract": "k9x-oas-definition", "repo:archetype": "k9x-oas-generator-archetype",
+         "repo:backend": "k9x-backend", "repo:frontend": "k9x-frontend", "repo:etl": "k9x-etl"}
+QUERY = """query($issue: Int!) { repository(owner: "txomin55", name: "k9x") { issue(number: $issue) {
+  title
+  labels(first: 50) { nodes { name } }
+  projectItems(first: 10) { nodes {
+    project { number }
+    size: fieldValueByName(name: "Size") { ... on ProjectV2ItemFieldSingleSelectValue { name } } } }
+  timelineItems(last: 100, itemTypes: [PROJECT_V2_ITEM_STATUS_CHANGED_EVENT]) { nodes {
+    ... on ProjectV2ItemStatusChangedEvent { createdAt previousStatus status project { number } } } }
+  comments(first: 100) { nodes { author { login } body createdAt
+    userContentEdits(first: 100) { totalCount nodes { editedAt } } } }
+} } }"""
+
+
+def now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def save(file, data):
+    file.parent.mkdir(exist_ok=True)
+    file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def load_notes(issue):
+    file = NOTES / f"{issue}.json"
+    if not file.exists():
+        raise SystemExit(f"issue {issue} has no notes: run \"start {issue} spec\" first")
+    return json.loads(file.read_text())
+
+
+def save_notes(issue, notes):
+    """Each command also notes its session, so that an issue that goes on in another conversation is counted whole."""
+    session = os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if session and session not in notes["sessions"]:
+        notes["sessions"].append(session)
+    save(NOTES / f"{issue}.json", notes)
+
+
+def github(issue):
+    """What GitHub knows of the issue: its labels, its size, its columns and the edits of its spec."""
+    answer = subprocess.run(["gh", "api", "graphql", "-f", f"query={QUERY}", "-F", f"issue={issue}"],
+                            capture_output=True, text=True)
+    if answer.returncode:
+        raise SystemExit(f"GitHub does not answer for issue {issue}: {answer.stderr.strip()}")
+    found = json.loads(answer.stdout)["data"]["repository"]["issue"]
+    labels = [label["name"] for label in found["labels"]["nodes"]]
+    sizes = [item["size"]["name"] for item in found["projectItems"]["nodes"]
+             if item["project"]["number"] == 2 and item["size"]]
+    edits = []
+    for comment in found["comments"]["nodes"]:
+        if comment["author"] and comment["author"]["login"] == OWNER and comment["body"].startswith("# 🤖 AGENT · SPEC"):
+            history = comment["userContentEdits"]
+            if history["totalCount"] > len(history["nodes"]):
+                raise SystemExit(f"the spec of issue {issue} has more edits than the ones that were read")
+            # The first entry of the history is the comment as it was written.
+            edits += [e["editedAt"] for e in history["nodes"] if e["editedAt"] != comment["createdAt"]]
+    return {
+        "title": found["title"],
+        "repos": [REPOS[name] for name in labels if name in REPOS],
+        "size": sizes[0] if sizes else None,
+        "visual": "visual" in labels,
+        "columns": [{"at": e["createdAt"], "from": e["previousStatus"] or None, "to": e["status"]}
+                    for e in found["timelineItems"]["nodes"] if e and e["project"]["number"] == 2],
+        "edits": sorted(edits),
+    }
+
+
+def count(sessions, since, until, skip):
+    """Two rows, the conversations and their agents, as tokens.py counts them, and how many agents there were."""
+    conversations, agents = [], []
+    for session in sessions:
+        file = tokens.SESSIONS / f"{session}.jsonl"
+        if not file.exists():
+            raise SystemExit(f"the session {session} is not on this machine, and its tokens cannot be counted")
+        conversations.append(tokens.usage(file, since, until, skip))
+        agents += [tokens.usage(f, since, until) for f in (file.with_suffix("") / "subagents").glob("agent-*.jsonl")]
+    agents = [a for a in agents if a[0]]
+    add = lambda rows: tuple(sum(column) for column in zip(*rows)) if rows else (0, 0, 0, 0)
+    return add(conversations), add(agents), len(agents)
+
+
+def total(sessions, since, until, skip=()):
+    conversation, agents, _ = count(sessions, tokens.when(since), tokens.when(until), skip)
+    return sum(row[1] + row[2] for row in (conversation, agents))
+
+
+def phases(notes):
+    """The spec ends when the build starts, and the build ends now."""
+    started = notes["phases"]
+    ends = {"spec": started.get("build") or now(), "build": now()}
+    return [(phase, started[phase], ends[phase]) for phase in PHASES if phase in started]
+
+
+def print_tables(notes, skip):
+    if not notes["sessions"]:
+        raise SystemExit("no session was noted, so there is nothing to count")
+    everything = 0
+    for phase, since, until in phases(notes):
+        conversation, agents, number = count(notes["sessions"], tokens.when(since), tokens.when(until), skip)
+        both = tuple(a + b for a, b in zip(conversation, agents))
+        everything += both[1] + both[2]
+        print(f"**{phase.capitalize()}**\n")
+        print("| | Answers | Read for the first time | Written | **Tokens** | Read again from cache |")
+        print("|---|---|---|---|---|---|")
+        for name, (answers, fresh, output, reread) in (
+                ("Conversation", conversation), (f"Agents ({number})", agents), ("**Total**", both)):
+            print(f"| {name} | {answers} | {fresh:,} | {output:,} | **{fresh + output:,}** | {reread:,} |")
+        print()
+    print(f"**Total: {everything:,}**")
+
+
+def start(args):
+    file = NOTES / f"{args.issue}.json"
+    if args.phase == "spec" and not file.exists():
+        notes = {"sessions": [], "phases": {}, "changes": [], "attempts": [], "checks": []}
+    else:
+        notes = load_notes(args.issue)
+    if args.phase in notes["phases"]:
+        print(f"the {args.phase} had already started, at {notes['phases'][args.phase]}")
+    else:
+        notes["phases"][args.phase] = now()
+    save_notes(args.issue, notes)
+
+
+def spec(args):
+    notes = load_notes(args.issue)
+    notes["changes"].append({"at": now(), "cause": args.cause, "what": args.what})
+    save_notes(args.issue, notes)
+
+
+def attempt(args):
+    notes = load_notes(args.issue)
+    is_open = [a for a in notes["attempts"] if not a["ended"]]
+    if args.step != "seen" and not args.text:
+        raise SystemExit("say what is tried, or why it was kept or dropped")
+    if args.step == "start":
+        if is_open:
+            raise SystemExit(f"another attempt is open: {is_open[0]['what']}")
+        notes["attempts"].append({"what": args.text, "started": now(), "seen": None, "ended": None,
+                                  "result": None, "why": None})
+    elif not is_open:
+        raise SystemExit("no attempt is open")
+    elif args.step == "seen":
+        is_open[0]["seen"] = is_open[0]["seen"] or now()
+    else:
+        is_open[0].update(ended=now(), result=args.step, why=args.text)
+    save_notes(args.issue, notes)
+
+
+def check(args):
+    notes = load_notes(args.issue)
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    if not command:
+        raise SystemExit("say which check to run, after --")
+    at, begun = now(), time.monotonic()
+    code = subprocess.run(command, cwd=ROOT if args.repo == "k9x" else ROOT / args.repo).returncode
+    notes = load_notes(args.issue)
+    # k9x-etl is private: only whether its check passed is kept.
+    notes["checks"].append({"at": at, "repo": args.repo, "check": None if args.repo == "k9x-etl" else " ".join(command),
+                            "passed": code == 0, "seconds": round(time.monotonic() - begun)})
+    save_notes(args.issue, notes)
+    raise SystemExit(code)
+
+
+def show_tokens(args):
+    print_tables(load_notes(args.issue), args.skip)
+
+
+def finish(args):
+    notes = load_notes(args.issue)
+    save_notes(args.issue, notes)
+    missing = [f"the {phase} was not started" for phase in PHASES if phase not in notes["phases"]]
+    missing += [f"an attempt is still open: {a['what']}" for a in notes["attempts"] if not a["ended"]]
+    if not args.definition or not args.helped:
+        missing.append("the definition is not judged: --definition good or not-good, and --helped")
+    if not notes["sessions"]:
+        missing.append("no session was noted, so its tokens cannot be counted")
+    if missing:
+        raise SystemExit("The record is not written:\n- " + "\n- ".join(missing))
+    known = github(args.issue)
+    sessions = notes["sessions"]
+    save(RECORDS / f"{args.issue}.json", {
+        "issue": args.issue, "title": known["title"], "repos": known["repos"], "size": known["size"],
+        "visual": known["visual"], "recovered": False,
+        "columns": known["columns"],
+        "spec": {"edits": known["edits"], "changes": notes["changes"]},
+        "attempts": [{**a, "tokens": total(sessions, a["started"], a["ended"], args.skip)} for a in notes["attempts"]],
+        "checks": notes["checks"],
+        "tokens": {phase: total(sessions, since, until, args.skip) for phase, since, until in phases(notes)},
+        "definition": {"enough": args.definition == "good", "helped": args.helped},
+    })
+    print_tables(notes, args.skip)
+    sync(args)
+
+
+def sync(_):
+    for file in sorted(RECORDS.glob("*.json"), key=lambda f: int(f.stem)):
+        record = json.loads(file.read_text())
+        if record["columns"] and record["columns"][-1]["to"] == "Published":
+            continue
+        columns = github(record["issue"])["columns"]
+        if columns != record["columns"]:
+            record["columns"] = columns
+            save(file, record)
+            print(f"\nThe columns of {file.relative_to(ROOT)} are up to date", file=sys.stderr)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = parser.add_subparsers(dest="name", required=True)
+
+    def command(name, action, issue=True):
+        sub = commands.add_parser(name)
+        sub.set_defaults(action=action)
+        if issue:
+            sub.add_argument("issue", type=int)
+        return sub
+
+    command("start", start).add_argument("phase", choices=PHASES)
+    sub = command("spec", spec)
+    sub.add_argument("cause", choices=CAUSES)
+    sub.add_argument("what")
+    sub = command("attempt", attempt)
+    sub.add_argument("step", choices=("start", "seen", "kept", "dropped"))
+    sub.add_argument("text", nargs="?")
+    sub = command("check", check)
+    sub.add_argument("repo", choices=sorted(REPOS.values()))
+    sub.add_argument("command", nargs=argparse.REMAINDER)
+    interval = lambda text: tuple(tokens.when(x) for x in text.split("/"))
+    command("tokens", show_tokens).add_argument("--skip", type=interval, action="append", default=[])
+    sub = command("finish", finish)
+    sub.add_argument("--definition", choices=("good", "not-good"))
+    sub.add_argument("--helped")
+    sub.add_argument("--skip", type=interval, action="append", default=[])
+    command("sync", sync, issue=False)
+    args = parser.parse_args()
+    args.action(args)
+
+
+if __name__ == "__main__":
+    main()

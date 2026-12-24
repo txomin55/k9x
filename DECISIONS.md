@@ -8,6 +8,16 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 15:20 · Each issue leaves a record of how it went
+
+**Why:** To improve the way of working by comparing issues. The first two were rebuilt by hand, and part of it was already
+lost. Notes are taken when things happen, by a script, because what depends on memory is not written down. The visual issues
+have a label, because they need drafts and cannot be compared with the rest.
+
+The record is committed on the local `main` when the issue does not touch this repository, as the changelog is.
+
+**Discarded:** a branch and a pull request here for every issue, which is more work for the user with nothing to review.
+
 ### 15:10 · The start date is written when the agent takes the card from Ready
 
 **Why:** GitHub does not fill in dates on its own, and checking the whole board each time was forgotten: five cards had none.

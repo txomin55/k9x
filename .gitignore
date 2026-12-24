@@ -6,3 +6,4 @@ k9x-oas-generator-archetype/
 .claude/settings.local.json
 .run/
 .idea/
+.records/
