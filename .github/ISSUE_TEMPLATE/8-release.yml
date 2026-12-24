@@ -68,7 +68,7 @@ body:
         - [ ] Production opens, and what was published is there
         - [ ] The critical path that can be checked without changing real data works
         - [ ] In CHANGELOG.md, `Ongoing` is now the entry of this release, with its time, repositories and links
-        - [ ] Every issue has its tag in each repository it touched, and the tags are pushed
+        - [ ] The tag `release-<date>` is in every repository of the release, and it is pushed
         - [ ] The issues are closed, in Published
     validations:
       required: true

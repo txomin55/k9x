@@ -165,11 +165,9 @@ leaves it empty. The documentation page will show it, so the format is always th
    then deletes the local one, after checking that `origin/main` has it.
 3. The user says it is published. Then the agent, locally:
    - turns `Ongoing` of `CHANGELOG.md` into the entry of the release.
-   - checks that the tag `release-<date>` is in every repository that was deployed. The deployment creates it, with its
-     options `create_release` and `release_tag`.
-   - creates an annotated tag per issue, with the same name in every repository it touched, on the commit in
-     `main` that was published: `feature/<issue>-<slug>`, `fix/<issue>-<slug>` or `chore/<issue>-<slug>`.
-     Its message is the title of the issue and its link.
+   - puts the tag `release-<date>` in every repository of the release, on the commit in `main` that was published. In the ones
+     that are deployed, the deployment creates it, with its options `create_release` and `release_tag`: there it is only
+     checked. There is no tag for each issue: the changelog says which ones each release has.
 4. The user pushes the changelog and the tags.
 
 In `k9x-etl`, `make load` keeps its own `pro-<date-time>` tag for each data load. As it is private, the

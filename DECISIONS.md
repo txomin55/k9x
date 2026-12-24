@@ -8,6 +8,11 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 16:44 · A release has one tag, and issues have none
+
+**Why:** The changelog already says which issues each release has, with their links, so a tag for each one only repeats it.
+The same tag, `release-<date>`, is in every repository of the release.
+
 ### 16:41 · The changelog gathers in `Ongoing` what is not released yet, and a release takes it
 
 **Why:** What is waiting to go out can be seen at any time, and nothing has to be put together again on the day of the release.
