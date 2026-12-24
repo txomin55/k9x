@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>K9X: how a change travels through its repositories</title>
+  <meta name="description" content="What each repository of K9X is responsible for, and how they are related.">
+  <meta name="theme-color" content="#cfe0df">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 16h9M16 16c5 0 4-8 9-8M16 16c5 0 4 8 9 8' fill='none' stroke='%2346659a' stroke-width='3'/%3E%3Ccircle cx='7' cy='16' r='5' fill='%23ef8a78'/%3E%3Ccircle cx='25' cy='8' r='5' fill='%237ba6cf'/%3E%3Ccircle cx='25' cy='24' r='5' fill='%2374b98f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header id="bar">
+    <h1><span data-text="title">K9X</span> <small data-text="tagline"></small></h1>
+    <nav>
+      <button type="button" id="about-button" aria-expanded="false" data-text="about" hidden></button>
+      <a id="text-link" href="#text" data-text="readAsText" hidden></a>
+      <a id="scene-link" href="#" data-text="seeTheChain" hidden></a>
+    </nav>
+  </header>
+
+  <main id="chain" hidden>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="labels" role="group"></div>
+    <p id="travels" aria-hidden="true" hidden></p>
+    <section id="card" role="dialog" aria-labelledby="card-title" hidden></section>
+    <div id="caption">
+      <button type="button" id="pause"><span></span></button>
+      <p><b id="moment"></b> <span id="meanwhile"></span></p>
+    </div>
+  </main>
+
+  <main id="text" hidden></main>
+
+  <dialog id="viewer" aria-labelledby="viewer-title"></dialog>
+
+  <noscript>This page needs JavaScript. The same information is in <a href="https://github.com/txomin55/k9x#readme" target="_blank" rel="noopener noreferrer">the README of K9X</a>.</noscript>
+</body>
+</html>
