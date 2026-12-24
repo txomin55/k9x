@@ -1,0 +1,1 @@
+Simple Icons 16.41.0, unchanged, from https://www.npmjs.com/package/simple-icons (CC0 1.0, see LICENSE). The marks belong to their owners.
