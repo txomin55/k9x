@@ -1,0 +1,74 @@
+{
+  "issue": 14,
+  "title": "The Chromatic token is changed and leaves the code",
+  "repos": [
+    "k9x-frontend"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-24T14:03:01Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-24T14:09:12Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-24T15:28:50Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-24T15:29:32Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-24T15:34:43Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-24T15:31:04Z"
+    ],
+    "changes": [
+      {
+        "at": "2026-12-24T15:31:04Z",
+        "cause": "not-asked",
+        "what": "The user had already removed the old Chromatic token, and the spec said it was pending"
+      }
+    ]
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-24T15:34:41Z",
+      "repo": "k9x-frontend",
+      "check": "git merge-base --is-ancestor cf94d65 origin/main",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-24T15:34:41Z",
+      "repo": "k9x-frontend",
+      "check": "sh -c ! git grep -q \"chpt_\" origin/main",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "tokens": {
+    "spec": 28029,
+    "build": 95732
+  },
+  "definition": {
+    "enough": true,
+    "helped": "The issue saying that the old token had already been removed"
+  }
+}
