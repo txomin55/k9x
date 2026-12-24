@@ -8,6 +8,11 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-24
 
+### 15:29 · The agent adds the missing `repo:` labels when it takes a card from Ready
+
+**Why:** A card that was a draft becomes an issue with no labels, and asking the user for something that the issue already says
+only stops the work. It is done in the same step as the start date.
+
 ### 15:21 · Specs can be written while another issue is being built
 
 **Why:** What clashes is two issues changing the code at once. A spec only reads it, and having the next one ready means that

@@ -24,7 +24,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 |---|---|---|
 | Inbox | user | Ideas and improvements, not decided yet. What the agent finds along the way goes here |
 | Backlog | user | Decided, in order of priority, but not started yet |
-| Ready | agent | Write the spec as a comment on the issue, saying whether the feature is on the critical path, then move it to Spec review |
+| Ready | agent | Add what is missing, the `repo:` labels and the `Start date`. Write the spec as a comment on the issue, saying whether the feature is on the critical path, then move it to Spec review |
 | Spec review | user | Moving it to In progress approves the spec |
 | In progress | agent | Build it, comment the summary, then move it to To test |
 | To test | user | The user tests and publishes |
@@ -35,8 +35,9 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 - Cards in Inbox and Backlog are usually drafts, and only the user sees them. The first step of taking one is to convert it into
   an issue of `txomin55/k9x`, never of another repository. The issue is public: check first that the draft has
   nothing private.
-- Every issue has at least one `repo:` label, one for each repository it affects. No work starts without it:
-  if it is missing, ask the user. The other labels are free, and can be combined.
+- Every issue has at least one `repo:` label, one for each repository it affects. If it is missing, the agent adds it when it
+  takes the card from Ready, from what the issue says, and tells the user. It only asks when that is not clear. The other labels
+  are free, and can be combined.
 - The agent writes with the user's GitHub account, so everything it does must be easy to spot:
   - Every comment starts with a big title that says what it is and what is expected: `# 🤖 AGENT · SPEC`,
     `# 🤖 AGENT · BRANCH`, `# 🤖 AGENT · READY TO TEST` or `# 🤖 AGENT · BLOCKED`. Under it, one line with whose
