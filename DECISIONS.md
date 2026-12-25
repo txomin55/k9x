@@ -8,6 +8,12 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 21:53 · Ready, Spec review and In progress have the status In progress
+
+**Why:** For the user, an issue is in progress from the moment it is in Ready, and its spec is part of the work. In review is
+only for what is built and waits to be tested, in To test. It changes the statuses of Ready and Spec review, decided on
+2026-12-25 at 21:10.
+
 ### 21:19 · The parent issues are hidden from the columns
 
 **Why:** Nobody has anything to do with a parent, so in the columns it only takes the place of the cards that do need somebody.

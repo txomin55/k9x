@@ -12,8 +12,8 @@ import sys
 STATUS = {
     "Inbox": "Draft",
     "Backlog": "Backlog",
-    "Ready": "Todo",
-    "Spec review": "In review",
+    "Ready": "In progress",
+    "Spec review": "In progress",
     "In progress": "In progress",
     "To test": "In review",
     "Published": "Done",

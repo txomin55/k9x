@@ -56,9 +56,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   |---|---|
   | Inbox | Draft |
   | Backlog | Backlog |
-  | Ready | Todo |
-  | Spec review, To test | In review |
-  | In progress | In progress |
+  | Ready, Spec review, In progress | In progress |
+  | To test | In review |
   | Published | Done, which GitHub sets when the issue is closed |
 
   The drafts of the board are not issues yet, so they have no status.
