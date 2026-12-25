@@ -1,0 +1,85 @@
+{
+  "issue": 19,
+  "title": "What the agent must never do is also denied by the settings",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-24T15:22:56Z",
+      "from": null,
+      "to": "Inbox"
+    },
+    {
+      "at": "2026-12-24T15:23:33Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-25T19:46:04Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-25T19:49:51Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-25T20:17:33Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-25T20:25:50Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "spec": {
+    "edits": [],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-25T20:19:04Z",
+      "repo": "k9x-backend",
+      "check": "make verify",
+      "passed": true,
+      "seconds": 13
+    },
+    {
+      "at": "2026-12-25T20:19:04Z",
+      "repo": "k9x-etl",
+      "check": null,
+      "passed": true,
+      "seconds": 88
+    },
+    {
+      "at": "2026-12-25T20:22:50Z",
+      "repo": "k9x-backend",
+      "check": "make verify",
+      "passed": true,
+      "seconds": 6
+    },
+    {
+      "at": "2026-12-25T20:22:53Z",
+      "repo": "k9x-etl",
+      "check": null,
+      "passed": true,
+      "seconds": 86
+    }
+  ],
+  "tokens": {
+    "spec": 125648,
+    "build": 170623
+  },
+  "definition": {
+    "enough": true,
+    "helped": "The syntax of the permission rules and the list of forbidden commands in one place"
+  }
+}

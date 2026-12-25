@@ -232,7 +232,10 @@ changelog only says what is noticed in the app.
   test, what it protects and why it would change. Go on only when they agree. Adding tests is fine, and so
   is changing them when that is what the issue asks for.
 - Never push, merge, open pull requests or deploy, in any repository. The user does. The only exception is creating
-  the empty branches of an issue, as said above: their commits stay local until the user asks to push them.
+  the empty branches of an issue, as said above: their commits stay local, and the user pushes them. The agent does not push
+  even when asked to.
+- `.claude/settings.json` backs these rules: it refuses the commands and the files that they forbid. It does not replace them,
+  as it only compares text. When something is refused, never look for another way to do it: tell the user, who does it.
 - Never run anything that reads or writes production. `k9x-etl/CLAUDE.md` lists its commands that do.
 - Never read or print credentials: `.env*` (except `.env.example`), `gradle.properties` in the
   backend, or `.k9x-token` in the frontend.
