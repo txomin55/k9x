@@ -8,6 +8,14 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 21:58 · A spec starts with what the user has to decide, and the rest is folded
+
+**Why:** In the spec of #59 the four decisions were at the end, after all the technical detail, and their options were inside
+paragraphs. The user reads a spec to decide, and the agent that builds it needs the detail: each one now has its part. The
+decisions are numbered and their options have letters, so that "1A 2B" is a whole answer. The other comments follow the same.
+
+**Discarded:** only asking for shorter specs. The issue is all that the agent that builds it has, so what is cut would be lost.
+
 ### 21:53 · Ready, Spec review and In progress have the status In progress
 
 **Why:** For the user, an issue is in progress from the moment it is in Ready, and its spec is part of the work. In review is

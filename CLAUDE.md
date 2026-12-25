@@ -28,7 +28,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 |---|---|---|
 | Inbox | user | Ideas and improvements, not decided yet. What the agent finds along the way goes here |
 | Backlog | user | Decided, in order of priority, but not started yet |
-| Ready | agent | Add what is missing, the `repo:` labels and the `Start date`. Write the spec as a comment on the issue, saying whether the feature is on the critical path, then move it to Spec review |
+| Ready | agent | Add what is missing, the `repo:` labels and the `Start date`. Write the spec as a comment on the issue, as "Writing for the user" says, saying whether the feature is on the critical path, then move it to Spec review |
 | Spec review | user | Moving it to In progress approves the spec |
 | In progress | agent | Build it, comment the summary, then move it to To test |
 | To test | user | The user tests and publishes |
@@ -126,6 +126,44 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 - The template sets the repositories in scope. If the task needs another one, stop, explain it on
   the issue and wait.
 - If a check still fails after two attempts, add the `blocked` label, explain why on the issue and stop.
+
+### Writing for the user
+
+The user reads a spec to decide, not to learn how it is built. They must find what is asked of them, and answer it, in two
+minutes. A spec has these parts, in this order:
+
+1. **The title and whose turn it is**, with the number of decisions: `**Your turn:** 2 decisions. Answer "1A 2B" in a comment, or
+   move the card to In progress to accept the recommended ones.`
+2. **In short:** three sentences at most. What will be different for the user, and what will not.
+3. **To decide:** each decision is a heading with a number and a question, and a table with its options. The recommended one is
+   always A. Under it, one sentence says why. If there is nothing to decide, it says so.
+
+   ```markdown
+   #### 1. Does the agent ask you before each push?
+
+   | | Option | Good | Bad |
+   |---|---|---|---|
+   | **A** (recommended) | It does not ask | You do nothing | You see it once it is on GitHub |
+   | **B** | It asks each time | You can stop it | One more step in each issue |
+
+   **Why A:** it only reaches the branch of the issue, and nothing goes in until you merge.
+   ```
+
+4. **What changes:** one line for each repository, or for each thing that the user will notice.
+5. **Details for building it:** everything else, folded in `<details>`: how it is built, the cases, what was discarded, how it
+   is checked, critical path, database reads, size, visual, milestone and the table of tokens. The agent that builds it starts
+   from here, so nothing is missing, but the user can approve without opening it.
+
+- What is not folded has 300 words at most, without counting the tables of the decisions. A cell of a table has 12 at most.
+- Only what changes something for the user is a decision, and three is a lot. The agent takes the technical ones, and says them in the details.
+- What could surprise the user, such as a risk, a limit or something they will have to do, is never only in the details.
+- Say what happens, and not the mechanism. No names of files, commands or settings outside the details, unless the decision is
+  about them.
+- Each thing is said once. What the issue already says is not repeated.
+- When the user has answered, what they chose is written under each decision, as `**Chosen:** B`.
+
+The other comments follow the same: first what the user has to do, in numbered steps, then what changed in a few lines, and the
+rest folded. So do the questions in the chat: numbered, with lettered options and a recommended one.
 
 ## Building a change
 
