@@ -8,6 +8,13 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 20:58 · The `Repos` field and the `repo:` labels are both filled in, and match
+
+**Why:** The guide only asked for the labels, so the field was empty in half of the board, and in four issues the two said
+different things. A draft cannot have labels, so without the field nothing says which repositories it affects.
+
+**Discarded:** removing the field, because it repeats the labels.
+
 ### 20:53 · The column of a parent issue comes from its sub-issues
 
 **Why:** A parent that stays in Inbox while its sub-issues are being built says something that is not true. As its column is
