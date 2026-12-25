@@ -6,6 +6,15 @@ keeps the reasons, newest first.
 Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
 learned. An entry is not rewritten: if a decision changes, a new one says so.
 
+## 2026-12-25
+
+### 20:44 · Issues that can be grouped are sub-issues of a parent
+
+**Why:** The nine issues about the way of working were parts of the same thing, and nothing on the board said so. The parent
+shows them together, with how many are left, and each one keeps its own spec, branch and record, so they can still be compared.
+
+**Discarded:** joining them in a single issue. It would be too big, and its record would say nothing about each part.
+
 ## 2026-12-24
 
 ### 16:44 · A release has one tag, and issues have none

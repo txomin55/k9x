@@ -46,6 +46,11 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   The agent proposes one in the spec, or none, and never creates one.
   - `Initial review`: the documentation of the K9X repositories.
   - A draft cannot have a milestone, so it gets it in the step that converts it into an issue.
+- Issues that can be grouped, because they are parts of the same thing, are made sub-issues of a parent issue. The agent does it
+  without being asked, and tells the user.
+  - The parent only groups: it has no spec, branch or record, it stays in Inbox and is never taken. Each sub-issue goes through
+    the board on its own.
+  - A draft cannot be a sub-issue, so it becomes one in the step that converts it into an issue.
 - The agent writes with the user's GitHub account, so everything it does must be easy to spot:
   - Every comment starts with a big title that says what it is and what is expected: `# 🤖 AGENT · SPEC`,
     `# 🤖 AGENT · BRANCH`, `# 🤖 AGENT · READY TO TEST` or `# 🤖 AGENT · BLOCKED`. Under it, one line with whose
