@@ -16,6 +16,24 @@ decisions are numbered and their options have letters, so that "1A 2B" is a whol
 
 **Discarded:** only asking for shorter specs. The issue is all that the agent that builds it has, so what is cut would be lost.
 
+### 21:57 · The agent pushes the branch of its issue, with a script that checks it
+
+**Why:** What decides whether a change goes in is the merge, and that stays with the user. Until the push, the work was only on
+one machine and could not be reviewed on GitHub. `scripts/push.py` decides the destination, and not the agent: it only reaches the
+branch of the issue being built. Before that it looks for credentials and people's data in everything that GitHub does not have
+yet, also in what a later commit deletes. It does not ask, it pushes when the work is finished, and a false alarm cannot be skipped.
+
+It changes three decisions. The user no longer always pushes (2026-12-25 21:17), and the commits of an issue do not stay local
+(2026-12-23 15:52). The line of the changelog goes in the branch when the issue touches k9x, instead of once it is in `main`
+(2026-12-24 16:41). The user still pushes `main`, the tags, the contract, because a push can publish it, and the workflows.
+
+**Discarded:** a hook of Claude Code, which would have to understand every way of writing a push. A `pre-push` hook of git, which
+is not tracked and would also stop the user. Protecting `main` on GitHub, which cannot tell the agent from the user. `gitleaks`,
+which has to be installed and looks for no people's data. A list of accepted cases, which could be filled in by mistake.
+
+**Learned:** It stops a mistake, and it is not a security boundary. It does not recognise the names of people, microchips, images,
+or a password that nothing announces, so the agent also reads the difference.
+
 ### 21:53 · Ready, Spec review and In progress have the status In progress
 
 **Why:** For the user, an issue is in progress from the moment it is in Ready, and its spec is part of the work. In review is

@@ -1,5 +1,8 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(scripts/push.py)"
+    ],
     "deny": [
       "Bash(git push*)",
       "Bash(git -C . push*)",

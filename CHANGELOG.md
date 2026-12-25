@@ -18,6 +18,7 @@ In `main`, and not released yet.
 - What the agent must never do, such as pushing, deploying or reading credentials, is also refused by the settings. [#19](https://github.com/txomin55/k9x/issues/19) · k9x
 - An issue has the status In progress from Ready until it is built, and In review only while it waits to be tested. [bf3fb44](https://github.com/txomin55/k9x/commit/bf3fb441d55c627a191788540e9a289061481a6e) · k9x
 - The specs start with what has to be decided, with numbered questions and lettered options, and the technical detail is folded. [cd8d57c](https://github.com/txomin55/k9x/commit/cd8d57cb0f01b1a33312f28edb96e9e6a21cb14e) · k9x
+- The agent pushes the branch of its issue, after checking that it has no credentials or people's data, and never `main`. [#59](https://github.com/txomin55/k9x/issues/59) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 
