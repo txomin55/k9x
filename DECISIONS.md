@@ -13,6 +13,17 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 **Why:** Nobody has anything to do with a parent, so in the columns it only takes the place of the cards that do need somebody.
 The label `parent` lets the views with columns leave it out. Each card still shows its parent, and the Roadmap shows them all.
 
+### 21:17 · What the agent must never do is also refused by the settings
+
+**Why:** A written rule depends on the agent reading it and remembering it, and `records/skipped-steps.md` shows that some are
+skipped. `.claude/settings.json` refuses the pushes, merges, pull requests, deployments, commands of production and files with
+credentials, and `CLAUDE.md` keeps its rules, because the settings do not cover everything.
+
+**Discarded:** `git * push *`, which also refuses a commit whose message says "push", so each repository is named. And asking
+before each push instead of refusing it: a refusal has no exceptions, so now the user always pushes.
+
+**Learned:** The rules compare the text of the command. They stop a mistake, not the same action written in another way.
+
 ### 21:17 · The milestone `Initial review` also covers the way of working
 
 **Why:** The issues that enforce and measure the way of working (#29 and its sub-issues) are in it, and its description only
