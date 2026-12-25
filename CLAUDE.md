@@ -36,6 +36,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 
 - The user starts the agent: "take the next one" means the top card in Ready.
   Never take one from Inbox or Backlog, and never move a card into Backlog or Ready.
+  A parent issue is the exception: see below.
 - Cards in Inbox and Backlog are usually drafts, and only the user sees them. The first step of taking one is to convert it into
   an issue of `txomin55/k9x`, never of another repository. The issue is public: check first that the draft has
   nothing private.
@@ -48,8 +49,20 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   - A draft cannot have a milestone, so it gets it in the step that converts it into an issue.
 - Issues that can be grouped, because they are parts of the same thing, are made sub-issues of a parent issue. The agent does it
   without being asked, and tells the user.
-  - The parent only groups: it has no spec, branch or record, it stays in Inbox and is never taken. Each sub-issue goes through
-    the board on its own.
+  - The parent only groups: it has no spec, branch or record, and is never taken. Each sub-issue goes through the board on its
+    own.
+  - The column of the parent is never chosen: it comes from its sub-issues. The first row that is true decides:
+
+    | Its sub-issues | The parent |
+    |---|---|
+    | All are in Published | Published, and it is closed |
+    | At least one is in Ready or further | In progress |
+    | At least one is in Backlog | Backlog |
+    | All are in Inbox | Inbox |
+
+    It is never in Ready, Spec review or To test, because those ask somebody to do something with the card.
+  - The agent puts each parent in its column every time it opens the board or moves a card, as the user moves cards too. This is
+    the only case in which it moves a card into Backlog.
   - A draft cannot be a sub-issue, so it becomes one in the step that converts it into an issue.
 - The agent writes with the user's GitHub account, so everything it does must be easy to spot:
   - Every comment starts with a big title that says what it is and what is expected: `# 🤖 AGENT · SPEC`,
@@ -74,7 +87,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   card becomes an issue, so that GitHub links both.
 - What could be misused, such as a missing check, is told to the user and kept as a private card. It is never
   written in a public issue or in a spec.
-- One issue is built at a time: only one card can be in In progress. Specs can be written meanwhile, as they change no
+- One issue is built at a time: only one card can be in In progress, without counting parents. Specs can be written meanwhile, as they change no
   code: a card in Ready can always go to Spec review.
 - **Each issue is built with a new context.** The agent that builds it starts from this guide, the guides of the
   repositories, and the issue with its comments, and from nothing else. So whatever was agreed in the chat is written on the

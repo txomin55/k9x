@@ -8,6 +8,15 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 20:53 · The column of a parent issue comes from its sub-issues
+
+**Why:** A parent that stays in Inbox while its sub-issues are being built says something that is not true. As its column is
+worked out from theirs, the two can never contradict each other, and nobody has to decide it. It changes the parent staying in
+Inbox, decided at 20:44.
+
+**Discarded:** the parent going through every column. Ready, Spec review and To test say whose turn it is, and nobody has
+anything to do with a parent.
+
 ### 20:44 · Issues that can be grouped are sub-issues of a parent
 
 **Why:** The nine issues about the way of working were parts of the same thing, and nothing on the board said so. The parent
