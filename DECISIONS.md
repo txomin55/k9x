@@ -8,6 +8,11 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 21:19 · The parent issues are hidden from the columns
+
+**Why:** Nobody has anything to do with a parent, so in the columns it only takes the place of the cards that do need somebody.
+The label `parent` lets the views with columns leave it out. Each card still shows its parent, and the Roadmap shows them all.
+
 ### 21:17 · The milestone `Initial review` also covers the way of working
 
 **Why:** The issues that enforce and measure the way of working (#29 and its sub-issues) are in it, and its description only

@@ -70,6 +70,9 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   without being asked, and tells the user.
   - The parent only groups: it has no spec, branch or record, and is never taken. Each sub-issue goes through the board on its
     own.
+  - The parent has the label `parent`, and only parents have it. The agent adds it when it makes the first sub-issue, and removes
+    it if none is left. The views with columns hide it with the filter `-label:parent`, and the Roadmap shows it. As it is
+    hidden, the agent looks for the parents by their label, and not in the columns.
   - The column of the parent is never chosen: it comes from its sub-issues. The first row that is true decides:
 
     | Its sub-issues | The parent |
