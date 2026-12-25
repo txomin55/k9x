@@ -8,6 +8,14 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 21:10 · The status of an issue follows its column
+
+**Why:** GitHub gives each issue a status of its own, which is not joined to the columns of the board. Every open issue said
+Backlog, whatever its column was. The column decides, and `scripts/status.py` aligns the rest, as the user moves cards too.
+
+**Learned:** GitHub has fewer statuses than the board has columns. Spec review and To test are both In review, because in both
+it is the user's turn. Statuses are a preview of GitHub, so they may change.
+
 ### 20:58 · The `Repos` field and the `repo:` labels are both filled in, and match
 
 **Why:** The guide only asked for the labels, so the field was empty in half of the board, and in four issues the two said

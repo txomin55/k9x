@@ -48,6 +48,20 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   the repositories of an issue change.
   - A draft has no labels, so it only has the field. The labels come from it in the step that converts it into an issue.
   - A parent has the repositories of all its sub-issues.
+- The status of an issue, the button under its title, always matches its column. GitHub does not join them, so the agent runs
+  `python3 scripts/status.py` every time it opens the board or moves a card, after putting each parent in its column. The
+  column decides: a status changed by hand goes back to the one of its column.
+
+  | Column | Status |
+  |---|---|
+  | Inbox | Draft |
+  | Backlog | Backlog |
+  | Ready | Todo |
+  | Spec review, To test | In review |
+  | In progress | In progress |
+  | Published | Done, which GitHub sets when the issue is closed |
+
+  The drafts of the board are not issues yet, so they have no status.
 - Issues are grouped in milestones, by what they are for. The user decides which ones there are and which issue goes in each.
   The agent proposes one in the spec, or none, and never creates one.
   - `Initial review`: the documentation of the K9X repositories.
