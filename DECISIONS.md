@@ -8,6 +8,11 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-25
 
+### 21:17 · The milestone `Initial review` also covers the way of working
+
+**Why:** The issues that enforce and measure the way of working (#29 and its sub-issues) are in it, and its description only
+spoke of the documentation of the repositories.
+
 ### 21:10 · The status of an issue follows its column
 
 **Why:** GitHub gives each issue a status of its own, which is not joined to the columns of the board. Every open issue said

@@ -64,7 +64,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   The drafts of the board are not issues yet, so they have no status.
 - Issues are grouped in milestones, by what they are for. The user decides which ones there are and which issue goes in each.
   The agent proposes one in the spec, or none, and never creates one.
-  - `Initial review`: the documentation of the K9X repositories.
+  - `Initial review`: the documentation of the K9X repositories and the way of working.
   - A draft cannot have a milestone, so it gets it in the step that converts it into an issue.
 - Issues that can be grouped, because they are parts of the same thing, are made sub-issues of a parent issue. The agent does it
   without being asked, and tells the user.
