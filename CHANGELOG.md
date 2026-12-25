@@ -14,6 +14,7 @@ In `main`, and not released yet.
 - The board says which repositories each card affects, in its `Repos` field and in its labels. [6d6d020](https://github.com/txomin55/k9x/commit/6d6d020f3847ec9a99bf6c0c0175c814ca6b1a16) · k9x
 - The status of each issue matches its column on the board. [934aa50](https://github.com/txomin55/k9x/commit/934aa50d87c14d3f5e6e9e9919789bd99d05bada) · k9x
 - The milestone `Initial review` also covers the way of working. [75593d2](https://github.com/txomin55/k9x/commit/75593d265a32ecc49db7559bc6ccfb8f4e147069) · k9x
+- The parent issues have the label `parent`, and are hidden from the columns of the board. [26d2d65](https://github.com/txomin55/k9x/commit/26d2d6594d6067624c2b80a3b874456c1c8a37ac) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 
