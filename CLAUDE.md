@@ -174,9 +174,19 @@ rest folded. So do the questions in the chat: numbered, with lettered options an
 4. Commit once per repository, on its branch. Save approved work with a commit as you go, and join them at the end.
    Anything that tries things out runs in a copy: it stops at the first error, and checks that it is in the copy before
    it changes or deletes.
-5. Comment on the issue: what changed in each repository, what was checked and how, and what the
-   user still has to validate.
-6. Close the record of the issue, as "The record of an issue" says. In the comment of each phase, paste its table of
+5. Push the branch, once the commits are joined and checked:
+   - If the issue touches k9x, its line in `Ongoing` of `CHANGELOG.md` is already in the branch. See "Releasing".
+   - Read the whole difference of each branch with `main`, looking for credentials, names of people and other data of theirs. In
+     `k9x-etl`, only for credentials.
+   - Run `scripts/push.py`, exactly like that, from this folder. It checks the repositories that are on the branch of the issue,
+     all of them before pushing any. If it refuses, stop and tell the user the kind and the place of what it found, never the value.
+     A credential or people's data is taken out of the commits, which are still only local. A false alarm is not avoided by
+     writing it in another way: the user pushes that time.
+   - It never pushes the contract or a change in a workflow. If the issue has one, the user pushes its branches, all of them.
+   - What has been pushed is never rewritten: a correction is a new commit.
+6. Comment on the issue: what changed in each repository, what was checked and how, that the difference was read, a link to
+   compare each branch with `main`, and what the user still has to validate.
+7. Close the record of the issue, as "The record of an issue" says. In the comment of each phase, paste its table of
    tokens, and one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
    the total. Leave out with `--skip` what was about something else, and say so.
 
@@ -198,8 +208,8 @@ and the figures are never written by hand: run the command at the moment it happ
 - In the spec, say whether the issue is visual: it has to be seen to be judged. If it is, add the `visual` label.
 - The notes are in `.records/`, which git ignores, until `finish` writes the record. `finish` also adds the last columns to the
   older records.
-- The record is committed in k9x: on the branch of the issue if it touches k9x, and if not on the local `main`, like the
-  changelog. This does not make k9x one of the repositories of the issue. The user pushes it.
+- The record is committed in k9x. If the issue touches k9x, on its branch, and `scripts/push.py` is run again. If not, on the
+  local `main`, like the changelog, and the user pushes it. This does not make k9x one of the repositories of the issue.
 - It is public: figures, causes and reasons in one sentence, never what was said in the chat. What could be misused is not
   written there either.
 
@@ -226,7 +236,9 @@ What costs is reading code, and each agent starts by reading everything again.
 A release is an issue made with the Release template. It can carry several issues. **Tags are only made here.**
 
 **Must: `CHANGELOG.md` is always up to date.** What is merged and not released yet is gathered in `Ongoing`, at the top: the
-agent adds the line of an issue as soon as it is in `main`, without being asked. A release takes what is in `Ongoing` and
+agent adds the line of an issue without being asked. If the issue touches k9x, in its branch, so that it reaches `main` with the
+merge. If not, on the local `main`, as soon as the issue is merged. The agent tells the user when something waits there to be
+pushed, and always before creating a branch, which starts from the `main` of GitHub. A release takes what is in `Ongoing` and
 leaves it empty. The documentation page will show it, so the format is always the same:
 
 - Title: `## <date> <time> · release-<date>`, with the time when the last deployment ended, in Spanish time.
@@ -268,11 +280,13 @@ changelog only says what is noticed in the app.
 - If an existing test has to change for the work to pass, something smells. Stop and tell the user which
   test, what it protects and why it would change. Go on only when they agree. Adding tests is fine, and so
   is changing them when that is what the issue asks for.
-- Never push, merge, open pull requests or deploy, in any repository. The user does. The only exception is creating
-  the empty branches of an issue, as said above: their commits stay local, and the user pushes them. The agent does not push
-  even when asked to.
+- Never push, merge, open pull requests or deploy, in any repository. The user does. There are two exceptions: creating the
+  empty branches of an issue, as said above, and pushing them with `scripts/push.py`. It only reaches the branch of the issue
+  being built, never `main`, never a tag and never by force. The agent does not push in any other way, even when asked to.
+  This also holds where the guide of a repository says never to push. In `k9x-oas-definition` there is no exception.
 - `.claude/settings.json` backs these rules: it refuses the commands and the files that they forbid. It does not replace them,
   as it only compares text. When something is refused, never look for another way to do it: tell the user, who does it.
+  `scripts/push.py` is not another way around it, but the way. When it refuses, the same holds.
 - Never run anything that reads or writes production. `k9x-etl/CLAUDE.md` lists its commands that do.
 - Never read or print credentials: `.env*` (except `.env.example`), `gradle.properties` in the
   backend, or `.k9x-token` in the frontend.

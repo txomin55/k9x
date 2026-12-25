@@ -47,8 +47,10 @@ flowchart LR
 2. The agent writes a spec as a comment on the issue, after reading the code.
 3. Once the spec is approved, the agent changes each repository in order: contract, backend,
    frontend, and the ETL when the database schema changes.
-4. A person tests the result and publishes it, following a release issue. The agent never deploys.
-5. What was published is written in the [changelog](CHANGELOG.md), and tagged in each repository.
+4. The agent pushes the branch of the issue, and a person reviews it on GitHub. The agent never pushes to `main`, and a person
+   always pushes the contract.
+5. A person tests the result, merges it and publishes it, following a release issue. The agent never merges or deploys.
+6. What was published is written in the [changelog](CHANGELOG.md), and tagged in each repository.
 
 The rules the agent follows are in [CLAUDE.md](CLAUDE.md), and the reasons behind them in
 [DECISIONS.md](DECISIONS.md).
