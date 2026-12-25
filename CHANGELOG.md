@@ -7,7 +7,9 @@ none, and names the repositories it touched. Times are Spanish time.
 
 In `main`, and not released yet.
 
-Nothing yet.
+### Configuration
+
+- Issues that can be grouped are sub-issues of a parent issue. [3b90d9f](https://github.com/txomin55/k9x/commit/3b90d9f40ab0458e3fb9ba1006984ab97fea4a2f) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 
