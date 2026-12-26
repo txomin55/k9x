@@ -1,0 +1,85 @@
+{
+  "issue": 22,
+  "title": "The spec ends when the card goes to Spec review, and the review is counted apart",
+  "repos": [
+    "k9x"
+  ],
+  "size": "M",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-26T20:24:55Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-26T20:27:08Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-26T20:35:54Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-26T20:38:32Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-26T20:36:24Z",
+      "where": "conversation",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-26T20:27:13Z",
+      "2026-12-26T20:34:29Z"
+    ],
+    "changes": [
+      {
+        "at": "2026-12-26T20:33:59Z",
+        "cause": "not-asked",
+        "what": "What is done again after a test is counted apart, with its cause"
+      },
+      {
+        "at": "2026-12-26T20:33:59Z",
+        "cause": "new-idea",
+        "what": "What is visual is agreed with drafts before the card goes to To test"
+      }
+    ]
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-26T20:36:24Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-26T20:37:42Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 23196,
+    "review": 22099,
+    "build": 47031,
+    "rework": 0
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Asking what happens when a card comes back from To test before writing the spec"
+  }
+}
