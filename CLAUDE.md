@@ -193,6 +193,28 @@ rest folded. So do the questions in the chat: numbered, with lettered options an
    tokens; in the one of To test, the ones of the review and the build; and when the card has come back, the one of the rework.
    Add one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
    the total. Leave out with `--skip` what was about something else, and say so.
+8. End the last message of the chat with the text of each pull request, ready to copy. See "The text of a pull request".
+
+### The text of a pull request
+
+The user opens the pull requests, and the agent writes their text. It gives it each time the card moves to To test, once the
+record is closed and pushed, at the end of its last message: `/copy` takes the last one, and lets the user choose a block.
+
+- One for each repository that has the branch of the issue, in the order in which they are merged: the one of step 3, and k9x
+  last. A record committed on the local `main` has none.
+- Each one has three things: the link that opens its form,
+  `https://github.com/txomin55/<repo>/compare/main...<branch>?expand=1`, a block with only the title, and a block with only the
+  description. The fence of a block is longer than any fence inside it.
+- **Title:** what changes in that repository, in one sentence, and the issue: `(#<issue>)` in k9x, and `(txomin55/k9x#<issue>)`
+  in the others, where the number alone would link to something else.
+- **Description:**
+  1. `Closes #<issue>` if k9x is the only repository of the issue and nothing has to be published after the merge. If not,
+     `Part of txomin55/k9x#<issue>`, because closing the issue moves its card to Published. A change in `docs/` is published
+     by hand, so it is also `Part of`.
+  2. One or two sentences: what changes and why. If other pull requests have to be merged before, which ones.
+  3. `### What changes`, `### Good to know` if there is anything, and `### Checked`, also with what was not checked.
+  4. The attribution line of Claude Code.
+- It is written from the difference with `main`, and only talks about its repository. It is as public as a comment.
 
 ### What is visual
 
@@ -208,7 +230,8 @@ rework.
 3. The agent notes each cause with `record.py rework`, and corrects it on the same branch, with new commits. If it goes on in
    another conversation, it runs `record.py start <issue> build` there first.
 4. It goes on from step 5 of "Building a change": it pushes, writes a new `# 🤖 AGENT · READY TO TEST` comment, moves the card to
-   To test and closes the record again, which is written whole.
+   To test and closes the record again, which is written whole. Then it gives the text of each pull request again, whole and up
+   to date: if one is already open, the user replaces its text.
 
 What is big, or something else, goes to the Inbox as its own card. Once the user has merged, what fails is a new issue.
 
