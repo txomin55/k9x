@@ -1,0 +1,70 @@
+{
+  "issue": 20,
+  "title": "The build of an issue does not start in the conversation of another one",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-26T20:13:31Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-26T20:16:10Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-26T20:18:58Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-26T20:22:16Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-26T20:21:42Z",
+      "where": "conversation",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-26T20:19:23Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-26T20:19:32Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-26T20:21:42Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "tokens": {
+    "spec": 142372,
+    "build": 123603
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Knowing that an agent has the same session as the conversation that launches it"
+  }
+}
