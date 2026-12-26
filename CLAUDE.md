@@ -30,8 +30,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 | Backlog | user | Decided, in order of priority, but not started yet |
 | Ready | agent | Add what is missing, the `repo:` labels and the `Start date`. Write the spec as a comment on the issue, as "Writing for the user" says, saying whether the feature is on the critical path, then move it to Spec review |
 | Spec review | user | Moving it to In progress approves the spec |
-| In progress | agent | Build it, comment the summary, then move it to To test |
-| To test | user | The user tests and publishes |
+| In progress | agent | Build it, comment the summary, then move it to To test. If it is visual, the user approves how it looks before that |
+| To test | user | The user tests and publishes. If something is not right, it goes back to In progress: see "When a card comes back from To test" |
 | Published | - | The issue is closed |
 
 - The user starts the agent: "take the next one" means the top card in Ready.
@@ -189,14 +189,42 @@ rest folded. So do the questions in the chat: numbered, with lettered options an
    - What has been pushed is never rewritten: a correction is a new commit.
 6. Comment on the issue: what changed in each repository, what was checked and how, that the difference was read, a link to
    compare each branch with `main`, and what the user still has to validate.
-7. Close the record of the issue, as "The record of an issue" says. In the comment of each phase, paste its table of
-   tokens, and one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
+7. Close the record of the issue, as "The record of an issue" says. In the comment of the spec, paste its table of
+   tokens; in the one of To test, the ones of the review and the build; and when the card has come back, the one of the rework.
+   Add one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
    the total. Leave out with `--skip` what was about something else, and say so.
+
+### What is visual
+
+How something looks is agreed before To test, and not in it. The card stays in In progress while the agent shows drafts, each one
+noted with `record.py attempt`, and moves to To test when the user approves how it looks. So that is part of the build, and not
+rework.
+
+### When a card comes back from To test
+
+1. The user writes on the issue what is not right, and moves the card back to In progress. It goes back once, and not for each
+   adjustment: what has to be seen is agreed there, with drafts.
+2. If another issue is in In progress, the card waits in To test until that one leaves it.
+3. The agent notes each cause with `record.py rework`, and corrects it on the same branch, with new commits. If it goes on in
+   another conversation, it runs `record.py start <issue> build` there first.
+4. It goes on from step 5 of "Building a change": it pushes, writes a new `# 🤖 AGENT · READY TO TEST` comment, moves the card to
+   To test and closes the record again, which is written whole.
+
+What is big, or something else, goes to the Inbox as its own card. Once the user has merged, what fails is a new issue.
 
 ### The record of an issue
 
 Each issue leaves `records/<issue>.json`, to compare them later. `records/README.md` says what each field means. The times
 and the figures are never written by hand: run the command at the moment it happens.
+
+The tokens are counted in four phases. Only the spec and the build are started with a command, and the board tells the rest:
+
+| Phase | Starts | Ends |
+|---|---|---|
+| Spec | When the card is taken from Ready | When the card moves to Spec review |
+| Review | When the card moves to Spec review | When the user moves it to In progress |
+| Build | When the user moves the card to In progress | When the record is closed or, if the card comes back, when it had moved to To test |
+| Rework | When the card had moved to To test, only if it comes back | When the record is closed again |
 
 | When | Command |
 |---|---|
@@ -206,7 +234,8 @@ and the figures are never written by hand: run the command at the moment it happ
 | The building starts, or goes on in another conversation | `record.py start <issue> build`, by who is going to build it. If it stops, do what it says |
 | A draft or an attempt starts, is shown to the user, and ends | `record.py attempt <issue> start "<what>"`, then `seen`, then `kept "<why>"` or `dropped "<why>"` |
 | A check is run, also the one before changing anything | `record.py check <issue> <repo> -- make verify` |
-| The card has moved to To test | `record.py finish <issue> --definition good --helped "<what>"`, or `not-good`. It stops if something is missing |
+| The card has come back from To test | `record.py rework <issue> <cause> "<what>"`, once for each cause: the ones of the spec, or `fault`, when it was well defined and does not work |
+| The card has moved to To test, each time | `record.py finish <issue> --definition good --helped "<what>"`, or `not-good`. It stops if something is missing |
 
 - In the spec, say whether the issue is visual: it has to be seen to be judged. If it is, add the `visual` label.
 - The notes are in `.records/`, which git ignores, until `finish` writes the record. `finish` also adds the last columns to the

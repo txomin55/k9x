@@ -3,6 +3,7 @@
 
     python3 scripts/record.py start 13 spec                          the card is taken; later, "start 13 build"
     python3 scripts/record.py spec 13 new-idea "What changed"        the spec has changed, and what caused it
+    python3 scripts/record.py rework 13 fault "What failed"          the card has come back from To test, and what caused it
     python3 scripts/record.py attempt 13 start "What is tried"       a draft or an attempt starts
     python3 scripts/record.py attempt 13 seen                        the user has it in front
     python3 scripts/record.py attempt 13 kept "Why"                  it ends; or: dropped "Why"
@@ -11,6 +12,9 @@
     python3 scripts/record.py finish 13 --definition good --helped "What would have helped"
                                                                      writes records/13.json, and prints the tables
     python3 scripts/record.py sync                                   completes the columns of the older records
+
+The review and the rework are never started by hand: they come from the moves of the card on the board. After a rework, "finish"
+is run again.
 
 "start 13 build" stops in a conversation that has already worked on another issue. A new agent can go on from there, if it is
 not a fork and has not started another issue.
@@ -35,9 +39,10 @@ ROOT = tokens.ROOT
 NOTES = ROOT / ".records"
 RECORDS = ROOT / "records"
 OWNER = "txomin55"
-PHASES = ("spec", "build")
+PHASES = ("spec", "build")  # the ones that are started by hand; phases() gives the four that are counted
 WAIT = 15  # seconds, for Claude Code to write in its files the call that is running
 CAUSES = ("not-asked", "not-understood", "new-idea")
+BEFORE_TEST = ("Inbox", "Backlog", "Ready", "Spec review", "In progress")
 REPOS = {"repo:k9x": "k9x", "repo:contract": "k9x-oas-definition", "repo:archetype": "k9x-oas-generator-archetype",
          "repo:backend": "k9x-backend", "repo:frontend": "k9x-frontend", "repo:etl": "k9x-etl"}
 QUERY = """query($issue: Int!) { repository(owner: "txomin55", name: "k9x") { issue(number: $issue) {
@@ -177,18 +182,47 @@ def total(sessions, since, until, skip=()):
     return sum(row[1] + row[2] for row in (conversation, agents))
 
 
-def phases(notes):
-    """The spec ends when the build starts, and the build ends now."""
-    started = notes["phases"]
-    ends = {"spec": started.get("build") or now(), "build": now()}
-    return [(phase, started[phase], ends[phase]) for phase in PHASES if phase in started]
+def returns(notes, columns):
+    """When the card came back from To test, once the building had started."""
+    build = notes["phases"].get("build")
+    return [move["at"] for move in columns if build and move["at"] >= build
+            and move["from"] == "To test" and move["to"] in BEFORE_TEST]
 
 
-def print_tables(notes, skip):
+def phases(notes, columns):
+    """The phases that have begun, with their limits and no gaps between them. The columns of the board tell where the review
+    starts and ends, and where the rework starts. Without a move to Spec review after the start, there is no review."""
+    spec, build, end = notes["phases"]["spec"], notes["phases"].get("build"), now()
+    until = build or end
+    moves = lambda to: [move["at"] for move in columns if move["to"] == to and spec <= move["at"] <= until]
+    reviews, approvals = moves("Spec review"), moves("In progress")
+    # Going back to Spec review takes the approval back.
+    approved = approvals[-1] if approvals and (not reviews or approvals[-1] >= reviews[-1]) else build
+    starts = [("spec", spec)]
+    if reviews:
+        starts.append(("review", reviews[0]))
+    if approved:
+        starts.append(("build", approved))
+    came_back = returns(notes, columns)
+    if came_back:
+        tested = [move["at"] for move in columns if move["to"] == "To test" and move["at"] >= build]
+        starts.append(("rework", min(tested + came_back)))
+    ends = [since for _, since in starts[1:]] + [end]
+    return [(phase, since, until) for (phase, since), until in zip(starts, ends)]
+
+
+def without_cause(notes, columns):
+    """The returns that have no cause noted before the next one."""
+    came_back = returns(notes, columns)
+    causes = [entry["at"] for entry in notes.get("rework", [])]
+    return [since for since, until in zip(came_back, came_back[1:] + ["9999"]) if not any(since <= at < until for at in causes)]
+
+
+def print_tables(notes, limits, skip):
     if not notes["sessions"]:
         raise SystemExit("no session was noted, so there is nothing to count")
     everything = 0
-    for phase, since, until in phases(notes):
+    for phase, since, until in limits:
         conversation, agents, number = count(notes["sessions"], tokens.when(since), tokens.when(until), skip)
         both = tuple(a + b for a, b in zip(conversation, agents))
         everything += both[1] + both[2]
@@ -241,6 +275,15 @@ def spec(args):
     save_notes(args.issue, notes)
 
 
+def rework(args):
+    notes = load_notes(args.issue)
+    columns = github(args.issue)["columns"]
+    if not returns(notes, columns) or columns[-1]["to"] not in BEFORE_TEST:
+        raise SystemExit("the card has not come back from To test: move it first, and then note the cause")
+    notes.setdefault("rework", []).append({"at": now(), "cause": args.cause, "what": args.what})
+    save_notes(args.issue, notes)
+
+
 def attempt(args):
     notes = load_notes(args.issue)
     is_open = [a for a in notes["attempts"] if not a["ended"]]
@@ -276,22 +319,27 @@ def check(args):
 
 
 def show_tokens(args):
-    print_tables(load_notes(args.issue), args.skip)
+    notes = load_notes(args.issue)
+    print_tables(notes, phases(notes, github(args.issue)["columns"]), args.skip)
 
 
 def finish(args):
     notes = load_notes(args.issue)
     save_notes(args.issue, notes)
+    known = github(args.issue)
     missing = [f"the {phase} was not started" for phase in PHASES if phase not in notes["phases"]]
     missing += [f"an attempt is still open: {a['what']}" for a in notes["attempts"] if not a["ended"]]
+    missing += [f"the return from To test of {at} has no cause: run \"rework {args.issue} <cause> <what>\""
+                for at in without_cause(notes, known["columns"])]
     if not args.definition or not args.helped:
         missing.append("the definition is not judged: --definition good or not-good, and --helped")
     if not notes["sessions"]:
         missing.append("no session was noted, so its tokens cannot be counted")
     if missing:
         raise SystemExit("The record is not written:\n- " + "\n- ".join(missing))
-    known = github(args.issue)
     sessions = notes["sessions"]
+    limits = phases(notes, known["columns"])
+    counted = {phase: total(sessions, since, until, args.skip) for phase, since, until in limits}
     save(RECORDS / f"{args.issue}.json", {
         "issue": args.issue, "title": known["title"], "repos": known["repos"], "size": known["size"],
         "visual": known["visual"], "recovered": False,
@@ -300,10 +348,12 @@ def finish(args):
         "spec": {"edits": known["edits"], "changes": notes["changes"]},
         "attempts": [{**a, "tokens": total(sessions, a["started"], a["ended"], args.skip)} for a in notes["attempts"]],
         "checks": notes["checks"],
-        "tokens": {phase: total(sessions, since, until, args.skip) for phase, since, until in phases(notes)},
+        "rework": notes.get("rework", []),
+        "tokens": {"spec": counted["spec"], "review": counted.get("review"), "build": counted["build"],
+                   "rework": counted.get("rework", 0)},
         "definition": {"enough": args.definition == "good", "helped": args.helped},
     })
-    print_tables(notes, args.skip)
+    print_tables(notes, limits, args.skip)
     sync(args)
 
 
@@ -333,6 +383,9 @@ def main():
     command("start", start).add_argument("phase", choices=PHASES)
     sub = command("spec", spec)
     sub.add_argument("cause", choices=CAUSES)
+    sub.add_argument("what")
+    sub = command("rework", rework)
+    sub.add_argument("cause", choices=(*CAUSES, "fault"))
     sub.add_argument("what")
     sub = command("attempt", attempt)
     sub.add_argument("step", choices=("start", "seen", "kept", "dropped"))

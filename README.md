@@ -39,6 +39,7 @@ flowchart LR
     ready -->|agent writes the spec| review[Spec review]
     review -->|person approves| progress[In progress]
     progress -->|agent builds and checks| test[To test]
+    test -->|person finds something wrong| progress
     test -->|person tests and publishes| done[Published]
 ```
 

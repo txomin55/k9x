@@ -20,6 +20,7 @@ In `main`, and not released yet.
 - The specs start with what has to be decided, with numbered questions and lettered options, and the technical detail is folded. [cd8d57c](https://github.com/txomin55/k9x/commit/cd8d57cb0f01b1a33312f28edb96e9e6a21cb14e) · k9x
 - The agent pushes the branch of its issue, after checking that it has no credentials or people's data, and never `main`. [#59](https://github.com/txomin55/k9x/issues/59) · k9x
 - The building of an issue does not start in a conversation that has already worked on another one. [#20](https://github.com/txomin55/k9x/issues/20) · k9x
+- The record of an issue counts apart the review of its spec, and what is done again after testing it, with its cause. [#22](https://github.com/txomin55/k9x/issues/22) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 
