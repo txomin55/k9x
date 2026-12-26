@@ -12,6 +12,9 @@
                                                                      writes records/13.json, and prints the tables
     python3 scripts/record.py sync                                   completes the columns of the older records
 
+"start 13 build" stops in a conversation that has already worked on another issue. A new agent can go on from there, if it is
+not a fork and has not started another issue.
+
 --skip START/END (local time), in "tokens" and "finish", leaves out what was about something else. It can be repeated.
 Until "finish", the notes are in .records/, which git ignores. The records are public: figures and causes, never what was
 said in the chat.
@@ -19,6 +22,7 @@ said in the chat.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -32,6 +36,7 @@ NOTES = ROOT / ".records"
 RECORDS = ROOT / "records"
 OWNER = "txomin55"
 PHASES = ("spec", "build")
+WAIT = 15  # seconds, for Claude Code to write in its files the call that is running
 CAUSES = ("not-asked", "not-understood", "new-idea")
 REPOS = {"repo:k9x": "k9x", "repo:contract": "k9x-oas-definition", "repo:archetype": "k9x-oas-generator-archetype",
          "repo:backend": "k9x-backend", "repo:frontend": "k9x-frontend", "repo:etl": "k9x-etl"}
@@ -70,6 +75,58 @@ def save_notes(issue, notes):
     if session and session not in notes["sessions"]:
         notes["sessions"].append(session)
     save(NOTES / f"{issue}.json", notes)
+
+
+def calls_open(file, asked):
+    """Whether the session file has a Bash call with that command and no result yet: the one that is running now."""
+    is_open = set()
+    for line in file.open():
+        try:
+            message = json.loads(line).get("message")
+        except (ValueError, AttributeError):
+            continue
+        content = message.get("content") if isinstance(message, dict) else None
+        for part in content if isinstance(content, list) else []:
+            if not isinstance(part, dict):
+                continue
+            if part.get("type") == "tool_use" and part.get("name") == "Bash" \
+                    and asked.search(str((part.get("input") or {}).get("command"))):
+                is_open.add(part.get("id"))
+            elif part.get("type") == "tool_result":
+                is_open.discard(part.get("tool_use_id"))
+    return bool(is_open)
+
+
+def who(session, issue, phase):
+    """Where this command runs, and the id of the agent if it is a new one. The environment is the same for a conversation
+    and its agents, so it is read from their files. A fork carries the conversation, so it counts as it."""
+    asked = re.compile(rf"record\.py\s+start\s+{issue}\s+{phase}\b")
+    conversation = tokens.SESSIONS / f"{session}.jsonl"
+    until = time.monotonic() + WAIT
+    while True:
+        files = [conversation, *(conversation.with_suffix("") / "subagents").glob("agent-*.jsonl")]
+        found = [file for file in files if file.exists() and calls_open(file, asked)]
+        if found or time.monotonic() >= until:
+            break
+        time.sleep(1)
+    if len(found) != 1:
+        return "unknown", None
+    if found[0] == conversation:
+        return "conversation", None
+    try:
+        kind = json.loads(found[0].with_suffix(".meta.json").read_text()).get("agentType")
+    except (OSError, ValueError, AttributeError):
+        kind = None
+    if not kind:
+        return "unknown", None
+    return ("conversation", None) if kind == "fork" else ("agent", found[0].stem)
+
+
+def worked_on(issue, key, value):
+    """The other issues that have that session, or that agent, in their notes. The notes stay there after "finish"."""
+    others = [int(file.stem) for file in NOTES.glob("*.json") if file.stem.isdigit() and int(file.stem) != issue
+              and value in json.loads(file.read_text()).get(key, [])]
+    return sorted(others)
 
 
 def github(issue):
@@ -145,12 +202,32 @@ def print_tables(notes, skip):
     print(f"**Total: {everything:,}**")
 
 
+def refusal(issue, where, used):
+    place = {"conversation": "this conversation", "agent": "this agent",
+             "unknown": "it is not known who runs this, and its conversation"}[where]
+    return (f"The building of #{issue} does not start here: {place} has already worked on "
+            f"{', '.join(f'#{number}' for number in used)}.\n"
+            f"Open a new conversation, or launch a new agent that is not a fork, and run there:\n"
+            f"    python3 scripts/record.py start {issue} build")
+
+
 def start(args):
     file = NOTES / f"{args.issue}.json"
     if args.phase == "spec" and not file.exists():
         notes = {"sessions": [], "phases": {}, "changes": [], "attempts": [], "checks": []}
     else:
         notes = load_notes(args.issue)
+    session = os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if session:
+        where, agent = who(session, args.issue, args.phase)
+        others = worked_on(args.issue, "sessions", session)
+        if args.phase == "build":
+            used = worked_on(args.issue, "agents", agent) if where == "agent" else others
+            if used:
+                raise SystemExit(refusal(args.issue, where, used))
+            notes.setdefault("built_in", []).append({"at": now(), "where": where, "others": others})
+        if agent and agent not in notes.setdefault("agents", []):
+            notes["agents"].append(agent)
     if args.phase in notes["phases"]:
         print(f"the {args.phase} had already started, at {notes['phases'][args.phase]}")
     else:
@@ -219,6 +296,7 @@ def finish(args):
         "issue": args.issue, "title": known["title"], "repos": known["repos"], "size": known["size"],
         "visual": known["visual"], "recovered": False,
         "columns": known["columns"],
+        "built_in": notes.get("built_in"),
         "spec": {"edits": known["edits"], "changes": notes["changes"]},
         "attempts": [{**a, "tokens": total(sessions, a["started"], a["ended"], args.skip)} for a in notes["attempts"]],
         "checks": notes["checks"],

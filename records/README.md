@@ -11,6 +11,7 @@ Times are in UTC. An empty list means that there was none, and `null` that it is
 | `visual` | It has the `visual` label: it has to be seen to be judged. It needs examples and drafts, so it is not compared with the rest |
 | `recovered` | It was rebuilt afterwards. See below |
 | `columns` | Each change of column on the board. The one to Published is added by a later record, or by `record.py sync` |
+| `built_in` | Each time that the building started, or went on in another place: `where` it was (`conversation`, `agent` or `unknown`), and the `others`, the issues that its conversation had already worked on. A new agent can build in a conversation that has others. Without the field, or with `null`, it is not known |
 | `spec.edits` | Each time the comment of the spec was edited after it was written, for any reason |
 | `spec.changes` | The edits that changed what was going to be done, and their `cause` |
 | `attempts` | Each draft or attempt: when it started, when the user had it in front (`seen`), when it ended, its `result` (`kept` or `dropped`) and why. `tokens` counts everything between its start and its end |

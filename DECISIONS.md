@@ -6,6 +6,21 @@ keeps the reasons, newest first.
 Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
 learned. An entry is not rewritten: if a decision changes, a new one says so.
 
+## 2026-12-26
+
+### 21:19 · The script checks that an issue is not built in the conversation of another one
+
+**Why:** "Each issue is built with a new context" was skipped twice in one day, and the answer had been another written rule. Now
+`record.py start <issue> build` stops in a conversation that has worked on another issue. A new agent can still build from there,
+as it starts from zero. The conversation that wrote the spec of the issue can build it too, if it has worked on no other: the guide
+could be read both ways, and reading everything again is most of what a small issue costs.
+
+**Discarded:** refusing the agents as well, which is simpler but asks the user to open a conversation for each issue. An option
+with which the agent says that it is new, because it would be one more rule that depends on the agent.
+
+**Learned:** An agent has the same session as the conversation that launches it, and the same environment. Only the files of Claude
+Code tell them apart. They are internal: if they change, new agents are refused there, and a new conversation still works.
+
 ## 2026-12-25
 
 ### 21:58 · A spec starts with what the user has to decide, and the rest is folded
