@@ -112,7 +112,10 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   code: a card in Ready can always go to Spec review.
 - **Each issue is built with a new context.** The agent that builds it starts from this guide, the guides of the
   repositories, and the issue with its comments, and from nothing else. So whatever was agreed in the chat is written on the
-  issue before starting.
+  issue before starting. `record.py start <issue> build` checks it: it stops in a conversation that has worked on another issue.
+  - The conversation that wrote the spec of the issue can build it, if it has worked on no other.
+  - A new agent can build it from any conversation. A fork cannot, because it carries the conversation.
+  - It only knows the issues that have a record. A conversation about anything else still depends on this rule.
 - **Must: keep the conversation on its issue.** If the user brings up something else while an issue is being built, a
   change to the way of working included, the agent cuts it short: it says in one line that it is not part of the issue, keeps
   it as a card in the Inbox, and goes back to the issue. It only stops for it if the user insists, or if it is urgent.
@@ -200,7 +203,7 @@ and the figures are never written by hand: run the command at the moment it happ
 | The card is taken from Ready | `python3 scripts/record.py start <issue> spec` |
 | The comment of the spec is written | `record.py tokens <issue>`, for its table |
 | What the spec says changes, after its first version | `record.py spec <issue> <cause> "<what>"`. The cause is `not-asked`, `not-understood` or `new-idea` |
-| The building starts | `record.py start <issue> build` |
+| The building starts, or goes on in another conversation | `record.py start <issue> build`, by who is going to build it. If it stops, do what it says |
 | A draft or an attempt starts, is shown to the user, and ends | `record.py attempt <issue> start "<what>"`, then `seen`, then `kept "<why>"` or `dropped "<why>"` |
 | A check is run, also the one before changing anything | `record.py check <issue> <repo> -- make verify` |
 | The card has moved to To test | `record.py finish <issue> --definition good --helped "<what>"`, or `not-good`. It stops if something is missing |
