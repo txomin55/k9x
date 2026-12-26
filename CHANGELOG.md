@@ -22,6 +22,7 @@ In `main`, and not released yet.
 - The building of an issue does not start in a conversation that has already worked on another one. [#20](https://github.com/txomin55/k9x/issues/20) · k9x
 - The record of an issue counts apart the review of its spec, and what is done again after testing it, with its cause. [#22](https://github.com/txomin55/k9x/issues/22) · k9x
 - The agent gives the text of each pull request in the chat, ready to copy, when an issue is ready to test. [#64](https://github.com/txomin55/k9x/issues/64) · k9x
+- Each spec says which model builds its issue, Sonnet unless there is a reason for Opus, and the board keeps it in its `Model` field. [#57](https://github.com/txomin55/k9x/issues/57) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 

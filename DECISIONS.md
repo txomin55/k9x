@@ -8,6 +8,17 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-26
 
+### 22:09 · Each issue is built with the model that it needs, Sonnet by default, in a new agent when the conversation is Opus
+
+**Why:** Sonnet costs half as much as Opus, and a new agent does not carry the conversation: a large issue is estimated at about
+$1.27 instead of $2.50, and a small one at about the same $0.50. It is not tried yet, as it supposes that Sonnet needs as many
+steps as Opus.
+
+**Discarded:** keeping small changes in the conversation, where Opus builds them and the agent judges what is small. Changing the
+model of the conversation with `/model`, which reads everything again. `opusplan`, whose plan mode does not let the spec be
+written on GitHub. Building always with Opus. The new agent also doing the board and the comments, as the conversation has to
+read the difference and write the last message anyway.
+
 ### 21:50 · The agent writes the text of each pull request in the chat, and a merge only closes what is already published
 
 **Why:** The user opens the pull requests, and nothing said who writes their text. The agent gives it when the card moves to To
