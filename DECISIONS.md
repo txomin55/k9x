@@ -8,6 +8,17 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-26
 
+### 21:50 · The agent writes the text of each pull request in the chat, and a merge only closes what is already published
+
+**Why:** The user opens the pull requests, and nothing said who writes their text. The agent gives it when the card moves to To
+test, with the title and the description in two blocks: in the one of #59, the end of the title was pasted into the description.
+A closed issue is in Published, and merging the backend or the frontend publishes nothing. So the pull request only closes the
+issue when k9x is its only repository and nothing is left to publish.
+
+**Discarded:** closing it always, as it would happen at the first merge, before deploying. Never closing it, which leaves the user
+one more step in each issue. A link with the text already in it, too long to open from a terminal. A template in each repository,
+which would be empty text to fill in.
+
 ### 21:33 · The review of a spec and the rework are counted apart, and what is visual is agreed before To test
 
 **Why:** The spec was counted until the build started, so the review, and what the agent read before building, were in it. The
