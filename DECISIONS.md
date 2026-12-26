@@ -8,6 +8,17 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-26
 
+### 21:33 · The review of a spec and the rework are counted apart, and what is visual is agreed before To test
+
+**Why:** The spec was counted until the build started, so the review, and what the agent read before building, were in it. The
+review now ends when the user approves, and not when the build starts as #22 asked: in #59, about 5,000 tokens were used until the
+approval, and about 78,000 from then until the start. What is done again after a test has its own figure and a cause, because a bad
+definition and a bad build are corrected in different ways. Agreeing how something looks is part of the work, so it is done with
+drafts in In progress and is not rework.
+
+**Discarded:** adding the rework to the build, as an expensive one and a rejected one would look the same. Moving the card for each
+adjustment, which says how many times it moved and not what it cost. Rewriting the older records, as some started late.
+
 ### 21:19 · The script checks that an issue is not built in the conversation of another one
 
 **Why:** "Each issue is built with a new context" was skipped twice in one day, and the answer had been another written rule. Now
