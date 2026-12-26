@@ -93,12 +93,13 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
     moves a card.
 - The `Size` of a card is S, M or L, by the time it takes and not by how hard it is. The agent proposes it and the user has the
   last word.
-- Three fields of the board tell when, where and how much. The agent fills them in, because GitHub does not do it on
+- Four fields of the board tell when, where, with what and how much. The agent fills them in, because GitHub does not do it on
   its own:
   - `Start date`: the day the card moved to Backlog. The agent writes it when it takes the card from Ready, and reads the
     day from the history of the issue. A card that was a draft then has no history: ask the user.
   - `Branch`: the name of the branch, when the card moves to In progress. It is also written in a comment on
     the issue, with the repositories that have it.
+  - `Model`: what builds the issue, when the card moves to Spec review. See "The model of an issue".
 - When the card moves to In progress, one branch **for each repository the issue touches** is created on GitHub from the
   issue, all with the same name, so that they all show under "Development". Then the same branch is used locally:
   `gh issue develop <issue> -R txomin55/k9x --branch-repo txomin55/<repo> --name feat/<issue>-<slug> --base main`
@@ -115,6 +116,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   issue before starting. `record.py start <issue> build` checks it: it stops in a conversation that has worked on another issue.
   - The conversation that wrote the spec of the issue can build it, if it has worked on no other.
   - A new agent can build it from any conversation. A fork cannot, because it carries the conversation.
+  - Which of the two builds it also depends on its model: see "The model of an issue".
   - It only knows the issues that have a record. A conversation about anything else still depends on this rule.
 - **Must: keep the conversation on its issue.** If the user brings up something else while an issue is being built, a
   change to the way of working included, the agent cuts it short: it says in one line that it is not part of the issue, keeps
@@ -129,6 +131,8 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 - The template sets the repositories in scope. If the task needs another one, stop, explain it on
   the issue and wait.
 - If a check still fails after two attempts, add the `blocked` label, explain why on the issue and stop.
+  - If the model was Sonnet, the comment proposes Opus. If the user accepts, the label is removed, the part goes to Opus with
+    two new attempts, and `Model` is corrected. If Opus fails too, it is `blocked` with no other proposal.
 
 ### Writing for the user
 
@@ -154,8 +158,8 @@ minutes. A spec has these parts, in this order:
 
 4. **What changes:** one line for each repository, or for each thing that the user will notice.
 5. **Details for building it:** everything else, folded in `<details>`: how it is built, the cases, what was discarded, how it
-   is checked, critical path, database reads, size, visual, milestone and the table of tokens. The agent that builds it starts
-   from here, so nothing is missing, but the user can approve without opening it.
+   is checked, critical path, database reads, size, visual, milestone, model and the table of tokens. The agent that builds it
+   starts from here, so nothing is missing, but the user can approve without opening it.
 
 - What is not folded has 300 words at most, without counting the tables of the decisions. A cell of a table has 12 at most.
 - Only what changes something for the user is a decision, and three is a lot. The agent takes the technical ones, and says them in the details.
@@ -268,15 +272,52 @@ The tokens are counted in four phases. Only the spec and the build are started w
 - It is public: figures, causes and reasons in one sentence, never what was said in the chat. What could be misused is not
   written there either.
 
+### The model of an issue
+
+| Model | What it is for |
+|---|---|
+| Sonnet | Building, by default |
+| Opus | Specs, visual design, open specs and delicate work |
+| Fable | Only when the user asks for it |
+
+- The model does not depend on the size of the issue. An issue can use different models for its parts.
+- The spec proposes the model of each part, with its reason in one sentence, in the details. If it is not only Sonnet, also in
+  "What changes".
+- The `Model` field has only the name when there is one: `Sonnet`. With several, first the one of most of the work, and then
+  each other one with its part: `Sonnet; Opus: the design of the screen`. It is filled in with the proposal, and corrected if the
+  user chooses another one or it changes while building. It is about the build: the spec is always Opus.
+- The conversation is Opus. If it is not, the agent says so before writing the spec, and how to change it: `/model`, and `s` in
+  its list to change only that conversation.
+- What is visual is designed with Opus, in the conversation, with the user. If the conversation has worked on another issue, a
+  new agent with Opus designs it, and the conversation shows its drafts to the user and passes on what they say.
+
+**Which one builds a part:**
+
+- With the model of the conversation, it is built there, if it has worked on no other issue. If it has, in a new agent with that
+  same model.
+- With another model, in one new agent launched with it. Never in a fork, which always has the model of the conversation.
+- All the parts of the same model go to the same agent. It is continued with a message and not launched again, also for the
+  rework while the conversation is open.
+
+**When an agent builds:**
+
+- It is given the number of the issue and which part is its own. This guide and the issue have the rest.
+- It runs `record.py start <issue> build`, builds, runs the checks through `record.py check`, and commits. It does not push,
+  write on the issue, move the card or launch other agents.
+- The conversation does the branches, the comments and the board. It compares the difference that it reads in step 5 of
+  "Building a change" with the spec, and sends back what is wrong. Then it pushes, closes the record and gives the text of each
+  pull request.
+
 ### Launching agents
 
 What costs is reading code, and each agent starts by reading everything again.
 
 - By default, none: the conversation of the issue does the work. Launch them only when there is a lot to do in parts that do
-  not need each other.
-- Two at most. If it seems to need more, tell the user why before launching them.
-- Make them **forks** of the conversation of the issue: they start with all that it has already read. So read first what
-  they all need, the guides and the shared classes, and only then launch them, together.
+  not need each other. The exception is the agent that builds with a model other than the one of the conversation, or because the
+  conversation has worked on another issue: see "The model of an issue".
+- Two at most, that one included. If it seems to need more, tell the user why before launching them.
+- For parts with the model of the conversation, make them **forks** of the conversation of the issue: they start with all that it
+  has already read. So read first what they all need, the guides and the shared classes, and only then launch them, together.
 - A fork also carries everything else in the conversation, on every step. When the conversation is long or was about other
   things, use a new agent instead, and give it what it needs in one short file outside the repositories, with
   `file:line`, so that it does not read the sources again.
