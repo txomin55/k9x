@@ -1,0 +1,83 @@
+{
+  "issue": 64,
+  "title": "The agent gives the text of the pull request in the chat when a card moves to To test",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-26T20:43:26Z",
+      "from": null,
+      "to": "Inbox"
+    },
+    {
+      "at": "2026-12-26T20:47:42Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-26T20:47:47Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-26T20:49:14Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-26T20:50:12Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-26T20:51:30Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-26T20:50:24Z",
+      "where": "conversation",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-26T20:50:48Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-26T20:50:25Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-26T20:50:48Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 22413,
+    "review": 5021,
+    "build": 23728,
+    "rework": 0
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Nothing: the only decision was answered with the recommended option, and the spec did not change"
+  }
+}
