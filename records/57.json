@@ -1,0 +1,94 @@
+{
+  "issue": 57,
+  "title": "The model of each issue is proposed in its spec",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-25T19:51:46Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-26T20:55:35Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-26T20:59:23Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-26T21:08:30Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-26T21:10:48Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-26T21:09:06Z",
+      "where": "agent",
+      "others": [
+        64
+      ]
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-26T21:08:53Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-26T21:09:08Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-26T21:09:38Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-26T21:09:43Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-26T21:10:10Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 137450,
+    "review": 2987,
+    "build": 109174,
+    "rework": 0
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Saying in the spec who designs what is visual when the conversation has worked on another issue"
+  }
+}
