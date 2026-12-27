@@ -192,7 +192,8 @@ rest folded. So do the questions in the chat: numbered, with lettered options an
    - It never pushes the contract or a change in a workflow. If the issue has one, the user pushes its branches, all of them.
    - What has been pushed is never rewritten: a correction is a new commit.
 6. Comment on the issue: what changed in each repository, what was checked and how, that the difference was read, a link to
-   compare each branch with `main`, and what the user still has to validate.
+   compare each branch with `main`, and what the user still has to validate. Its line of whose turn it is also says that the
+   user can say that the definition was not good: if they say nothing, it counts as good once the issue is published.
 7. Close the record of the issue, as "The record of an issue" says. In the comment of the spec, paste its table of
    tokens; in the one of To test, the ones of the review and the build; and when the card has come back, the one of the rework.
    Add one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
@@ -262,8 +263,13 @@ The tokens are counted in four phases. Only the spec and the build are started w
 | A draft or an attempt starts, is shown to the user, and ends | `record.py attempt <issue> start "<what>"`, then `seen`, then `kept "<why>"` or `dropped "<why>"` |
 | A check is run, also the one before changing anything | `record.py check <issue> <repo> -- make verify` |
 | The card has come back from To test | `record.py rework <issue> <cause> "<what>"`, once for each cause: the ones of the spec, or `fault`, when it was well defined and does not work |
-| The card has moved to To test, each time | `record.py finish <issue> --definition good --helped "<what>"`, or `not-good`. It stops if something is missing |
+| The card has moved to To test, each time | `record.py finish <issue> --helped "<what>"`. It stops if something is missing |
+| The user says whether the definition was good | `record.py definition <issue> not-good`, or `good`. Also once it is published |
 
+- The agent does not judge whether the definition was good. It was not if something had to be corrected, in the spec or after
+  a test, because it was not asked or not understood. If nothing was, it is what the user said and, if they said nothing, it
+  was good once the issue is published: until then it is not known. So `record.py definition` is only run with the words of the
+  user, and the record that it corrects is committed again. What would have helped is proposed by the agent.
 - In the spec, say whether the issue is visual: it has to be seen to be judged. If it is, add the `visual` label.
 - The notes are in `.records/`, which git ignores, until `finish` writes the record. `finish` also adds the last columns to the
   older records.

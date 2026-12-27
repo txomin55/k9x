@@ -8,6 +8,19 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-27
 
+### 13:42 · Whether a definition was good comes from what had to be corrected, and then from the user
+
+**Why:** The agent judged its own spec, so the records said what it thought of itself. A correction because something was not
+asked or not understood, in the spec or after a test, now says that it was not good. With none, the user only speaks up if it
+was not, and it counts as good once the issue is published, as they have tested it by then. The older records follow the same
+rule, so that all are compared with one.
+
+**Discarded:** asking the user when the card moves to To test, before they have tested it. Leaving it unknown when they say
+nothing, as many records could stay empty. Counting only the corrections made after the approval. The agent proposing an answer
+for the user to confirm. Keeping the older records as they were.
+
+**Learned:** the agent still notes the cause of each correction, so part of the judgement is still its own.
+
 ### 13:31 · The record of an issue also says what each model used, with what was written to the cache in two figures
 
 **Why:** Models do not cost the same, and with two in one phase the figure of the phase does not say what each one used. What

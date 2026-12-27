@@ -73,7 +73,7 @@
   },
   "models": null,
   "definition": {
-    "enough": null,
+    "enough": false,
     "helped": null
   }
 }

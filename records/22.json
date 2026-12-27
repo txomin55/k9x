@@ -114,7 +114,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": true,
+    "enough": false,
     "helped": "Asking what happens when a card comes back from To test before writing the spec"
   }
 }

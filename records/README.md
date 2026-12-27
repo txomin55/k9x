@@ -19,8 +19,8 @@ Times are in UTC. An empty list means that there was none, and `null` that it is
 | `rework` | What was not right each time that the card came back from To test, and its `cause`. Without the field, it is not known |
 | `tokens` | The tokens of each phase, without what was read again from cache. See below |
 | `models` | The same phases, by the model that answered, and what was read again from cache. See below |
-| `definition.enough` | Whether the definition was good enough when the building started |
-| `definition.helped` | What would have helped |
+| `definition.enough` | Whether the spec was right without having to correct it. See below |
+| `definition.helped` | What would have helped, as the agent proposes it |
 
 **Phases**
 
@@ -64,6 +64,15 @@ The older records got `models` afterwards, only where counting again gave exactl
 - `not-understood`: it was said, and the agent understood something else.
 - `new-idea`: nobody could know it when the spec was written.
 - `fault`: it was well defined, and it does not work. Only for a return.
+
+**The definition**
+
+The first row that is true gives `definition.enough`:
+
+1. `false` if a change of the spec or a return from To test has the cause `not-asked` or `not-understood`. `new-idea` and
+   `fault` do not count.
+2. What the user said, if they said something.
+3. `true` if the issue is published. Until then it is `null`: not known yet.
 
 **Recovered records**
 

@@ -1,0 +1,112 @@
+{
+  "issue": 25,
+  "title": "Whether the definition was good enough comes from the record, not from the agent",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-27T12:38:31Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-27T12:39:29Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-27T12:42:08Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-27T12:44:23Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-27T12:42:32Z",
+      "where": "agent",
+      "others": [
+        21
+      ]
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-27T12:42:12Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-27T12:42:38Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-27T12:43:43Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 11155,
+    "review": 6277,
+    "build": 115179,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 4,
+        "cache_5m": 0,
+        "cache_1h": 6034,
+        "output": 5117,
+        "read_again": 288894
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 6,
+        "cache_5m": 0,
+        "cache_1h": 4501,
+        "output": 1770,
+        "read_again": 304776
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 12,
+        "cache_5m": 0,
+        "cache_1h": 11166,
+        "output": 4131,
+        "read_again": 783711
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 16,
+        "cache_5m": 87898,
+        "cache_1h": 0,
+        "output": 11956,
+        "read_again": 516074
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "The issue saying when the user is asked, as the record is closed before they have tested it"
+  }
+}

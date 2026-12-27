@@ -9,8 +9,9 @@
     python3 scripts/record.py attempt 13 kept "Why"                  it ends; or: dropped "Why"
     python3 scripts/record.py check 13 k9x-backend -- make verify    runs a check there, and notes how it went
     python3 scripts/record.py tokens 13                              the table of each phase, so far
-    python3 scripts/record.py finish 13 --definition good --helped "What would have helped"
+    python3 scripts/record.py finish 13 --helped "What would have helped"
                                                                      writes records/13.json, and prints the tables
+    python3 scripts/record.py definition 13 not-good                 what the user has said of the definition; or: good
     python3 scripts/record.py sync                                   completes the columns of the older records
 
 The review and the rework are never started by hand: they come from the moves of the card on the board. After a rework, "finish"
@@ -42,6 +43,7 @@ OWNER = "txomin55"
 PHASES = ("spec", "build")  # the ones that are started by hand; phases() gives the four that are counted
 WAIT = 15  # seconds, for Claude Code to write in its files the call that is running
 CAUSES = ("not-asked", "not-understood", "new-idea")
+NOT_DEFINED = ("not-asked", "not-understood")  # the causes that say that the definition was not good
 BEFORE_TEST = ("Inbox", "Backlog", "Ready", "Spec review", "In progress")
 REPOS = {"repo:k9x": "k9x", "repo:contract": "k9x-oas-definition", "repo:archetype": "k9x-oas-generator-archetype",
          "repo:backend": "k9x-backend", "repo:frontend": "k9x-frontend", "repo:etl": "k9x-etl"}
@@ -235,6 +237,20 @@ def without_cause(notes, columns):
     return [since for since, until in zip(came_back, came_back[1:] + ["9999"]) if not any(since <= at < until for at in causes)]
 
 
+def enough(changes, rework, said, columns):
+    """definition.enough: whether the spec was right without having to correct it. "said" is what the user said, or None."""
+    if any(entry["cause"] in NOT_DEFINED for entry in [*changes, *rework]):
+        return False
+    if said is not None:
+        return said
+    return True if columns and columns[-1]["to"] == "Published" else None
+
+
+def causes_of(record):
+    """The changes of the spec and the returns of a written record. The older ones may not have them."""
+    return (record.get("spec") or {}).get("changes") or [], record.get("rework") or []
+
+
 def print_tables(notes, limits, skip):
     if not notes["sessions"]:
         raise SystemExit("no session was noted, so there is nothing to count")
@@ -348,8 +364,8 @@ def finish(args):
     missing += [f"an attempt is still open: {a['what']}" for a in notes["attempts"] if not a["ended"]]
     missing += [f"the return from To test of {at} has no cause: run \"rework {args.issue} <cause> <what>\""
                 for at in without_cause(notes, known["columns"])]
-    if not args.definition or not args.helped:
-        missing.append("the definition is not judged: --definition good or not-good, and --helped")
+    if not args.helped:
+        missing.append("say what would have helped: --helped")
     if not notes["sessions"]:
         missing.append("no session was noted, so its tokens cannot be counted")
     if missing:
@@ -374,10 +390,39 @@ def finish(args):
         "rework": notes.get("rework", []),
         "tokens": {phase: None if found is None else total(found) for phase, found in by_phase.items()},
         "models": by_phase,
-        "definition": {"enough": args.definition == "good", "helped": args.helped},
+        "definition": {"enough": enough(notes["changes"], notes.get("rework", []), notes.get("said"), known["columns"]),
+                       "helped": args.helped},
     })
     print_tables(notes, limits, args.skip)
     sync(args)
+
+
+def definition(args):
+    """What the user has said is kept in the notes, for a later "finish", and written in the record if there is one.
+    The session is not noted: saying it is not work on the issue."""
+    notes_file, record_file = NOTES / f"{args.issue}.json", RECORDS / f"{args.issue}.json"
+    notes = json.loads(notes_file.read_text()) if notes_file.exists() else None
+    record = json.loads(record_file.read_text()) if record_file.exists() else None
+    if notes is None and record is None:
+        raise SystemExit(f"issue {args.issue} has no notes and no record: there is nothing to note it in")
+    said = args.said == "good"
+    changes, returned = causes_of(record or {})
+    if notes:
+        changes, returned = changes + notes["changes"], returned + notes.get("rework", [])
+    corrections = [f"{e['cause']}: {e['what']}" for e in [*changes, *returned] if e["cause"] in NOT_DEFINED]
+    if said and corrections:
+        raise SystemExit(f"The definition of #{args.issue} cannot be good, as it had to be corrected:\n- "
+                         + "\n- ".join(dict.fromkeys(corrections)))
+    if notes is not None:
+        notes["said"] = said
+        save(notes_file, notes)
+    if record is None:
+        print(f"Noted. The record of #{args.issue} will have it when it is written")
+    else:
+        record["definition"] = {**(record.get("definition") or {}),
+                                "enough": enough(changes, returned, said, record.get("columns"))}
+        save(record_file, record)
+        print(f"records/{args.issue}.json is corrected: commit it")
 
 
 def sync(_):
@@ -388,6 +433,10 @@ def sync(_):
         columns = github(record["issue"])["columns"]
         if columns != record["columns"]:
             record["columns"] = columns
+            # A value that is already known stays: only what was not known gets one, when the issue is published.
+            judged = record.get("definition")
+            if judged and judged.get("enough") is None:
+                judged["enough"] = enough(*causes_of(record), None, columns)
             save(file, record)
             print(f"\nThe columns of {file.relative_to(ROOT)} are up to date", file=sys.stderr)
 
@@ -419,9 +468,9 @@ def main():
     interval = lambda text: tuple(tokens.when(x) for x in text.split("/"))
     command("tokens", show_tokens).add_argument("--skip", type=interval, action="append", default=[])
     sub = command("finish", finish)
-    sub.add_argument("--definition", choices=("good", "not-good"))
     sub.add_argument("--helped")
     sub.add_argument("--skip", type=interval, action="append", default=[])
+    command("definition", definition).add_argument("said", choices=("good", "not-good"))
     command("sync", sync, issue=False)
     args = parser.parse_args()
     args.action(args)
