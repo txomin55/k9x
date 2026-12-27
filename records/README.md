@@ -74,6 +74,24 @@ The first row that is true gives `definition.enough`:
 2. What the user said, if they said something.
 3. `true` if the issue is published. Until then it is `null`: not known yet.
 
+**What was left out**
+
+`process.json` is not the record of an issue. It is the list of the tokens that an issue left out of its record because they
+were about something else, such as the way of working, and that no other issue counts. Each issue has one entry at most, which
+is written again if the record is, and the list is ordered by day.
+
+| Field | What it means |
+|---|---|
+| `day` | The day, in UTC, on which what was left out began |
+| `issue` | The issue that left it out |
+| `tokens`, `models` | As in a record: by model, and `tokens` is the sum of its figures without `read_again` |
+
+- What another issue counts in the same conversation is not added, and what two issues leave out is added once. So when an
+  issue leaves out the work of another that is still open, nothing is added.
+- It has no times and no text.
+- It is not the whole cost of the way of working: the conversations that have no issue are not in it, nor anything of the
+  agents, which `--skip` does not touch.
+
 **Recovered records**
 
 - They come from GitHub, the comments of the issue and the session. The causes were judged afterwards.

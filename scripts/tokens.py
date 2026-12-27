@@ -23,7 +23,13 @@ def when(text):
 
 
 def answers(file, since, until, skip=()):
-    """The model and the usage of each answer: a session file repeats it on several lines, and the last one is complete."""
+    """The model and the usage of each answer."""
+    return list(by_id(file, since, until, skip).values())
+
+
+def by_id(file, since, until, skip=()):
+    """What answers() gives, by the id of each answer: a session file repeats it on several lines, and the last one is complete.
+    An answer is between the limits when any of its lines is."""
     found = {}
     for line in file.open():
         try:
@@ -38,7 +44,7 @@ def answers(file, since, until, skip=()):
             continue
         if (since is None or at >= since) and (until is None or at < until):
             found[message.get("id")] = (message.get("model"), message["usage"])
-    return list(found.values())
+    return found
 
 
 def usage(file, since, until, skip=()):
