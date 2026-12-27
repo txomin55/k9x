@@ -1,0 +1,110 @@
+{
+  "issue": 21,
+  "title": "The record keeps the model and the four figures of tokens",
+  "repos": [
+    "k9x"
+  ],
+  "size": "M",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-27T12:25:25Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-27T12:28:03Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-27T12:31:25Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-27T12:35:43Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-27T12:31:45Z",
+      "where": "agent",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-27T12:31:26Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-27T12:31:49Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-27T12:34:20Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 41784,
+    "review": 6977,
+    "build": 143350,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 6,
+        "cache_5m": 0,
+        "cache_1h": 33307,
+        "output": 8471,
+        "read_again": 274924
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 6,
+        "cache_5m": 0,
+        "cache_1h": 4961,
+        "output": 2010,
+        "read_again": 224143
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 23776,
+        "output": 5147,
+        "read_again": 599265
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 20,
+        "cache_5m": 100026,
+        "cache_1h": 0,
+        "output": 14371,
+        "read_again": 714346
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": true,
+    "helped": "Nothing: the only decision was answered with the recommended option, and the recount had been tried before writing the spec"
+  }
+}

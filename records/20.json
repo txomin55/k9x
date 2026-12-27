@@ -68,6 +68,40 @@
     "spec": 142372,
     "build": 123603
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 30,
+        "cache_5m": 776,
+        "cache_1h": 41207,
+        "output": 12029,
+        "read_again": 1363436
+      },
+      "claude-haiku-5-5": {
+        "first_read": 16,
+        "cache_5m": 84314,
+        "cache_1h": 0,
+        "output": 4000,
+        "read_again": 146917
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 24,
+        "cache_5m": 826,
+        "cache_1h": 33618,
+        "output": 12374,
+        "read_again": 1426085
+      },
+      "claude-haiku-5-5": {
+        "first_read": 6,
+        "cache_5m": 75716,
+        "cache_1h": 0,
+        "output": 1039,
+        "read_again": 43419
+      }
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Knowing that an agent has the same session as the conversation that launches it"

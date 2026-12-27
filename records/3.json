@@ -64,6 +64,26 @@
     "spec": 22414,
     "build": 3527
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 28,
+        "cache_5m": 0,
+        "cache_1h": 14614,
+        "output": 7772,
+        "read_again": 2454695
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 2,
+        "cache_5m": 0,
+        "cache_1h": 2781,
+        "output": 744,
+        "read_again": 264315
+      }
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Saying in the issue which issues belong to the milestone, as it already had some about something else"

@@ -83,6 +83,26 @@
     "spec": 125648,
     "build": 170623
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 22,
+        "cache_5m": 40816,
+        "cache_1h": 69636,
+        "output": 15174,
+        "read_again": 1101143
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 42,
+        "cache_5m": 138177,
+        "cache_1h": 3198,
+        "output": 29206,
+        "read_again": 2045082
+      }
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The syntax of the permission rules and the list of forbidden commands in one place"
