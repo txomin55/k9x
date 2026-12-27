@@ -72,6 +72,26 @@
     "spec": 28029,
     "build": 95732
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 4,
+        "cache_5m": 26041,
+        "cache_1h": 0,
+        "output": 1984,
+        "read_again": 101182
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 46,
+        "cache_5m": 47093,
+        "cache_1h": 22930,
+        "output": 25663,
+        "read_again": 4035830
+      }
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The issue saying that the old token had already been removed"

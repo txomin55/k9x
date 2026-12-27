@@ -81,6 +81,36 @@
     "build": 23728,
     "rework": 0
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 4,
+        "cache_5m": 0,
+        "cache_1h": 17744,
+        "output": 4665,
+        "read_again": 152792
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 2,
+        "cache_5m": 0,
+        "cache_1h": 4423,
+        "output": 596,
+        "read_again": 91294
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 18200,
+        "output": 5518,
+        "read_again": 397900
+      }
+    },
+    "rework": {}
+  },
   "definition": {
     "enough": true,
     "helped": "Nothing: the only decision was answered with the recommended option, and the spec did not change"

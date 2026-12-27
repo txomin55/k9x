@@ -6,6 +6,21 @@ keeps the reasons, newest first.
 Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
 learned. An entry is not rewritten: if a decision changes, a new one says so.
 
+## 2026-12-27
+
+### 13:31 · The record of an issue also says what each model used, with what was written to the cache in two figures
+
+**Why:** Models do not cost the same, and with two in one phase the figure of the phase does not say what each one used. What
+is kept for 5 minutes and for 1 hour has a different price, and it cannot be recovered once the sessions are deleted. The
+figure of each phase does not change, so that all the records can still be compared.
+
+**Discarded:** one figure for what is written to the cache, which only gives the cost approximately. The four figures of the
+phase and a list of models. Replacing the number of each phase with an object, which would leave two formats. The cost in
+dollars, as prices change. Separating the conversation and its agents.
+
+**Learned:** the older records could be completed where counting their sessions again gives the same figure: ten of the 13
+whole, one only its spec, and two not at all.
+
 ## 2026-12-26
 
 ### 22:09 · Each issue is built with the model that it needs, Sonnet by default, in a new agent when the conversation is Opus

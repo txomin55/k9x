@@ -163,23 +163,40 @@ def github(issue):
     }
 
 
-def count(sessions, since, until, skip):
-    """Two rows, the conversations and their agents, as tokens.py counts them, and how many agents there were."""
-    conversations, agents = [], []
+def session_files(sessions):
+    """The file of each conversation, with the ones of its agents."""
     for session in sessions:
         file = tokens.SESSIONS / f"{session}.jsonl"
         if not file.exists():
             raise SystemExit(f"the session {session} is not on this machine, and its tokens cannot be counted")
+        yield file, list((file.with_suffix("") / "subagents").glob("agent-*.jsonl"))
+
+
+def count(sessions, since, until, skip):
+    """Two rows, the conversations and their agents, as tokens.py counts them, and how many agents there were."""
+    conversations, agents = [], []
+    for file, of_agents in session_files(sessions):
         conversations.append(tokens.usage(file, since, until, skip))
-        agents += [tokens.usage(f, since, until) for f in (file.with_suffix("") / "subagents").glob("agent-*.jsonl")]
+        agents += [tokens.usage(f, since, until) for f in of_agents]
     agents = [a for a in agents if a[0]]
     add = lambda rows: tuple(sum(column) for column in zip(*rows)) if rows else (0, 0, 0, 0)
     return add(conversations), add(agents), len(agents)
 
 
-def total(sessions, since, until, skip=()):
-    conversation, agents, _ = count(sessions, tokens.when(since), tokens.when(until), skip)
-    return sum(row[1] + row[2] for row in (conversation, agents))
+def models(sessions, since, until, skip=()):
+    """The figures of each model between those limits, of the conversations and their agents together."""
+    since, until = tokens.when(since), tokens.when(until)
+    found = []
+    for file, of_agents in session_files(sessions):
+        found += tokens.answers(file, since, until, skip)
+        for f in of_agents:
+            found += tokens.answers(f, since, until)
+    return tokens.by_model(found)
+
+
+def total(by_model):
+    """The figure of "tokens" for what models() gives: everything except what was read again."""
+    return sum(value for figures in by_model.values() for name, value in figures.items() if name != "read_again")
 
 
 def returns(notes, columns):
@@ -339,18 +356,24 @@ def finish(args):
         raise SystemExit("The record is not written:\n- " + "\n- ".join(missing))
     sessions = notes["sessions"]
     limits = phases(notes, known["columns"])
-    counted = {phase: total(sessions, since, until, args.skip) for phase, since, until in limits}
+    counted = {phase: models(sessions, since, until, args.skip) for phase, since, until in limits}
+    by_phase = {"spec": counted["spec"], "review": counted.get("review"), "build": counted["build"],
+                "rework": counted.get("rework", {})}
+    attempts = []
+    for a in notes["attempts"]:
+        of_it = models(sessions, a["started"], a["ended"], args.skip)
+        attempts.append({**a, "tokens": total(of_it), "models": of_it})
     save(RECORDS / f"{args.issue}.json", {
         "issue": args.issue, "title": known["title"], "repos": known["repos"], "size": known["size"],
         "visual": known["visual"], "recovered": False,
         "columns": known["columns"],
         "built_in": notes.get("built_in"),
         "spec": {"edits": known["edits"], "changes": notes["changes"]},
-        "attempts": [{**a, "tokens": total(sessions, a["started"], a["ended"], args.skip)} for a in notes["attempts"]],
+        "attempts": attempts,
         "checks": notes["checks"],
         "rework": notes.get("rework", []),
-        "tokens": {"spec": counted["spec"], "review": counted.get("review"), "build": counted["build"],
-                   "rework": counted.get("rework", 0)},
+        "tokens": {phase: None if found is None else total(found) for phase, found in by_phase.items()},
+        "models": by_phase,
         "definition": {"enough": args.definition == "good", "helped": args.helped},
     })
     print_tables(notes, limits, args.skip)

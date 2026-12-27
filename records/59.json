@@ -54,6 +54,26 @@
     "spec": 201579,
     "build": 144780
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 20,
+        "cache_5m": 177681,
+        "cache_1h": 0,
+        "output": 23878,
+        "read_again": 1000512
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 38,
+        "cache_5m": 103327,
+        "cache_1h": 0,
+        "output": 41415,
+        "read_again": 2060028
+      }
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The first version of the check that the spec tried, kept with the issue"

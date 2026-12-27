@@ -148,7 +148,8 @@
       "tokens_include": [
         1,
         2
-      ]
+      ],
+      "models": null
     },
     {
       "what": "A puppy that grows, and the contract as DNA",
@@ -157,7 +158,8 @@
       "ended": "2026-12-23T21:28:00Z",
       "result": "dropped",
       "why": "The ETL is parallel, and a single island did not fit",
-      "tokens": null
+      "tokens": null,
+      "models": null
     },
     {
       "what": "Islands with buildings, and flying arrows",
@@ -166,7 +168,8 @@
       "ended": "2026-12-23T21:44:00Z",
       "result": "dropped",
       "why": "The islands and the arrows are not liked",
-      "tokens": 293179
+      "tokens": 293179,
+      "models": null
     },
     {
       "what": "A town made of blocks",
@@ -175,7 +178,8 @@
       "ended": "2026-12-24T12:31:00Z",
       "result": "dropped",
       "why": "Approved at first, and put in doubt the next day",
-      "tokens": 308426
+      "tokens": 308426,
+      "models": null
     },
     {
       "what": "A soft look, in a harbour",
@@ -188,7 +192,8 @@
       "tokens_include": [
         5,
         6
-      ]
+      ],
+      "models": null
     },
     {
       "what": "A dog that evolves, with no setting",
@@ -197,7 +202,8 @@
       "ended": "2026-12-24T12:44:00Z",
       "result": "dropped",
       "why": "The metaphor of the dogs was the problem",
-      "tokens": null
+      "tokens": null,
+      "models": null
     },
     {
       "what": "A chain of objects",
@@ -206,7 +212,8 @@
       "ended": "2026-12-24T13:20:00Z",
       "result": "kept",
       "why": "It shows how the project works, with nothing to explain",
-      "tokens": 148250
+      "tokens": 148250,
+      "models": null
     }
   ],
   "checks": null,
@@ -214,6 +221,7 @@
     "spec": 131687,
     "build": 2803656
   },
+  "models": null,
   "definition": {
     "enough": false,
     "helped": "Examples that the user likes before the spec, a rough image of each idea before approving it, and asking first what has to be understood"

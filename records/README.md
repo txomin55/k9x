@@ -18,6 +18,7 @@ Times are in UTC. An empty list means that there was none, and `null` that it is
 | `checks` | Each run of a check, with whether it passed and its seconds. The attempts that a check took are its runs until it passes. In k9x-etl, `check` is always `null`, because it is private |
 | `rework` | What was not right each time that the card came back from To test, and its `cause`. Without the field, it is not known |
 | `tokens` | The tokens of each phase, without what was read again from cache. See below |
+| `models` | The same phases, by the model that answered, and what was read again from cache. See below |
 | `definition.enough` | Whether the definition was good enough when the building started |
 | `definition.helped` | What would have helped |
 
@@ -32,6 +33,30 @@ Times are in UTC. An empty list means that there was none, and `null` that it is
 The records without `review` are older, and have only two phases: their `spec` goes until the agent started the build. To compare
 them, add `spec` and `review` in the new ones. What the agent read between the approval and the start of the build was in the
 `spec`, and now is in the `build`.
+
+**Models**
+
+In `models`, each phase has one entry for each model that answered in it, by its whole name, with the conversations and their
+agents together. Each attempt has its own `models` too, with the entries directly by model.
+
+| Figure | What it is | In `tokens` |
+|---|---|---|
+| `first_read` | Read for the first time, and not written to the cache | Yes |
+| `cache_5m` | Read for the first time and written to the cache, to be kept for 5 minutes | Yes |
+| `cache_1h` | The same, to be kept for 1 hour | Yes |
+| `output` | Written by the model | Yes |
+| `read_again` | Read again from the cache | No |
+
+So in each phase, the first four figures of all its models add up to the one of `tokens`. They do not cost the same: each model
+has its price, and for each one, writing to the cache for 1 hour costs more than for 5 minutes, and reading again much less
+than the first time.
+
+A phase that is `null` in `tokens` is `null` in `models`, and a phase in which nobody answered is `{}`.
+
+The older records got `models` afterwards, only where counting again gave exactly the figure that they had:
+
+- #1 and #2 have no notes of when their phases started: `models` is `null`, also in the attempts of #2.
+- The `build` of #16 is `null`, as counting again did not give its figure.
 
 **Causes of a change in the spec, or of a return from To test**
 

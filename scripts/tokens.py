@@ -22,9 +22,9 @@ def when(text):
     return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone()
 
 
-def usage(file, since, until, skip=()):
-    """One entry per answer: a session file repeats it on several lines, and the last one is complete."""
-    answers = {}
+def answers(file, since, until, skip=()):
+    """The model and the usage of each answer: a session file repeats it on several lines, and the last one is complete."""
+    found = {}
     for line in file.open():
         try:
             entry = json.loads(line)
@@ -37,10 +37,40 @@ def usage(file, since, until, skip=()):
         if any(start <= at < end for start, end in skip):
             continue
         if (since is None or at >= since) and (until is None or at < until):
-            answers[message.get("id")] = message["usage"]
+            found[message.get("id")] = (message.get("model"), message["usage"])
+    return list(found.values())
+
+
+def usage(file, since, until, skip=()):
+    found = [u for _, u in answers(file, since, until, skip)]
     keys = ("input_tokens", "cache_creation_input_tokens", "output_tokens", "cache_read_input_tokens")
-    fresh, written, output, reread = (sum(u.get(k) or 0 for u in answers.values()) for k in keys)
-    return len(answers), fresh + written, output, reread
+    fresh, written, output, reread = (sum(u.get(k) or 0 for u in found) for k in keys)
+    return len(found), fresh + written, output, reread
+
+
+def by_model(found):
+    """The figures of each model, from what answers() gives. What is written to the cache is split by how long it is kept."""
+    models = {}
+    for model, u in found:
+        split = u.get("cache_creation") or {}
+        figures = {
+            "first_read": u.get("input_tokens") or 0,
+            "cache_5m": split.get("ephemeral_5m_input_tokens") or 0,
+            "cache_1h": split.get("ephemeral_1h_input_tokens") or 0,
+            "output": u.get("output_tokens") or 0,
+            "read_again": u.get("cache_read_input_tokens") or 0,
+        }
+        written = u.get("cache_creation_input_tokens") or 0
+        if figures["cache_5m"] + figures["cache_1h"] != written:
+            raise SystemExit(f"an answer of {model} wrote {written} tokens to the cache, and its split does not add up")
+        if not any(figures.values()):
+            continue
+        if not model:
+            raise SystemExit("an answer does not say its model")
+        total = models.setdefault(model, dict.fromkeys(figures, 0))
+        for name, value in figures.items():
+            total[name] += value
+    return models
 
 
 def main():

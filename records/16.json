@@ -66,6 +66,18 @@
     "spec": 8857,
     "build": 10101
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 28,
+        "cache_5m": 0,
+        "cache_1h": 3268,
+        "output": 5561,
+        "read_again": 2266613
+      }
+    },
+    "build": null
+  },
   "definition": {
     "enough": true,
     "helped": "Nothing: the issue already said what to change"

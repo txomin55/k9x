@@ -74,6 +74,26 @@
     "spec": 71770,
     "build": 55798
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 63630,
+        "output": 8130,
+        "read_again": 294207
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 14,
+        "cache_5m": 0,
+        "cache_1h": 35844,
+        "output": 19940,
+        "read_again": 610638
+      }
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Nothing: the issue already said what had to be noted, and #2 was an example of it"

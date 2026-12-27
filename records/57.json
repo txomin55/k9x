@@ -87,6 +87,50 @@
     "build": 109174,
     "rework": 0
   },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 6,
+        "cache_5m": 0,
+        "cache_1h": 18173,
+        "output": 8380,
+        "read_again": 399956
+      },
+      "claude-haiku-5-5": {
+        "first_read": 6,
+        "cache_5m": 105690,
+        "cache_1h": 0,
+        "output": 5195,
+        "read_again": 61684
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 664,
+        "output": 2313,
+        "read_again": 434470
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 24,
+        "cache_5m": 0,
+        "cache_1h": 16805,
+        "output": 7102,
+        "read_again": 1526788
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 20,
+        "cache_5m": 77104,
+        "cache_1h": 0,
+        "output": 8119,
+        "read_again": 499803
+      }
+    },
+    "rework": {}
+  },
   "definition": {
     "enough": true,
     "helped": "Saying in the spec who designs what is visual when the conversation has worked on another issue"
