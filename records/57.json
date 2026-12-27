@@ -32,6 +32,11 @@
       "at": "2026-12-26T21:10:48Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-26T21:12:41Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
