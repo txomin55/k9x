@@ -24,6 +24,7 @@ In `main`, and not released yet.
 - The agent gives the text of each pull request in the chat, ready to copy, when an issue is ready to test. [#64](https://github.com/txomin55/k9x/issues/64) · k9x
 - Each spec says which model builds its issue, Sonnet unless there is a reason for Opus, and the board keeps it in its `Model` field. [#57](https://github.com/txomin55/k9x/issues/57) · k9x
 - The record of an issue says which models worked in each phase, and what each one read, wrote and read again. [#21](https://github.com/txomin55/k9x/issues/21) · k9x
+- Whether the definition of an issue was good comes from what had to be corrected and from what the user says, not from the agent. [#25](https://github.com/txomin55/k9x/issues/25) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 

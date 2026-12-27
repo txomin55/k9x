@@ -93,7 +93,7 @@
     }
   },
   "definition": {
-    "enough": true,
+    "enough": false,
     "helped": "The issue saying that the old token had already been removed"
   }
 }
