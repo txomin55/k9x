@@ -29,6 +29,10 @@ In `main`, and not released yet.
 - The records of all the issues can be printed together, to compare them. [#24](https://github.com/txomin55/k9x/issues/24) · k9x
 - A decision that comes from a mistake or from a figure says what would show that it worked, and each release looks at it. [#26](https://github.com/txomin55/k9x/issues/26) · k9x
 
+### Maintenance
+
+- The first plan of the factory is deleted, and what it had left to do is on the board. [#27](https://github.com/txomin55/k9x/issues/27) · k9x
+
 ## 2026-12-24 16:44 · release-2026-12-24
 
 **Release:** [#28](https://github.com/txomin55/k9x/issues/28)

@@ -27,6 +27,11 @@
       "at": "2026-12-28T20:39:39Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-28T20:54:07Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -113,7 +118,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "The issue saying who goes back to look at the checks, and when"
   }
 }
