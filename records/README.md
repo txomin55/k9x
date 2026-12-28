@@ -92,6 +92,20 @@ is written again if the record is, and the list is ordered by day.
 - It is not the whole cost of the way of working: the conversations that have no issue are not in it, nor anything of the
   agents, which `--skip` does not touch.
 
+**The report**
+
+`python3 scripts/record.py report` prints all the records together, in three tables with a row for each issue: the tokens of
+each phase, the corrections and the time in each column. It only reads the files, so an issue that is still open appears as it
+was when its record was last written.
+
+- An empty cell is what is not known, and 0 is none. An asterisk after the number marks a recovered record.
+- `Total` is the sum of the phases that are known. The older records have no `Review`, as it is inside their `Spec`.
+- `not-asked`, `not-understood` and `new-idea` count the changes of the spec. `Returns` counts the entries of `rework`,
+  whatever their cause.
+- `Failed checks` is how many runs failed, of all the ones that were made, also before changing anything.
+- The times are from the clock, with nights and weekends, so they are not hours of work. The column from which the first move
+  leaves and the one in which the card is are empty, as only a part would be known.
+
 **Recovered records**
 
 - They come from GitHub, the comments of the issue and the session. The causes were judged afterwards.

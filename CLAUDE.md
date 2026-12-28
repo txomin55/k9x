@@ -266,6 +266,7 @@ The tokens are counted in four phases. Only the spec and the build are started w
 | The card has come back from To test | `record.py rework <issue> <cause> "<what>"`, once for each cause: the ones of the spec, or `fault`, when it was well defined and does not work |
 | The card has moved to To test, each time | `record.py finish <issue> --helped "<what>"`. It stops if something is missing |
 | The user says whether the definition was good | `record.py definition <issue> not-good`, or `good`. Also once it is published |
+| The user wants to compare the issues | `record.py report` |
 
 - The agent does not judge whether the definition was good. It was not if something had to be corrected, in the spec or after
   a test, because it was not asked or not understood. If nothing was, it is what the user said and, if they said nothing, it
