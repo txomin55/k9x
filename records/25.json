@@ -27,6 +27,11 @@
       "at": "2026-12-27T12:44:23Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-27T12:48:26Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -106,7 +111,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "The issue saying when the user is asked, as the record is closed before they have tested it"
   }
 }

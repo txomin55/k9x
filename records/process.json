@@ -1,0 +1,58 @@
+[
+  {
+    "day": "2026-12-24",
+    "issue": 3,
+    "tokens": 11432,
+    "models": {
+      "claude-opus-5-6": {
+        "first_read": 24,
+        "cache_5m": 0,
+        "cache_1h": 7912,
+        "output": 3496,
+        "read_again": 2235843
+      }
+    }
+  },
+  {
+    "day": "2026-12-24",
+    "issue": 16,
+    "tokens": 8071,
+    "models": {
+      "claude-opus-5-6": {
+        "first_read": 12,
+        "cache_5m": 0,
+        "cache_1h": 5113,
+        "output": 2946,
+        "read_again": 1079215
+      }
+    }
+  },
+  {
+    "day": "2026-12-25",
+    "issue": 19,
+    "tokens": 30752,
+    "models": {
+      "claude-opus-5-6": {
+        "first_read": 16,
+        "cache_5m": 0,
+        "cache_1h": 24730,
+        "output": 6006,
+        "read_again": 862647
+      }
+    }
+  },
+  {
+    "day": "2026-12-25",
+    "issue": 59,
+    "tokens": 12204,
+    "models": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 8558,
+        "output": 3636,
+        "read_again": 775680
+      }
+    }
+  }
+]

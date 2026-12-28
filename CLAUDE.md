@@ -197,7 +197,8 @@ rest folded. So do the questions in the chat: numbered, with lettered options an
 7. Close the record of the issue, as "The record of an issue" says. In the comment of the spec, paste its table of
    tokens; in the one of To test, the ones of the review and the build; and when the card has come back, the one of the rework.
    Add one line with what took the most and what would have saved it. Then write in the `Tokens` field of the board
-   the total. Leave out with `--skip` what was about something else, and say so.
+   the total. Leave out with `--skip` what was about something else, and say so. `finish` adds what no other issue counts to
+   `records/process.json`, which is committed with the record.
 8. End the last message of the chat with the text of each pull request, ready to copy. See "The text of a pull request".
 
 ### The text of a pull request

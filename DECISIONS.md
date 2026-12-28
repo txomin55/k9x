@@ -8,6 +8,17 @@ learned. An entry is not rewritten: if a decision changes, a new one says so.
 
 ## 2026-12-27
 
+### 13:52 · The tokens that an issue leaves out are kept in one list, only the ones that no issue counts
+
+**Why:** `--skip` took them out of the record and they were lost, so it was not known what improving the way of working costs.
+What one issue leaves out is often the work of another, which already counts it: a third of what had been left out. So only
+what nobody counts is added, and once. The issues already closed are added too, while their sessions are on the machine. Each
+answer is added or not as a whole, as an answer written while a `--skip` starts or ends is already in a record.
+
+**Discarded:** adding everything that is left out, as the total would be too high. Starting the list from now on. The agent
+saying what each `--skip` was about, as the notes already know which issue counts what. Times or a text in the list, which is
+public. Counting the conversations that have no issue.
+
 ### 13:42 · Whether a definition was good comes from what had to be corrected, and then from the user
 
 **Why:** The agent judged its own spec, so the records said what it thought of itself. A correction because something was not

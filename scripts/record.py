@@ -23,6 +23,8 @@ not a fork and has not started another issue.
 --skip START/END (local time), in "tokens" and "finish", leaves out what was about something else. It can be repeated.
 Until "finish", the notes are in .records/, which git ignores. The records are public: figures and causes, never what was
 said in the chat.
+
+"finish" also adds what --skip leaves out, and no other issue counts, to records/process.json.
 """
 import argparse
 import json
@@ -199,6 +201,73 @@ def models(sessions, since, until, skip=()):
 def total(by_model):
     """The figure of "tokens" for what models() gives: everything except what was read again."""
     return sum(value for figures in by_model.values() for name, value in figures.items() if name != "read_again")
+
+
+def join(intervals):
+    """The same time, in order and without overlaps. An interval is [start, end)."""
+    joined = []
+    for start, end in sorted(intervals):
+        if joined and start <= joined[-1][1]:
+            joined[-1] = (joined[-1][0], max(joined[-1][1], end))
+        else:
+            joined.append((start, end))
+    return joined
+
+
+def limits_of(counted):
+    """The limits and the --skip that "finish" noted."""
+    skip = [(tokens.when(start), tokens.when(end)) for start, end in counted["skip"]]
+    return tokens.when(counted["since"]), tokens.when(counted["until"]), skip
+
+
+def counted_by(issue, notes, session):
+    """The answers of a conversation that another issue counts, or has added to the list. If it has not finished, it counts
+    all of them until now."""
+    file = tokens.SESSIONS / f"{session}.jsonl"
+    counted = notes.get("counted")
+    if counted:
+        return set(tokens.by_id(file, *limits_of(counted))) | set(counted["added"].get(session, []))
+    # An issue that was finished before its limits were noted: what it counted is not known.
+    if (RECORDS / f"{issue}.json").exists() or "spec" not in notes["phases"]:
+        return set()
+    return set(tokens.by_id(file, tokens.when(notes["phases"]["spec"]), tokens.when(now())))
+
+
+def add_to_list(issue, notes):
+    """Puts in records/process.json what --skip left out of this issue, and no issue counts or has already added. The notes
+    get the answers that are added, for the issues that finish later."""
+    since, until, skip = limits_of(notes["counted"])
+    left_out = [(max(start, since), min(end, until)) for start, end in join(skip)]
+    left_out = [(start, end) for start, end in left_out if start < end]
+    others = {int(file.stem): json.loads(file.read_text()) for file in NOTES.glob("*.json")
+              if file.stem.isdigit() and int(file.stem) != issue}
+    added, found = {}, []
+    for session in notes["sessions"]:
+        file = tokens.SESSIONS / f"{session}.jsonl"
+        free = {}
+        for start, end in left_out:
+            free.update(tokens.by_id(file, start, end))
+        # An answer that starts before a --skip and ends inside it is counted by this issue.
+        taken = set(tokens.by_id(file, since, until, skip))
+        for number, other in others.items():
+            if session in other["sessions"]:
+                taken |= counted_by(number, other, session)
+        free = {key: answer for key, answer in free.items() if key not in taken}
+        if free:
+            added[session] = list(free)
+            found += free.values()
+    notes["counted"]["added"] = added
+
+    file = RECORDS / "process.json"
+    before = json.loads(file.read_text()) if file.exists() else []
+    entries = [entry for entry in before if entry["issue"] != issue]
+    by_model = tokens.by_model(found)
+    if total(by_model):
+        day = left_out[0][0].astimezone(timezone.utc).strftime("%Y-%m-%d")
+        entries.append({"day": day, "issue": issue, "tokens": total(by_model), "models": by_model})
+    entries.sort(key=lambda entry: (entry["day"], entry["issue"]))
+    if entries != before:
+        save(file, entries)
 
 
 def returns(notes, columns):
@@ -393,6 +462,10 @@ def finish(args):
         "definition": {"enough": enough(notes["changes"], notes.get("rework", []), notes.get("said"), known["columns"]),
                        "helped": args.helped},
     })
+    notes["counted"] = {"since": limits[0][1], "until": limits[-1][2], "added": {},
+                        "skip": [[start.isoformat(), end.isoformat()] for start, end in args.skip]}
+    add_to_list(args.issue, notes)
+    save_notes(args.issue, notes)
     print_tables(notes, limits, args.skip)
     sync(args)
 
@@ -426,7 +499,8 @@ def definition(args):
 
 
 def sync(_):
-    for file in sorted(RECORDS.glob("*.json"), key=lambda f: int(f.stem)):
+    records = (file for file in RECORDS.glob("*.json") if file.stem.isdigit())  # process.json is not a record
+    for file in sorted(records, key=lambda f: int(f.stem)):
         record = json.loads(file.read_text())
         if record["columns"] and record["columns"][-1]["to"] == "Published":
             continue

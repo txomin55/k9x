@@ -1,0 +1,113 @@
+{
+  "issue": 23,
+  "title": "What is left out of an issue with --skip is counted somewhere",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-27T12:40:42Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-27T12:51:07Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-27T12:52:19Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-27T12:56:08Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-27T12:52:54Z",
+      "where": "agent",
+      "others": [
+        21,
+        25
+      ]
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-27T12:52:32Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-27T12:52:57Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-27T12:55:10Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 16596,
+    "review": 3757,
+    "build": 146806,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 8120,
+        "output": 8466,
+        "read_again": 868857
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 2,
+        "cache_5m": 0,
+        "cache_1h": 3047,
+        "output": 708,
+        "read_again": 178828
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 12,
+        "cache_5m": 0,
+        "cache_1h": 12048,
+        "output": 5066,
+        "read_again": 922834
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 22,
+        "cache_5m": 107678,
+        "cache_1h": 0,
+        "output": 21980,
+        "read_again": 832727
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "The issue saying what to do when what is left out is the work of another issue"
+  }
+}
