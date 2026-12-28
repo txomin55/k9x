@@ -6,6 +6,18 @@ keeps the reasons, newest first.
 Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
 learned. An entry is not rewritten: if a decision changes, a new one says so.
 
+## 2026-12-28
+
+### 21:06 · The records are read together with a command that prints three tables
+
+**Why:** the records exist to be compared, and it was done by eye, file by file. A single table would be over 300 characters
+wide, so tokens, corrections and times go apart. The returns from To test and whether the definition was good are also shown,
+as they say how an issue went.
+
+**Discarded:** one table. Completing the columns from GitHub first, as the report only reads the files. Writing it to a file,
+which would be out of date with the next record. Averages by size, with too few issues of each to say anything. Cutting the
+titles.
+
 ## 2026-12-27
 
 ### 13:52 · The tokens that an issue leaves out are kept in one list, only the ones that no issue counts

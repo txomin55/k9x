@@ -13,6 +13,7 @@
                                                                      writes records/13.json, and prints the tables
     python3 scripts/record.py definition 13 not-good                 what the user has said of the definition; or: good
     python3 scripts/record.py sync                                   completes the columns of the older records
+    python3 scripts/record.py report                                 all the records together, a row for each issue
 
 The review and the rework are never started by hand: they come from the moves of the card on the board. After a rework, "finish"
 is run again.
@@ -47,6 +48,7 @@ WAIT = 15  # seconds, for Claude Code to write in its files the call that is run
 CAUSES = ("not-asked", "not-understood", "new-idea")
 NOT_DEFINED = ("not-asked", "not-understood")  # the causes that say that the definition was not good
 BEFORE_TEST = ("Inbox", "Backlog", "Ready", "Spec review", "In progress")
+TIMED = (*BEFORE_TEST, "To test")  # the columns whose time is reported
 REPOS = {"repo:k9x": "k9x", "repo:contract": "k9x-oas-definition", "repo:archetype": "k9x-oas-generator-archetype",
          "repo:backend": "k9x-backend", "repo:frontend": "k9x-frontend", "repo:etl": "k9x-etl"}
 QUERY = """query($issue: Int!) { repository(owner: "txomin55", name: "k9x") { issue(number: $issue) {
@@ -498,9 +500,79 @@ def definition(args):
         print(f"records/{args.issue}.json is corrected: commit it")
 
 
+def record_files():
+    """The files of the records, in order of issue. process.json is not one."""
+    return sorted((file for file in RECORDS.glob("*.json") if file.stem.isdigit()), key=lambda f: int(f.stem))
+
+
+def duration(seconds):
+    hours, minutes = divmod(round(seconds / 60), 60)
+    return f"{hours}h {minutes:02}m" if hours else f"{minutes}m"
+
+
+def times(columns):
+    """The time that the card was in each column, between one move and the next. Nothing for the column from which the first
+    move leaves, nor for the one in which the card is, as only a part would be known."""
+    if not columns:
+        return {}
+    spent = {}
+    for move, after in zip(columns, columns[1:]):
+        seconds = (tokens.when(after["at"]) - tokens.when(move["at"])).total_seconds()
+        spent[move["to"]] = spent.get(move["to"], 0) + seconds
+    partial = (columns[0]["from"], columns[-1]["to"])
+    return {column: duration(seconds) for column, seconds in spent.items() if column not in partial}
+
+
+def print_table(header, rows):
+    """A Markdown table with aligned columns. None is an empty cell."""
+    cells = [header] + [["" if value is None else str(value).replace("|", "\\|") for value in row] for row in rows]
+    widths = [max(len(cell) for cell in column) for column in zip(*cells)]
+    line = lambda row: "| " + " | ".join(cell.ljust(width) for cell, width in zip(row, widths)) + " |"
+    print(line(cells[0]))
+    print("|" + "|".join("-" * (width + 2) for width in widths) + "|")
+    for row in cells[1:]:
+        print(line(row))
+    print()
+
+
+def report(_):
+    """All the records together. It only reads them: what a record does not know is left empty."""
+    spent, corrections, waited, recovered = [], [], [], False
+    yes_no = lambda value: None if value is None else "yes" if value else "no"
+    count_of = lambda entries, wanted: None if entries is None else sum(1 for entry in entries if wanted(entry))
+    for file in record_files():
+        record = json.loads(file.read_text())
+        recovered = recovered or bool(record.get("recovered"))
+        issue = f"#{record['issue']}{'*' if record.get('recovered') else ''}"
+
+        by_phase = [(record.get("tokens") or {}).get(phase) for phase in ("spec", "review", "build", "rework")]
+        known = [value for value in by_phase if value is not None]
+        spent.append([issue, record.get("title"), record.get("size"), yes_no(record.get("visual")),
+                      ", ".join(record.get("repos") or []),
+                      *(None if value is None else f"{value:,}" for value in (*by_phase, sum(known) if known else None))])
+
+        changes = (record.get("spec") or {}).get("changes")
+        returned, attempts, checks = record.get("rework"), record.get("attempts"), record.get("checks")
+        failed = count_of(checks, lambda run: not run["passed"])
+        corrections.append([issue,
+                            *(count_of(changes, lambda change: change["cause"] == cause) for cause in CAUSES),
+                            None if returned is None else len(returned),
+                            yes_no((record.get("definition") or {}).get("enough")),
+                            *(count_of(attempts, lambda a: a["result"] == result) for result in ("kept", "dropped")),
+                            None if checks is None else f"{failed} of {len(checks)}"])
+
+        in_column = times(record.get("columns"))
+        waited.append([issue, *(in_column.get(column) for column in TIMED)])
+
+    print_table(["Issue", "Title", "Size", "Visual", "Repos", "Spec", "Review", "Build", "Rework", "Total"], spent)
+    print_table(["Issue", *CAUSES, "Returns", "Good definition", "Kept", "Dropped", "Failed checks"], corrections)
+    print_table(["Issue", *TIMED], waited)
+    if recovered:
+        print("\\* Recovered: the record was rebuilt afterwards.")
+
+
 def sync(_):
-    records = (file for file in RECORDS.glob("*.json") if file.stem.isdigit())  # process.json is not a record
-    for file in sorted(records, key=lambda f: int(f.stem)):
+    for file in record_files():
         record = json.loads(file.read_text())
         if record["columns"] and record["columns"][-1]["to"] == "Published":
             continue
@@ -546,6 +618,7 @@ def main():
     sub.add_argument("--skip", type=interval, action="append", default=[])
     command("definition", definition).add_argument("said", choices=("good", "not-good"))
     command("sync", sync, issue=False)
+    command("report", report, issue=False)
     args = parser.parse_args()
     args.action(args)
 

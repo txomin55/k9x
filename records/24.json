@@ -1,0 +1,110 @@
+{
+  "issue": 24,
+  "title": "A report compares the records of all the issues",
+  "repos": [
+    "k9x"
+  ],
+  "size": "M",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-27T12:51:39Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-28T19:55:43Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-28T20:02:40Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-28T20:08:32Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-28T20:06:53Z",
+      "where": "agent",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-28T20:06:34Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-28T20:06:56Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-28T20:07:40Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 43236,
+    "review": 1431,
+    "build": 121907,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 8,
+        "cache_5m": 0,
+        "cache_1h": 35460,
+        "output": 7768,
+        "read_again": 346610
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 2,
+        "cache_5m": 0,
+        "cache_1h": 766,
+        "output": 663,
+        "read_again": 103072
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 16,
+        "cache_5m": 0,
+        "cache_1h": 19367,
+        "output": 4098,
+        "read_again": 756563
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 16,
+        "cache_5m": 89807,
+        "cache_1h": 0,
+        "output": 8603,
+        "read_again": 488200
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "Nothing clear: the issue already said which figures to print"
+  }
+}
