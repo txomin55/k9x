@@ -27,6 +27,11 @@
       "at": "2026-12-28T20:08:32Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-28T20:13:59Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -104,7 +109,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "Nothing clear: the issue already said which figures to print"
   }
 }
