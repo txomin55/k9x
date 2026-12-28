@@ -1,0 +1,119 @@
+{
+  "issue": 26,
+  "title": "Each decision says where it came from and how to know whether it worked",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-28T20:14:03Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-28T20:15:17Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-28T20:37:42Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-28T20:39:39Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-28T20:38:24Z",
+      "where": "agent",
+      "others": [
+        24
+      ]
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-28T20:38:11Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-28T20:38:30Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-28T20:38:42Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-28T20:39:31Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 18362,
+    "review": 3555,
+    "build": 82837,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 4,
+        "cache_5m": 0,
+        "cache_1h": 14060,
+        "output": 4298,
+        "read_again": 268471
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 2,
+        "cache_5m": 0,
+        "cache_1h": 2914,
+        "output": 639,
+        "read_again": 143466
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 12,
+        "cache_5m": 0,
+        "cache_1h": 7516,
+        "output": 3311,
+        "read_again": 743216
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 12,
+        "cache_5m": 68018,
+        "cache_1h": 0,
+        "output": 3968,
+        "read_again": 286635
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "The issue saying who goes back to look at the checks, and when"
+  }
+}

@@ -4,9 +4,26 @@ Why K9X is built the way it is. How it works today is in [CLAUDE.md](CLAUDE.md) 
 keeps the reasons, newest first.
 
 Each entry has the time it was decided (Spanish time), what was decided and why and, if there was any, what was discarded or
-learned. An entry is not rewritten: if a decision changes, a new one says so.
+learned. An entry that comes from a mistake or from a figure also says where it came from, in `From`, and what would show
+that it worked, in `Check`. An entry is not rewritten: if a decision changes, a new one says so. The one exception is
+`Result`, which is added once under `Check`, when it has been looked at.
 
 ## 2026-12-28
+
+### 21:37 · A decision that comes from a mistake or from a figure says what would show that it worked
+
+**Why:** the entries keep the reason for each decision, but nothing went back to see whether it worked, so they were a
+diary and not a way to learn. The agent goes back to them in each release, as it is the only moment that always comes round,
+and writes the result, so that it does not depend on the user remembering.
+
+**From:** #26. "Forks, two at most" was decided because the agents took 1.33 of the 1.85 million tokens of #1, and nothing
+has checked since whether that went down.
+
+**Check:** in the second release from now, every entry with a `Check` that could already be looked at has its `Result`.
+
+**Discarded:** going back only when the user asks, or never. A script that looks for the entries without a result, as they
+are read in one file and there will be few. A new entry for each result, which would be far from its decision. Adding the
+lines to the older entries.
 
 ### 21:06 · The records are read together with a command that prints three tables
 
