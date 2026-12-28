@@ -27,6 +27,11 @@
       "at": "2026-12-27T12:56:08Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-28T20:06:04Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -107,7 +112,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "The issue saying what to do when what is left out is the work of another issue"
   }
 }
