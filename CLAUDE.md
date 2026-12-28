@@ -353,7 +353,9 @@ leaves it empty. The documentation page will show it, so the format is always th
   the link to the issue, or to the commit if there is none, and its repositories. No version numbers.
 
 1. The user asks for it. The agent opens the draft of the release with the issues in To test that the user
-   approved, what needs attention and how to go back.
+   approved, what needs attention and how to go back. It also looks at the entries of `DECISIONS.md` that have `Check`,
+   have no `Result` and can already be looked at, and tells the user in the chat what each one gives. What did not work is
+   proposed as a card for the Inbox, and is not changed in the release.
 2. The user merges and deploys, following its steps. GitHub deletes each branch when its pull request is merged; the agent
    then deletes the local one, after checking that `origin/main` has it.
 3. The user says it is published. Then the agent, locally:
@@ -361,6 +363,8 @@ leaves it empty. The documentation page will show it, so the format is always th
    - puts the tag `release-<date>` in every repository of the release, on the commit in `main` that was published. In the ones
      that are deployed, the deployment creates it, with its options `create_release` and `release_tag`: there it is only
      checked. There is no tag for each issue: the changelog says which ones each release has.
+   - writes `**Result:**` under the `Check` of each entry of `DECISIONS.md` looked at in step 1, with the date, whether it
+     worked and the figure. It goes with the changelog, on the local `main`.
 4. The user pushes the changelog and the tags.
 
 In `k9x-etl`, `make load` keeps its own `pro-<date-time>` tag for each data load. As it is private, the
@@ -369,8 +373,11 @@ changelog only says what is noticed in the app.
 ## Rules
 
 - **Must:** a change to the way of working adds its entry to `DECISIONS.md` in the same commit: the date and the time
-  it was decided, what was decided, why, and what was discarded or learned if anything was. That covers this guide, the templates, the board, and the
-  guides of the other repositories. A correction of wording needs none. The file is public: nothing private goes in it.
+  it was decided, what was decided, why, and what was discarded or learned if anything was. An entry that comes from a
+  mistake or from a figure has two more lines after its reason: `**From:**`, the issue where it was seen and the mistake or
+  the figure, and `**Check:**`, what in `records/` would show that it worked, and from when it can be looked at. An entry
+  about taste or structure needs neither line. This rule covers this guide, the templates, the board, and the
+  guides of the other repositories. A correction of wording needs no entry. The file is public: nothing private goes in it.
 - **Must:** a change in what a repository is responsible for, or in how two of them are related, updates `docs/data.json` in the
   same task. `python3 scripts/check_page.py` checks it. The page is published by hand, with a release.
 - Everything written is in English: issues, specs, comments, branches, commits, code and docs. Only

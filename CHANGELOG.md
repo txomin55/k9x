@@ -27,6 +27,7 @@ In `main`, and not released yet.
 - Whether the definition of an issue was good comes from what had to be corrected and from what the user says, not from the agent. [#25](https://github.com/txomin55/k9x/issues/25) · k9x
 - The tokens that an issue leaves out, and no other issue counts, are kept in one list. [#23](https://github.com/txomin55/k9x/issues/23) · k9x
 - The records of all the issues can be printed together, to compare them. [#24](https://github.com/txomin55/k9x/issues/24) · k9x
+- A decision that comes from a mistake or from a figure says what would show that it worked, and each release looks at it. [#26](https://github.com/txomin55/k9x/issues/26) · k9x
 
 ## 2026-12-24 16:44 · release-2026-12-24
 
