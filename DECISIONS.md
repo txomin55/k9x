@@ -8,6 +8,24 @@ learned. An entry that comes from a mistake or from a figure also says where it 
 that it worked, in `Check`. An entry is not rewritten: if a decision changes, a new one says so. The one exception is
 `Result`, which is added once under `Check`, when it has been looked at.
 
+## 2026-12-29
+
+### 13:45 · A merge closes no issue: the agent closes it once what it changes is published
+
+**Why:** the first merge closed the issue, whatever the pull request said, so Published did not mean published. With the
+setting of GitHub off in the six repositories, it does not depend on how each branch was created or on what each text says.
+This replaces that part of the 21:50 entry of 2026-12-26, the one of #64: "a merge only closes what is already published".
+
+**From:** #64 and #15. #64 was closed by its merge without a `Closes` line, and #15 when the frontend was merged, before it
+was deployed.
+
+**Check:** in `records/`, the first issue of a deployed repository goes to Published after its release, and not at its first
+merge. It can be looked at once that issue is released.
+
+**Discarded:** not linking the branches of the deployed repositories, which would not show under "Development". The user
+closing by hand what has nothing to publish, one more step in each issue. Reopening the issue after each merge, which depends
+on somebody noticing, when the card has already moved. Accepting that the first merge closes it.
+
 ## 2026-12-28
 
 ### 21:37 · A decision that comes from a mistake or from a figure says what would show that it worked
