@@ -61,6 +61,11 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   | Published | Done, which GitHub sets when the issue is closed |
 
   The drafts of the board are not issues yet, so they have no status.
+- A merge does not close an issue: the six repositories have "Auto-close issues with merged linked pull requests" unticked.
+  The agent closes it, which moves its card to Published. Each time it opens the board, it closes the issues in To test whose
+  pull requests are all merged, one for each repository with the branch, when k9x is their only repository and nothing is left
+  to publish. A change in `docs/` is published by hand, so it waits for the release. If a merge closes an issue anyway, the
+  agent reopens it, moves its card back to To test and tells the user.
 - Issues are grouped in milestones, by what they are for. The user decides which ones there are and which issue goes in each.
   The agent proposes one in the spec, or none, and never creates one.
   - `Initial review`: the documentation of the K9X repositories and the way of working.
@@ -214,9 +219,7 @@ record is closed and pushed, at the end of its last message: `/copy` takes the l
 - **Title:** what changes in that repository, in one sentence, and the issue: `(#<issue>)` in k9x, and `(txomin55/k9x#<issue>)`
   in the others, where the number alone would link to something else.
 - **Description:**
-  1. `Closes #<issue>` if k9x is the only repository of the issue and nothing has to be published after the merge. If not,
-     `Part of txomin55/k9x#<issue>`, because closing the issue moves its card to Published. A change in `docs/` is published
-     by hand, so it is also `Part of`.
+  1. `Part of #<issue>` in k9x, and `Part of txomin55/k9x#<issue>` in the others. Never `Closes`.
   2. One or two sentences: what changes and why. If other pull requests have to be merged before, which ones.
   3. `### What changes`, `### Good to know` if there is anything, and `### Checked`, also with what was not checked.
   4. The attribution line of Claude Code.
@@ -358,7 +361,7 @@ leaves it empty. The documentation page will show it, so the format is always th
    proposed as a card for the Inbox, and is not changed in the release.
 2. The user merges and deploys, following its steps. GitHub deletes each branch when its pull request is merged; the agent
    then deletes the local one, after checking that `origin/main` has it.
-3. The user says it is published. Then the agent, locally:
+3. The user says it is published. Then the agent closes the issues of the release and the release itself and, locally:
    - turns `Ongoing` of `CHANGELOG.md` into the entry of the release.
    - puts the tag `release-<date>` in every repository of the release, on the commit in `main` that was published. In the ones
      that are deployed, the deployment creates it, with its options `create_release` and `release_tag`: there it is only

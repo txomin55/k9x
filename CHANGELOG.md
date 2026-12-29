@@ -28,6 +28,7 @@ In `main`, and not released yet.
 - The tokens that an issue leaves out, and no other issue counts, are kept in one list. [#23](https://github.com/txomin55/k9x/issues/23) · k9x
 - The records of all the issues can be printed together, to compare them. [#24](https://github.com/txomin55/k9x/issues/24) · k9x
 - A decision that comes from a mistake or from a figure says what would show that it worked, and each release looks at it. [#26](https://github.com/txomin55/k9x/issues/26) · k9x
+- A merge no longer closes an issue: it is closed once what it changes is published. [#70](https://github.com/txomin55/k9x/issues/70) · k9x
 
 ### Maintenance
 

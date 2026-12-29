@@ -1,0 +1,129 @@
+{
+  "issue": 70,
+  "title": "Merging a pull request does not close an issue that is not published yet",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-27T12:49:09Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-28T21:10:34Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-29T12:39:03Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-29T12:44:49Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-29T12:47:35Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-29T12:45:41Z",
+      "where": "agent",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-29T12:45:46Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-29T12:45:44Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T12:46:10Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T12:46:32Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 66826,
+    "review": 4238,
+    "build": 194340,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 20,
+        "cache_5m": 0,
+        "cache_1h": 34714,
+        "output": 10015,
+        "read_again": 774944
+      },
+      "claude-haiku-5-5": {
+        "first_read": 6,
+        "cache_5m": 18978,
+        "cache_1h": 0,
+        "output": 3093,
+        "read_again": 20050
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 4,
+        "cache_5m": 0,
+        "cache_1h": 2594,
+        "output": 1640,
+        "read_again": 225076
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 32,
+        "cache_5m": 0,
+        "cache_1h": 97262,
+        "output": 8494,
+        "read_again": 1338078
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 26,
+        "cache_5m": 82733,
+        "cache_1h": 0,
+        "output": 5793,
+        "read_again": 787773
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "The address of the page of GitHub about the setting, in the issue"
+  }
+}
