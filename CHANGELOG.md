@@ -30,6 +30,7 @@ In `main`, and not released yet.
 - A decision that comes from a mistake or from a figure says what would show that it worked, and each release looks at it. [#26](https://github.com/txomin55/k9x/issues/26) · k9x
 - A merge no longer closes an issue: it is closed once what it changes is published. [#70](https://github.com/txomin55/k9x/issues/70) · k9x
 - What is found in an issue that has a parent goes to that same parent. [01dcd77](https://github.com/txomin55/k9x/commit/01dcd771e6b474329c3513b1213b8ac3834e038c) · k9x
+- A search that would show a file with credentials is refused, and so are more ways of publishing and of using production. [#61](https://github.com/txomin55/k9x/issues/61) · k9x
 
 ### Maintenance
 

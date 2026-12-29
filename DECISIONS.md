@@ -10,6 +10,25 @@ that it worked, in `Check`. An entry is not rewritten: if a decision changes, a 
 
 ## 2026-12-29
 
+### 22:26 · A small program refuses the searches that would show a file with credentials
+
+**Why:** the settings compare the text of a command, so they cannot know that a search of a folder reaches a file that it does
+not name. `scripts/guard_search.py` looks at which files each search would read, only by their name, and takes those names from
+the settings, so that the list is written once. If it fails, every command is refused, so that it cannot stop protecting without
+anybody noticing. The other forms only needed more rules in the settings.
+
+**From:** #19. Five forms of what it refuses were still possible: a search of a whole repository, the other name of `create` in
+`gh`, `vercel` through `npx`, `gradlew` from this folder, and the remote database with another variable before it.
+
+**Check:** in `records/`, no credential was shown, and no false alarm stopped an issue. It can be looked at after five more
+issues.
+
+**Discarded:** the sandbox of Claude Code, which covers any program, but also hides the file that the backend needs to build.
+Refusing every search of a folder, as one of every seven commands is one, and almost all are safe. Changing the search to leave
+those files out, which changes what a command does without anybody seeing it.
+
+**Learned:** of 10,216 commands of past sessions, it would have refused 91, and each one had one of those files within its reach.
+
 ### 22:07 · What is found in an issue that has a parent goes to that same parent
 
 **Why:** what comes out of an issue is usually part of the same thing, and the parent could be closed without it. A draft

@@ -405,6 +405,8 @@ changelog only says what is noticed in the app.
 - `.claude/settings.json` backs these rules: it refuses the commands and the files that they forbid. It does not replace them,
   as it only compares text. When something is refused, never look for another way to do it: tell the user, who does it.
   `scripts/push.py` is not another way around it, but the way. When it refuses, the same holds.
+- A search that would read a file with credentials is refused before it runs, by `scripts/guard_search.py`. `git -C <repo> grep`
+  is the way to search a whole repository. If that program fails, every command is refused: repair it with the Edit tool.
 - Never run anything that reads or writes production. `k9x-etl/CLAUDE.md` lists its commands that do.
 - Never read or print credentials: `.env*` (except `.env.example`), `gradle.properties` in the
   backend, or `.k9x-token` in the frontend.
