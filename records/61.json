@@ -1,0 +1,172 @@
+{
+  "issue": 61,
+  "title": "The settings also refuse the other forms of the same actions",
+  "repos": [
+    "k9x"
+  ],
+  "size": "M",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-25T20:59:59Z",
+      "from": "Inbox",
+      "to": "Backlog"
+    },
+    {
+      "at": "2026-12-29T20:50:19Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-29T21:01:03Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-29T21:08:59Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-29T21:42:22Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-29T21:10:06Z",
+      "where": "agent",
+      "others": [
+        70
+      ]
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-29T21:09:30Z"
+    ],
+    "changes": [
+      {
+        "at": "2026-12-29T21:09:29Z",
+        "cause": "new-idea",
+        "what": "Other forms found while writing the spec are also refused in this issue"
+      }
+    ]
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-29T21:10:11Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T21:22:32Z",
+      "repo": "k9x-backend",
+      "check": "make verify",
+      "passed": true,
+      "seconds": 23
+    },
+    {
+      "at": "2026-12-29T21:22:32Z",
+      "repo": "k9x-etl",
+      "check": null,
+      "passed": true,
+      "seconds": 101
+    },
+    {
+      "at": "2026-12-29T21:25:40Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T21:30:12Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T21:30:32Z",
+      "repo": "k9x-backend",
+      "check": "make verify",
+      "passed": true,
+      "seconds": 7
+    },
+    {
+      "at": "2026-12-29T21:30:32Z",
+      "repo": "k9x-etl",
+      "check": null,
+      "passed": true,
+      "seconds": 93
+    },
+    {
+      "at": "2026-12-29T21:32:04Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T21:33:14Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-29T21:33:45Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 218391,
+    "review": 6044,
+    "build": 304043,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 50,
+        "cache_5m": 177335,
+        "cache_1h": 9424,
+        "output": 31582,
+        "read_again": 2576892
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 6,
+        "cache_5m": 0,
+        "cache_1h": 3874,
+        "output": 2164,
+        "read_again": 429123
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 78,
+        "cache_5m": 207482,
+        "cache_1h": 32802,
+        "output": 63681,
+        "read_again": 5471257
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "Saying in the spec how far the program had to go in understanding a command"
+  }
+}
