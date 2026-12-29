@@ -27,6 +27,11 @@
       "at": "2026-12-28T21:08:27Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-28T21:10:27Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -107,7 +112,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "Nothing clear: the issue already said what the user had to decide"
   }
 }
