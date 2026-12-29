@@ -10,6 +10,17 @@ that it worked, in `Check`. An entry is not rewritten: if a decision changes, a 
 
 ## 2026-12-29
 
+### 22:07 · What is found in an issue that has a parent goes to that same parent
+
+**Why:** what comes out of an issue is usually part of the same thing, and the parent could be closed without it. A draft
+cannot be a sub-issue, so it is written in the parent by its title until it becomes one. Private cards stay out, as the parent
+is public.
+
+**From:** #29. Two cards found in #26 and #70, both sub-issues of it, were not in it until the user asked.
+
+**Check:** the records do not show it. On the board, each card that is not private and was found in an issue with a parent is in
+that parent. It can be looked at in the next release.
+
 ### 13:45 · A merge closes no issue: the agent closes it once what it changes is published
 
 **Why:** the first merge closed the issue, whatever the pull request said, so Published did not mean published. With the

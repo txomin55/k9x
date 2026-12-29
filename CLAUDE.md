@@ -81,7 +81,7 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
 
     | Its sub-issues | The parent |
     |---|---|
-    | All are in Published | Published, and it is closed |
+    | All are in Published, and no draft is written in it | Published, and it is closed |
     | At least one is in Ready or further | In progress |
     | At least one is in Backlog | Backlog |
     | All are in Inbox | Inbox |
@@ -90,6 +90,10 @@ Work is requested as issues in `txomin55/k9x` and tracked on its GitHub Project.
   - The agent puts each parent in its column every time it opens the board or moves a card, as the user moves cards too. This is
     the only case in which it moves a card into Backlog.
   - A draft cannot be a sub-issue, so it becomes one in the step that converts it into an issue.
+  - **A card found in an issue that has a parent goes to that same parent**, without asking. The agent does it when it creates the
+    card, and tells the user. An issue is made a sub-issue. A draft is written in the parent, by its title and under "Still to
+    become sub-issues", and that line is removed when it becomes one. A private card is never written in the
+    parent, which is public: the user is told instead.
 - The agent writes with the user's GitHub account, so everything it does must be easy to spot:
   - Every comment starts with a big title that says what it is and what is expected: `# 🤖 AGENT · SPEC`,
     `# 🤖 AGENT · BRANCH`, `# 🤖 AGENT · READY TO TEST` or `# 🤖 AGENT · BLOCKED`. Under it, one line with whose
