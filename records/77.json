@@ -1,0 +1,140 @@
+{
+  "issue": 77,
+  "title": "The record of an issue says how much its agents took",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-30T08:11:20Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-30T08:13:37Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-30T08:15:08Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-30T08:19:37Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-30T08:16:41Z",
+      "where": "agent",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-30T08:16:54Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-30T08:16:54Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-30T08:18:08Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-30T08:18:08Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 41692,
+    "review": 1885,
+    "build": 154520,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 8,
+        "cache_5m": 0,
+        "cache_1h": 33807,
+        "output": 7877,
+        "read_again": 401746
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 2,
+        "cache_5m": 0,
+        "cache_1h": 1051,
+        "output": 832,
+        "read_again": 115213
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 14,
+        "cache_5m": 0,
+        "cache_1h": 25947,
+        "output": 4808,
+        "read_again": 895941
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 24,
+        "cache_5m": 111147,
+        "cache_1h": 0,
+        "output": 12580,
+        "read_again": 894692
+      }
+    },
+    "rework": {}
+  },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 123751
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
+  "definition": {
+    "enough": null,
+    "helped": "Saying in the issue that the older records without a review are counted with other limits"
+  }
+}

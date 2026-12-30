@@ -27,6 +27,11 @@
       "at": "2026-12-30T07:58:05Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-30T08:12:16Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -136,7 +141,7 @@
     }
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "Nothing big: the name of the function that fails, in the issue"
   }
 }
