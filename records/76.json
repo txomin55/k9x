@@ -1,0 +1,124 @@
+{
+  "issue": 76,
+  "title": "The record refuses a conversation started in a child folder",
+  "repos": [
+    "k9x"
+  ],
+  "size": "S",
+  "visual": false,
+  "recovered": false,
+  "columns": [
+    {
+      "at": "2026-12-30T07:45:11Z",
+      "from": "Backlog",
+      "to": "Ready"
+    },
+    {
+      "at": "2026-12-30T07:47:58Z",
+      "from": "Ready",
+      "to": "Spec review"
+    },
+    {
+      "at": "2026-12-30T07:54:38Z",
+      "from": "Spec review",
+      "to": "In progress"
+    },
+    {
+      "at": "2026-12-30T07:58:05Z",
+      "from": "In progress",
+      "to": "To test"
+    }
+  ],
+  "built_in": [
+    {
+      "at": "2026-12-30T07:55:04Z",
+      "where": "agent",
+      "others": []
+    }
+  ],
+  "spec": {
+    "edits": [
+      "2026-12-30T07:54:35Z"
+    ],
+    "changes": []
+  },
+  "attempts": [],
+  "checks": [
+    {
+      "at": "2026-12-30T07:55:07Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-30T07:55:07Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 1
+    },
+    {
+      "at": "2026-12-30T07:57:15Z",
+      "repo": "k9x",
+      "check": "python3 scripts/check_page.py",
+      "passed": true,
+      "seconds": 0
+    },
+    {
+      "at": "2026-12-30T07:57:15Z",
+      "repo": "k9x",
+      "check": "python3 scripts/test_guard_search.py",
+      "passed": true,
+      "seconds": 0
+    }
+  ],
+  "rework": [],
+  "tokens": {
+    "spec": 50577,
+    "review": 4146,
+    "build": 126185,
+    "rework": 0
+  },
+  "models": {
+    "spec": {
+      "claude-opus-5-6": {
+        "first_read": 12,
+        "cache_5m": 0,
+        "cache_1h": 41088,
+        "output": 9477,
+        "read_again": 611801
+      }
+    },
+    "review": {
+      "claude-opus-5-6": {
+        "first_read": 6,
+        "cache_5m": 0,
+        "cache_1h": 2449,
+        "output": 1691,
+        "read_again": 239574
+      }
+    },
+    "build": {
+      "claude-opus-5-6": {
+        "first_read": 10,
+        "cache_5m": 0,
+        "cache_1h": 17130,
+        "output": 2412,
+        "read_again": 624835
+      },
+      "claude-sonnet-5-6": {
+        "first_read": 24,
+        "cache_5m": 94802,
+        "cache_1h": 0,
+        "output": 11807,
+        "read_again": 859747
+      }
+    },
+    "rework": {}
+  },
+  "definition": {
+    "enough": null,
+    "helped": "Nothing big: the name of the function that fails, in the issue"
+  }
+}
