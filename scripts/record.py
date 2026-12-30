@@ -31,6 +31,7 @@ import argparse
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -86,6 +87,24 @@ def save_notes(issue, notes):
     if session and session not in notes["sessions"]:
         notes["sessions"].append(session)
     save(NOTES / f"{issue}.json", notes)
+
+
+def refuse_uncounted():
+    """Stops in a conversation that is not kept with the ones of this folder, as its tokens could not be counted."""
+    session = os.environ.get("CLAUDE_CODE_SESSION_ID")
+    if not session:
+        return
+    file = tokens.SESSIONS / f"{session}.jsonl"
+    until = time.monotonic() + WAIT
+    while not file.exists():
+        elsewhere = any(found != file for found in tokens.SESSIONS.parent.glob(f"*/{file.name}"))
+        if elsewhere or time.monotonic() >= until:
+            why = "was started in another folder" if elsewhere else "is not kept on this machine"
+            raise SystemExit(f"This conversation {why}, so its tokens cannot be counted. Launching an agent does not help, "
+                             f"as its files go with the ones of its conversation.\n"
+                             f"Open a new conversation in {ROOT}, and run there:\n"
+                             f"    python3 scripts/record.py {shlex.join(sys.argv[1:])}")
+        time.sleep(1)
 
 
 def calls_open(file, asked):
@@ -620,6 +639,8 @@ def main():
     command("sync", sync, issue=False)
     command("report", report, issue=False)
     args = parser.parse_args()
+    if args.action in (start, spec, rework, attempt, check, finish):  # the ones that note the session
+        refuse_uncounted()
     args.action(args)
 
 

@@ -8,6 +8,22 @@ learned. An entry that comes from a mistake or from a figure also says where it 
 that it worked, in `Check`. An entry is not rewritten: if a decision changes, a new one says so. The one exception is
 `Result`, which is added once under `Check`, when it has been looked at.
 
+## 2026-12-30
+
+### 08:55 · The record refuses a conversation started in a child folder
+
+**Why:** Claude Code keeps each conversation with the folder where it was started, and only the ones of the workspace are
+counted. The record accepted any other, and failed later, when it counted. Now every command that notes the conversation stops
+before doing anything, and says where to open a new one. The guide already says to always work from the workspace folder.
+
+**From:** #70. One of its conversations was started in a child folder, and its tokens had to be counted by hand.
+
+**Check:** no new row in `records/skipped-steps.md` about the folder of the workspace. It can be looked at from the fifth issue
+finished after #76.
+
+**Discarded:** counting the conversations of the child folders too, which would let that rule be broken without anybody
+noticing. Refusing it only in `start`, as an issue that goes on in another conversation could note it with `attempt` or `check`.
+
 ## 2026-12-29
 
 ### 22:26 · A small program refuses the searches that would show a file with credentials

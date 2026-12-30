@@ -264,7 +264,7 @@ The tokens are counted in four phases. Only the spec and the build are started w
 
 | When | Command |
 |---|---|
-| The card is taken from Ready | `python3 scripts/record.py start <issue> spec` |
+| The card is taken from Ready | `python3 scripts/record.py start <issue> spec`. If it stops, do what it says |
 | The comment of the spec is written | `record.py tokens <issue>`, for its table |
 | What the spec says changes, after its first version | `record.py spec <issue> <cause> "<what>"`. The cause is `not-asked`, `not-understood` or `new-idea` |
 | The building starts, or goes on in another conversation | `record.py start <issue> build`, by who is going to build it. If it stops, do what it says |
