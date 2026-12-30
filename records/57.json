@@ -136,6 +136,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 1,
+      "tokens": 110891
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 85243
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Saying in the spec who designs what is visual when the conversation has worked on another issue"

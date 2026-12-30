@@ -110,6 +110,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 99870
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The issue saying when the user is asked, as the record is closed before they have tested it"

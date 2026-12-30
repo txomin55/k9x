@@ -111,6 +111,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 64726
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Nothing clear: the issue already said what the user had to decide"

@@ -170,6 +170,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 1,
+      "tokens": 205481
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 263218
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Saying in the spec how far the program had to go in understanding a command"

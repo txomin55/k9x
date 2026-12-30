@@ -74,6 +74,16 @@
       }
     }
   },
+  "agents": {
+    "spec": {
+      "number": 2,
+      "tokens": 201579
+    },
+    "build": {
+      "number": 1,
+      "tokens": 144780
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The first version of the check that the spec tried, kept with the issue"

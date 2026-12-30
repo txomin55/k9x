@@ -92,6 +92,16 @@
       }
     }
   },
+  "agents": {
+    "spec": {
+      "number": 1,
+      "tokens": 28029
+    },
+    "build": {
+      "number": 1,
+      "tokens": 62630
+    }
+  },
   "definition": {
     "enough": false,
     "helped": "The issue saying that the old token had already been removed"

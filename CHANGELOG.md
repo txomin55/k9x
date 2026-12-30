@@ -32,6 +32,7 @@ In `main`, and not released yet.
 - What is found in an issue that has a parent goes to that same parent. [01dcd77](https://github.com/txomin55/k9x/commit/01dcd771e6b474329c3513b1213b8ac3834e038c) · k9x
 - A search that would show a file with credentials is refused, and so are more ways of publishing and of using production. [#61](https://github.com/txomin55/k9x/issues/61) · k9x
 - An issue is not worked on in a conversation started in a child folder, as its tokens cannot be counted: it is refused at the start. [#76](https://github.com/txomin55/k9x/issues/76) · k9x
+- The record of an issue says how much its agents took, and the report shows their share of its tokens. [#77](https://github.com/txomin55/k9x/issues/77) · k9x
 
 ### Maintenance
 

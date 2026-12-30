@@ -102,6 +102,16 @@
       }
     }
   },
+  "agents": {
+    "spec": {
+      "number": 4,
+      "tokens": 92268
+    },
+    "build": {
+      "number": 3,
+      "tokens": 82585
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Knowing that an agent has the same session as the conversation that launches it"

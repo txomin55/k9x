@@ -175,6 +175,16 @@
       }
     }
   },
+  "agents": {
+    "spec": {
+      "number": 2,
+      "tokens": 122693
+    },
+    "build": {
+      "number": 1,
+      "tokens": 63301
+    }
+  },
   "definition": {
     "enough": false,
     "helped": "What to change was clear, but not which checks a change that is only configuration needs: that was decided twice while building"

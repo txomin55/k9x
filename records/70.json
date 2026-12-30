@@ -127,6 +127,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 1,
+      "tokens": 22077
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 88552
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The address of the page of GitHub about the setting, in the issue"

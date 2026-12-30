@@ -19,6 +19,7 @@ Times are in UTC. An empty list means that there was none, and `null` that it is
 | `rework` | What was not right each time that the card came back from To test, and its `cause`. Without the field, it is not known |
 | `tokens` | The tokens of each phase, without what was read again from cache. See below |
 | `models` | The same phases, by the model that answered, and what was read again from cache. See below |
+| `agents` | For each phase, how many agents answered in it, `number`, and their `tokens`, which are part of the ones of the phase. See below |
 | `definition.enough` | Whether the spec was right without having to correct it. See below |
 | `definition.helped` | What would have helped, as the agent proposes it |
 
@@ -57,6 +58,17 @@ The older records got `models` afterwards, only where counting again gave exactl
 
 - #1 and #2 have no notes of when their phases started: `models` is `null`, also in the attempts of #2.
 - The `build` of #16 is `null`, as counting again did not give its figure.
+
+**Agents**
+
+`agents` has the same phases as `tokens`, such as `{"number": 1, "tokens": 500}`. The conversations of the issue are not in it,
+and a fork counts as an agent. A phase that is `null` in `tokens` is `null` in `agents`, and a phase with no agents has two
+zeros. An agent that works in two phases is in the `number` of both, so the numbers are not added up.
+
+The older records got `agents` afterwards, with the same rule as `models`:
+
+- #1 and #2 have no notes of when their phases started, so they do not have the field.
+- The `build` of #16 is `null`.
 
 **Causes of a change in the spec, or of a return from To test**
 
@@ -100,6 +112,8 @@ was when its record was last written.
 
 - An empty cell is what is not known, and 0 is none. An asterisk after the number marks a recovered record.
 - `Total` is the sum of the phases that are known. The older records have no `Review`, as it is inside their `Spec`.
+- `Agents` is the tokens of the agents in all the phases, and their share of `Total`. It is empty when it is not known for a
+  phase that has tokens: in #1, #2 and #16.
 - `not-asked`, `not-understood` and `new-idea` count the changes of the spec. `Returns` counts the entries of `rework`,
   whatever their cause.
 - `Failed checks` is how many runs failed, of all the ones that were made, also before changing anything.
