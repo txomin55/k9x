@@ -32,6 +32,11 @@
       "at": "2026-12-29T21:42:22Z",
       "from": "In progress",
       "to": "To test"
+    },
+    {
+      "at": "2026-12-30T07:47:21Z",
+      "from": "To test",
+      "to": "Published"
     }
   ],
   "built_in": [
@@ -166,7 +171,7 @@
     "rework": {}
   },
   "definition": {
-    "enough": null,
+    "enough": true,
     "helped": "Saying in the spec how far the program had to go in understanding a command"
   }
 }
