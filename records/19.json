@@ -103,6 +103,16 @@
       }
     }
   },
+  "agents": {
+    "spec": {
+      "number": 1,
+      "tokens": 41449
+    },
+    "build": {
+      "number": 1,
+      "tokens": 166597
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The syntax of the permission rules and the list of forbidden commands in one place"

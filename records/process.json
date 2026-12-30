@@ -54,5 +54,19 @@
         "read_again": 775680
       }
     }
+  },
+  {
+    "day": "2026-12-30",
+    "issue": 77,
+    "tokens": 1925,
+    "models": {
+      "claude-opus-5-6": {
+        "first_read": 4,
+        "cache_5m": 0,
+        "cache_1h": 42,
+        "output": 1879,
+        "read_again": 117096
+      }
+    }
   }
 ]

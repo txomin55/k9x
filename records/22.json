@@ -113,6 +113,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 0,
+      "tokens": 0
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": false,
     "helped": "Asking what happens when a card comes back from To test before writing the spec"

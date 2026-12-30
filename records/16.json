@@ -78,6 +78,13 @@
     },
     "build": null
   },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": null
+  },
   "definition": {
     "enough": true,
     "helped": "Nothing: the issue already said what to change"

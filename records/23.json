@@ -111,6 +111,24 @@
     },
     "rework": {}
   },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "review": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 1,
+      "tokens": 129680
+    },
+    "rework": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "The issue saying what to do when what is left out is the work of another issue"

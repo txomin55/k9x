@@ -94,6 +94,16 @@
       }
     }
   },
+  "agents": {
+    "spec": {
+      "number": 0,
+      "tokens": 0
+    },
+    "build": {
+      "number": 0,
+      "tokens": 0
+    }
+  },
   "definition": {
     "enough": true,
     "helped": "Nothing: the issue already said what had to be noted, and #2 was an example of it"

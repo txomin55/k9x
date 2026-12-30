@@ -10,6 +10,22 @@ that it worked, in `Check`. An entry is not rewritten: if a decision changes, a 
 
 ## 2026-12-30
 
+### 09:17 · The record of an issue says how much its agents took
+
+**Why:** the records join the tokens of the conversation and the ones of its agents. Each record now says, for each phase, how
+many agents there were and what they took, and the report shows it with its share of the total. It changes what was discarded
+when `models` was added: separating the conversation and its agents. The older records got it where counting again gave their
+figure. In #1 the share was 72%, by the figure written here. Of 19 older records that have it whole, 15 used agents, and in
+them it goes from 42% to 100%, so it has not gone down.
+
+**From:** #26. Whether the share of the agents had gone down, which is what "forks, two at most" was decided for, could not be
+answered with the records.
+
+**Check:** every record finished from this one on has `agents`. It can be looked at from the fifth issue finished after #77.
+
+**Discarded:** separating `models` too, which would double the longest part of each record. Counting forks apart from new
+agents, as only two have been used. Writing by hand the figure of #1, as the figures are never written by hand.
+
 ### 08:55 · The record refuses a conversation started in a child folder
 
 **Why:** Claude Code keeps each conversation with the folder where it was started, and only the ones of the workspace are

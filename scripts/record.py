@@ -219,6 +219,12 @@ def models(sessions, since, until, skip=()):
     return tokens.by_model(found)
 
 
+def agents_of(sessions, since, until, skip=()):
+    """How many agents answered between those limits, and their tokens, told apart as in the tables of the comments."""
+    _, (_, fresh, output, _), number = count(sessions, tokens.when(since), tokens.when(until), skip)
+    return {"number": number, "tokens": fresh + output}
+
+
 def total(by_model):
     """The figure of "tokens" for what models() gives: everything except what was read again."""
     return sum(value for figures in by_model.values() for name, value in figures.items() if name != "read_again")
@@ -465,6 +471,9 @@ def finish(args):
     counted = {phase: models(sessions, since, until, args.skip) for phase, since, until in limits}
     by_phase = {"spec": counted["spec"], "review": counted.get("review"), "build": counted["build"],
                 "rework": counted.get("rework", {})}
+    used = {phase: agents_of(sessions, since, until, args.skip) for phase, since, until in limits}
+    agents = {"spec": used["spec"], "review": used.get("review"), "build": used["build"],
+              "rework": used.get("rework", {"number": 0, "tokens": 0})}
     attempts = []
     for a in notes["attempts"]:
         of_it = models(sessions, a["started"], a["ended"], args.skip)
@@ -480,6 +489,7 @@ def finish(args):
         "rework": notes.get("rework", []),
         "tokens": {phase: None if found is None else total(found) for phase, found in by_phase.items()},
         "models": by_phase,
+        "agents": agents,
         "definition": {"enough": enough(notes["changes"], notes.get("rework", []), notes.get("said"), known["columns"]),
                        "helped": args.helped},
     })
@@ -529,6 +539,16 @@ def duration(seconds):
     return f"{hours}h {minutes:02}m" if hours else f"{minutes}m"
 
 
+def of_agents(record, everything):
+    """What the agents took, and its share of everything. Nothing if it is not known for each phase that has tokens."""
+    used, spent = record.get("agents"), record.get("tokens") or {}
+    known = [(used or {}).get(phase) for phase, found in spent.items() if found is not None]
+    if not known or None in known:
+        return None
+    taken = sum(phase["tokens"] for phase in known)
+    return f"{taken:,} ({round(100 * taken / everything)}%)" if taken else "0"
+
+
 def times(columns):
     """The time that the card was in each column, between one move and the next. Nothing for the column from which the first
     move leaves, nor for the one in which the card is, as only a part would be known."""
@@ -568,7 +588,8 @@ def report(_):
         known = [value for value in by_phase if value is not None]
         spent.append([issue, record.get("title"), record.get("size"), yes_no(record.get("visual")),
                       ", ".join(record.get("repos") or []),
-                      *(None if value is None else f"{value:,}" for value in (*by_phase, sum(known) if known else None))])
+                      *(None if value is None else f"{value:,}" for value in (*by_phase, sum(known) if known else None)),
+                      of_agents(record, sum(known))])
 
         changes = (record.get("spec") or {}).get("changes")
         returned, attempts, checks = record.get("rework"), record.get("attempts"), record.get("checks")
@@ -583,7 +604,8 @@ def report(_):
         in_column = times(record.get("columns"))
         waited.append([issue, *(in_column.get(column) for column in TIMED)])
 
-    print_table(["Issue", "Title", "Size", "Visual", "Repos", "Spec", "Review", "Build", "Rework", "Total"], spent)
+    print_table(["Issue", "Title", "Size", "Visual", "Repos", "Spec", "Review", "Build", "Rework", "Total", "Agents"],
+                spent)
     print_table(["Issue", *CAUSES, "Returns", "Good definition", "Kept", "Dropped", "Failed checks"], corrections)
     print_table(["Issue", *TIMED], waited)
     if recovered:
